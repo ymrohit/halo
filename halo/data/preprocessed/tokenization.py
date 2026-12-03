@@ -5,12 +5,15 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
+import numpy as np
+import pyarrow as pa
 import torch
 from datasets import Dataset, Features
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
-from transformers import AutoConfig, PreTrainedTokenizer
+from tokenizers import Tokenizer
+from transformers import AutoConfig, PreTrainedTokenizer, TokenizersBackend
 
 from halo.data.completion_spans import (
     PACKED_SPAN_POLICY,
@@ -111,25 +114,27 @@ def _drop_rejected_rows(
     stage: str,
     cause: str,
     context: str,
+    source_count: int | None = None,
 ) -> Dataset:
-    """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
-    original_len = len(tokenized)
-    tokenized = coordinated_filter(
-        tokenized,
-        is_valid_example,
-        desc=f"filtering {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-    )
+    """Checks and reports rejected rows, optionally already removed by the producing map."""
+    if source_count is None:
+        source_count = len(tokenized)
+        tokenized = coordinated_filter(
+            tokenized,
+            is_valid_example,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+        )
     filtered_len = len(tokenized)
 
-    if original_len > 0 and filtered_len == 0:
+    if source_count > 0 and filtered_len == 0:
         raise ValueError(
             f"Every example in the '{split_name}' split was dropped during {stage} "
-            f"({original_len} → 0). The usual cause is {cause}, not max_length={config.max_length}. "
+            f"({source_count} → 0). The usual cause is {cause}, not max_length={config.max_length}. "
             f"Inspect one raw example against the config."
         )
 
-    report_rejected_rows(original_len, filtered_len, context)
+    report_rejected_rows(source_count, filtered_len, context)
     return tokenized
 
 
@@ -214,6 +219,54 @@ def _bake_labels(
     )
 
 
+def _supports_raw_id_batches(tokenizer) -> bool:
+    """Only bypass the standard HF wrapper when no tokenizer-specific Python hook changes encoding."""
+    if not isinstance(tokenizer, TokenizersBackend) or hasattr(tokenizer, "_switch_to_input_mode"):
+        return False
+    standard_hooks = ("__call__", "_encode_plus", "_convert_encoding", "_get_padding_truncation_strategies",
+                      "set_truncation_and_padding", "_eventual_warn_about_too_long_sequence", "get_vocab")
+    if any(
+        hook in vars(tokenizer) or getattr(type(tokenizer), hook) is not getattr(TokenizersBackend, hook)
+        for hook in standard_hooks
+    ):
+        return False
+    backend = tokenizer.backend_tokenizer
+    return (type(backend) is Tokenizer and backend is tokenizer._tokenizer
+            and not getattr(backend.model, "dropout", None) and backend.padding is None and backend.truncation is None
+            and backend.encode_special_tokens == tokenizer.split_special_tokens
+            and max(tokenizer.get_vocab().values(), default=0) <= np.iinfo(np.int32).max)
+
+
+def _encode_text_batch(batch: dict, *, tokenizer, config: PreprocessingConfig) -> pa.Table:
+    texts = [text for text in batch[config.text_field] if isinstance(text, str) and text]
+    encodings = tokenizer.backend_tokenizer.encode_batch_fast(texts, add_special_tokens=False)
+    eos_id = tokenizer.eos_token_id if config.append_eos else None
+    cap = config.max_length - int(eos_id is not None)
+    documents = []
+    for encoding in encodings:
+        row = encoding.ids
+        tokenizer._eventual_warn_about_too_long_sequence(row, None, True)
+        if not config.pack_sequences:
+            row = row[:cap]
+        if eos_id is not None:
+            row.append(eos_id)
+        if row:
+            documents.append(row)
+    values = pa.array(documents, type=pa.list_(pa.int32()))
+    mask = pa.ListArray.from_arrays(values.offsets, pa.array(np.ones(len(values.values), dtype=np.int8)))
+    return pa.table({"input_ids": values, "attention_mask": mask})
+
+
+def _tokenize_fast_text(dataset: Dataset, tokenizer, config: PreprocessingConfig, split_name: str) -> Dataset:
+    return coordinated_map(
+        dataset, functools.partial(_encode_text_batch, tokenizer=tokenizer, config=config), batched=True,
+        batch_size=64, remove_columns=list(dataset.column_names), num_proc=resolve_map_num_proc(config.num_proc),
+        desc=f"tokenizing {split_name}",
+        cache_key_extras={"max_length": config.max_length, "pack": config.pack_sequences, "field": config.text_field,
+                          "append_eos": config.append_eos},
+    )
+
+
 def tokenize_dataset(
     dataset: Dataset,
     tokenizer: PreTrainedTokenizer,
@@ -231,18 +284,28 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
-    tokenized = coordinated_map(
-        dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
-        desc=f"tokenizing {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-        # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
-        remove_columns=list(dataset.column_names),
-    )
+    source_count = None
+    if (config.mode == "text" and config.tokenizer_backend == "hf" and not config.train_on_completions_only
+            and dataset.format["type"] is None and config.text_field in dataset.format["columns"]
+            and not {"input_ids", "attention_mask"}.intersection(dataset.column_names)
+            and _supports_raw_id_batches(tokenizer)
+            and (tokenizer.eos_token_id is None or tokenizer.eos_token_id <= np.iinfo(np.int32).max)):
+        tokenized = _tokenize_fast_text(dataset, tokenizer, config, split_name)
+        source_count = len(dataset)
+    else:
+        tokenized = coordinated_map(
+            dataset,
+            _row_processor(config, tokenizer, eos_token_ids),
+            desc=f"tokenizing {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+            # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
+            remove_columns=list(dataset.column_names),
+        )
     tokenized = _drop_rejected_rows(
         tokenized,
         config,
         split_name,
+        source_count=source_count,
         stage="tokenization",
         cause=(
             "a wrong field name (check conversation_field / text_field) or an "
