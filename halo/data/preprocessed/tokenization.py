@@ -239,6 +239,17 @@ def _supports_raw_id_batches(tokenizer) -> bool:
 
 def _encode_text_batch(batch: dict, *, tokenizer, config: PreprocessingConfig) -> pa.Table:
     texts = [text for text in batch[config.text_field] if isinstance(text, str) and text]
+    return _encode_texts(texts, tokenizer, config)
+
+
+def _encode_texts(texts: list[str], tokenizer, config: PreprocessingConfig) -> pa.Table:
+    # Limit the native encodings held at once while keeping each full document intact.
+    if len(texts) > 1 and sum(map(len, texts)) > 4 * 1024**2:
+        half = len(texts) // 2
+        return pa.concat_tables([
+            _encode_texts(texts[:half], tokenizer, config),
+            _encode_texts(texts[half:], tokenizer, config),
+        ])
     encodings = tokenizer.backend_tokenizer.encode_batch_fast(texts, add_special_tokens=False)
     eos_id = tokenizer.eos_token_id if config.append_eos else None
     cap = config.max_length - int(eos_id is not None)
