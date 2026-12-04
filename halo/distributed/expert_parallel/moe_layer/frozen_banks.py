@@ -12,7 +12,7 @@ import torch.nn as nn
 
 from halo.distributed.expert_parallel.moe_layer.expert_lora import ExpertLoraTarget
 from halo.kernels.lowp.frozen_bank import FrozenExpertBank, build_frozen_banks, frozen_bank_grouped_mm
-from halo.models.moe.family_specs import MoEFamilySpec
+from halo.models.moe.family_specs import INKLING2_LOOP, MoEFamilySpec
 
 # This layer's buffers per frozen projection: packed data, block scales, NVFP4's global scale.
 _FROZEN_PARTS = ("_frozen_data", "_frozen_scales", "_frozen_global")
@@ -33,7 +33,9 @@ class EPFrozenBankMixin:
             super()._adopt_expert_params(experts, weights_already_sharded=weights_already_sharded)
             return
         banks = build_frozen_banks(
-            experts, slots, self.expert_start, self.expert_end, already_sharded=weights_already_sharded
+            experts, slots, self.expert_start, self.expert_end,
+            already_sharded=weights_already_sharded,
+            match_bf16_load=self.ep_size == 1 and self.FAMILY is INKLING2_LOOP,
         )
         self._frozen_formats = {name: bank.quant_format for name, bank in banks.items()}
         for name, bank in banks.items():

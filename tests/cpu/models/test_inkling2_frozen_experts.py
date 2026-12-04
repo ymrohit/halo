@@ -227,6 +227,16 @@ def test_frozen_quantized_experts_builds_beside_an_ep_group(expert_lora):
     assert config.frozen_quantized_experts
 
 
+def test_frozen_quantized_experts_on_one_gpu_require_grouped_gemm():
+    assert make_parallelism_config(
+        world_size=1, gpus_per_node=1, ep_size=1, frozen_quantized_experts=True
+    ).frozen_quantized_experts
+    with pytest.raises(ValueError, match="one GPU with grouped GEMM"):
+        make_parallelism_config(
+            world_size=1, gpus_per_node=1, ep_size=1, frozen_quantized_experts=True, use_grouped_gemm=False
+        )
+
+
 @pytest.mark.parametrize(
     ("override", "named"),
     [

@@ -37,7 +37,7 @@ from halo.models.moe.config_fields import (
     resolve_expert_count,
     resolve_expert_ffn_width,
 )
-from halo.models.moe.family_specs import find_moe_family_spec_for_config
+from halo.models.moe.family_specs import INKLING2_LOOP, find_moe_family_spec_for_config
 
 
 def _divisors_up_to(value: int, ceiling: int) -> list[int]:
@@ -109,6 +109,8 @@ def reject_unsupported_model(
         )
     if pc.frozen_quantized_experts:
         reject_frozen_experts_family(model_config)
+        if pc.ep_size == 1 and find_moe_family_spec_for_config(model_config) is not INKLING2_LOOP:
+            raise ValueError("One-GPU frozen expert training currently supports Inkling-2-Mini.")
         reject_frozen_expert_lora(model_config, pc.expert_lora)
     else:
         reject_packed_release_without_frozen_experts(model_config)

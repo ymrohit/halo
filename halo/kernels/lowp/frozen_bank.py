@@ -138,7 +138,13 @@ def warm_fused_dequant_kernels(banks: Iterable[FrozenExpertBank]) -> None:
 
 
 def build_frozen_banks(
-    experts: nn.Module, slots: Sequence[FrozenExpertSlot], start: int, end: int, *, already_sharded: bool
+    experts: nn.Module,
+    slots: Sequence[FrozenExpertSlot],
+    start: int,
+    end: int,
+    *,
+    already_sharded: bool,
+    match_bf16_load: bool = False,
 ) -> dict[str, FrozenExpertBank]:
     """Experts ``[start, end)`` of the container the load filled per ``slots``, one bank per projection keyed by its
     weight name; ``already_sharded`` when the container holds only this rank's experts. An NVFP4 bank's global scale
@@ -149,9 +155,16 @@ def build_frozen_banks(
         data, scales = experts._buffers[slot.weight], experts._buffers[slot.scale]
         global_scale = None
         if data.dtype == torch.uint8:
-            global_scale = experts._buffers[slot.global_scale][rows].float()
+            # Inkling Mini’s single-rank from_pretrained casts source sidecars to its bf16 parameter dtype.
+            global_scale = experts._buffers[slot.global_scale][rows]
+            if match_bf16_load:
+                global_scale = global_scale.to(torch.bfloat16)
+            global_scale = global_scale.float()
             if slot.global_denominator is not None:
-                global_scale = global_scale / experts._buffers[slot.global_denominator].float()
+                denominator = experts._buffers[slot.global_denominator]
+                if match_bf16_load:
+                    denominator = denominator.to(torch.bfloat16)
+                global_scale = global_scale / denominator.float()
             global_scale = global_scale.contiguous()
         quant_format = "nvfp4" if data.dtype == torch.uint8 else "mxfp8"
         banks[slot.weight] = FrozenExpertBank(
