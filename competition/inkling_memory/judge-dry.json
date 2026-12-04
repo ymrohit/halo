@@ -1,0 +1,25 @@
+{
+  "job": "6b12b76ddccc34da944d7cbf",
+  "config_parse_only": [
+    {
+      "role": "stock",
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "steps": 16,
+      "context": 256,
+      "enable_efficiency_metrics": false,
+      "frozen": false,
+      "used_cpu_validation_override": true
+    },
+    {
+      "role": "head",
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "steps": 16,
+      "context": 256,
+      "enable_efficiency_metrics": false,
+      "frozen": true,
+      "used_cpu_validation_override": true
+    }
+  ]
+}

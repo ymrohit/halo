@@ -1,0 +1,307 @@
+{
+  "command": "judge_command.txt",
+  "command_sha256": "8fe7a0705fad24ed4ea64099af08c6a1dc1c17db727dd46a3a591ab4b6b2cdcc",
+  "method": "Three paired native runs used the unchanged literal command. Each pair ran stock and candidate on the same physical H200. Pairs 1 and 2 shared one worker; pair 3 used another.",
+  "base_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+  "candidate_commit": "b3d3c10934daf0175412a052e0b496f70466b7f9",
+  "data_sha256": "ef26bfe2dd22d19c11119a575ffbd35b00b585c2f786fc8bc7ea033ca01ea528",
+  "per_rank_batch_digests": {
+    "0": [
+      "a0ad5b26ab521555",
+      "9e608d4375fa09dc",
+      "ad019c66da269701",
+      "ee9ec001821dae44",
+      "f192e226a42185f5",
+      "87b90f5f225e0f50",
+      "cee7108d51f89a68",
+      "8088232fd2ef093f",
+      "006bef6430d1d8a8",
+      "46b8c735f27a537f",
+      "eca4b7b5a7ee8445",
+      "d877687e04075fbd",
+      "54bd2e9043698b68",
+      "490f8fbaeaa5ce7b",
+      "94fda1a80bad18fb",
+      "6b207bfe24bdcefd"
+    ]
+  },
+  "per_step_loss": [
+    2.0970711708068848,
+    1.034633994102478,
+    1.8450043201446533,
+    0.7547237873077393,
+    0.9280127286911011,
+    1.39065682888031,
+    1.0548906326293945,
+    1.1005356311798096,
+    0.5728697776794434,
+    0.9725243449211121,
+    0.8230499029159546,
+    0.5098925828933716,
+    0.43846064805984497,
+    0.43584802746772766,
+    0.8887624740600586,
+    0.5049472451210022
+  ],
+  "per_step_grad_norm": [
+    2.192127227783203,
+    1.540470004081726,
+    2.914996862411499,
+    0.7555524110794067,
+    1.4361201524734497,
+    2.2760257720947266,
+    1.8646154403686523,
+    2.1041324138641357,
+    0.9563754200935364,
+    3.142975330352783,
+    3.180359363555908,
+    1.164596438407898,
+    1.224001407623291,
+    1.9266165494918823,
+    2.245650053024292,
+    1.503369927406311
+  ],
+  "per_step_stepped_parameters": {
+    "0": [
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240
+    ]
+  },
+  "per_parameter_step_count": {
+    "0": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "checks": {
+        "data_sha256": true,
+        "batch_digests": true,
+        "losses": true,
+        "grad_norms": true,
+        "stepped_parameters": true,
+        "parameter_steps": true
+      },
+      "job_id": "6b12b7df5f905d9800557873"
+    },
+    {
+      "pair": 2,
+      "checks": {
+        "data_sha256": true,
+        "batch_digests": true,
+        "losses": true,
+        "grad_norms": true,
+        "stepped_parameters": true,
+        "parameter_steps": true
+      },
+      "job_id": "6b12b7df5f905d9800557873"
+    },
+    {
+      "pair": 3,
+      "checks": {
+        "data_sha256": true,
+        "batch_digests": true,
+        "losses": true,
+        "grad_norms": true,
+        "stepped_parameters": true,
+        "parameter_steps": true
+      },
+      "job_id": "6b12b98c5f905d9800557f74"
+    }
+  ],
+  "across_all_six_equal": {
+    "data_sha256": true,
+    "batch_digests": true,
+    "losses": true,
+    "grad_norms": true,
+    "stepped_parameters": true,
+    "parameter_steps": true,
+    "num_steps": true,
+    "gpu_name": true
+  },
+  "arms": [
+    {
+      "job_id": "6b12b7df5f905d9800557873",
+      "pair": 1,
+      "side": "stock",
+      "halo_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+      "gpu_name": "NVIDIA H200",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.1",
+        "ngc_pytorch": "26.03"
+      },
+      "num_steps": 16,
+      "peak_mem_allocated_gib": 51.05646514892578,
+      "peak_mem_reserved_gib": 52.544921875,
+      "tokens_per_second_per_gpu": 169.46344192983344,
+      "wall_seconds": 87.44421839993447
+    },
+    {
+      "job_id": "6b12b7df5f905d9800557873",
+      "pair": 1,
+      "side": "head",
+      "halo_commit": "b3d3c10934daf0175412a052e0b496f70466b7f9",
+      "gpu_name": "NVIDIA H200",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.1",
+        "ngc_pytorch": "26.03"
+      },
+      "num_steps": 16,
+      "peak_mem_allocated_gib": 20.226430416107178,
+      "peak_mem_reserved_gib": 20.904296875,
+      "tokens_per_second_per_gpu": 52.00744467005619,
+      "wall_seconds": 93.86111514200456
+    },
+    {
+      "job_id": "6b12b7df5f905d9800557873",
+      "pair": 2,
+      "side": "head",
+      "halo_commit": "b3d3c10934daf0175412a052e0b496f70466b7f9",
+      "gpu_name": "NVIDIA H200",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.1",
+        "ngc_pytorch": "26.03"
+      },
+      "num_steps": 16,
+      "peak_mem_allocated_gib": 20.226430416107178,
+      "peak_mem_reserved_gib": 20.904296875,
+      "tokens_per_second_per_gpu": 52.21356125574613,
+      "wall_seconds": 94.43516649887897
+    },
+    {
+      "job_id": "6b12b7df5f905d9800557873",
+      "pair": 2,
+      "side": "stock",
+      "halo_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+      "gpu_name": "NVIDIA H200",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.1",
+        "ngc_pytorch": "26.03"
+      },
+      "num_steps": 16,
+      "peak_mem_allocated_gib": 51.05878448486328,
+      "peak_mem_reserved_gib": 51.91015625,
+      "tokens_per_second_per_gpu": 175.10501782996315,
+      "wall_seconds": 64.21441332413815
+    },
+    {
+      "job_id": "6b12b98c5f905d9800557f74",
+      "pair": 3,
+      "side": "stock",
+      "halo_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+      "gpu_name": "NVIDIA H200",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.1",
+        "ngc_pytorch": "26.03"
+      },
+      "num_steps": 16,
+      "peak_mem_allocated_gib": 51.056068420410156,
+      "peak_mem_reserved_gib": 53.091796875,
+      "tokens_per_second_per_gpu": 162.2860340081092,
+      "wall_seconds": 98.98437219799962
+    },
+    {
+      "job_id": "6b12b98c5f905d9800557f74",
+      "pair": 3,
+      "side": "head",
+      "halo_commit": "b3d3c10934daf0175412a052e0b496f70466b7f9",
+      "gpu_name": "NVIDIA H200",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.1",
+        "ngc_pytorch": "26.03"
+      },
+      "num_steps": 16,
+      "peak_mem_allocated_gib": 20.226430416107178,
+      "peak_mem_reserved_gib": 20.904296875,
+      "tokens_per_second_per_gpu": 52.06365810005261,
+      "wall_seconds": 100.66417000000001
+    }
+  ],
+  "medians": {
+    "stock": {
+      "peak_mem_allocated_gib": 51.05646514892578,
+      "tokens_per_second_per_gpu": 169.46344192983344,
+      "wall_seconds": 87.44421839993447
+    },
+    "head": {
+      "peak_mem_allocated_gib": 20.226430416107178,
+      "tokens_per_second_per_gpu": 52.06365810005261,
+      "wall_seconds": 94.43516649887897
+    }
+  },
+  "peak_reduction_percent": 60.38419354510927,
+  "job_receipts": [
+    {
+      "id": "6b12b7df5f905d9800557873",
+      "url": "https://huggingface.co/jobs/YMRohit/6b12b7df5f905d9800557873",
+      "flavor": "h200",
+      "status": {
+        "stage": "COMPLETED"
+      },
+      "durations": {
+        "scheduling_secs": 3,
+        "running_secs": 358,
+        "total_secs": 362
+      }
+    },
+    {
+      "id": "6b12b98c5f905d9800557f74",
+      "url": "https://huggingface.co/jobs/YMRohit/6b12b98c5f905d9800557f74",
+      "flavor": "h200",
+      "status": {
+        "stage": "COMPLETED"
+      },
+      "durations": {
+        "scheduling_secs": 4,
+        "running_secs": 213,
+        "total_secs": 218
+      }
+    }
+  ],
+  "wall_seconds_previous_four": 356.1300490300637,
+  "wall_seconds_third_pair": 212.1480421819997,
+  "estimated_third_job_usd_rounded_up_minutes": 0.3333,
+  "estimated_total_long_qualification_usd_rounded_up_minutes": 1.5838
+}

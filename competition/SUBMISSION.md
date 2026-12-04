@@ -1,45 +1,17 @@
-# Submission
+# One-GPU Inkling-2-Mini training with packed experts
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Local research draft for `opt-inkling`, category `other`.** The model is `thinkingmachines/Inkling-2-Mini`. Team lead @ymrohit. Local branch `halo-inkling-mini-single-gpu`.
 
-## Track
+The released model has quantized expert weights. The stock single-GPU LoRA path expands these during loading. This change keeps the expert banks in their original compact form and decodes one projection at a time. The arithmetic preserves the stock loader’s order of scaling and rounding. A user enables the mode with `HALO_FROZEN_QUANTIZED_EXPERTS=1`. [Upstream model release](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9)
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## Results
 
-## What changed and why
+On one H200, three paired 16-update runs used a median **51.06 GiB** with stock Halo and **20.23 GiB** with the packed experts. The organizer’s own recorder measured a **60.38% reduction** across three pairs with the identical command. Warm throughput fell from **169.46 to 52.06 attended tokens/second**. Every paired update had identical input-batch digests, losses and gradient norms. All 240 trainable tensors changed and the resulting adapters matched byte for byte. In a separate three-update diagnostic all 48 fully decoded expert-projection checksums matched as well. [Three organizer-recorder pairs](inkling_memory/h200-native-three-pairs.json) · [Separate final adapter checks](inkling_memory/h200-gsm8k-16x3.json) · [Projection audit](inkling_memory/h200-final.json)
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+The data comprised 96 public GSM8K worked examples, with seed 42, maximum length 256 and batch size one. Peak CUDA memory measures device allocations, excluding total platform overhead. Longer contexts, larger batches and other adapter targets can have different memory and speed costs. [Evaluation protocol](inkling_memory/long_protocol.md)
 
-## Result
+## Replay and platforms used
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The [literal command](inkling_memory/judge_command.txt) is embedded in [the manifest](submission.yaml). Run it from each Halo checkout on one H200 in the sponsor image. It prepares the same pinned public data and calls the stock reference recorder and SFT trainer. Hugging Face Jobs supplied the H200 workers. Public release and writeup are pending. [Public GSM8K source](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866)
 
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by @ymrohit on 2026-12-03.

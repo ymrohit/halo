@@ -1,0 +1,23 @@
+python -c 'import hashlib, json, os, subprocess, tempfile
+from pathlib import Path
+import pyarrow.parquet as pq
+import yaml
+from huggingface_hub import hf_hub_download
+
+with tempfile.TemporaryDirectory(prefix="inkling-memory-") as directory:
+    root = Path(directory)
+    shard = hf_hub_download("openai/gsm8k", "main/train-00000-of-00001.parquet", repo_type="dataset", revision="740312add88f781978c0658806c59bc2815b9866")
+    rows = pq.read_table(shard, columns=["question", "answer"]).slice(0, 96).to_pylist()
+    data = root / "sample.jsonl"
+    data.write_text("".join(json.dumps({"messages": [{"role": "user", "content": r["question"]}, {"role": "assistant", "content": r["answer"]}]}) + "\n" for r in rows))
+    filename = "scripts/benchmarks/reference/configs/inkling2-mini-sft-lora-1gpu.yaml"
+    config = yaml.safe_load(Path(filename).read_text())
+    config.update(dataset=[str(data)], max_length=256, max_steps=16, per_device_train_batch_size=1, output_dir=str(root/"trainer"), attn_implementation="eager", train_on_completions_only=True, packing=False, test_size=0.125, conversation_field="messages", enable_efficiency_metrics=False, dataloader_num_workers=0)
+    run_config = root / "train.yaml"
+    run_config.write_text(yaml.safe_dump(config))
+    result = root / "result.json"
+    env = dict(os.environ, HALO_FROZEN_QUANTIZED_EXPERTS="1", CUBLAS_WORKSPACE_CONFIG=":4096:8", REF_OUT=str(result), PYTHONPATH=str(Path.cwd()), TOKENIZERS_PARALLELISM="false")
+    subprocess.run(["torchrun", "--standalone", "--nproc-per-node=1", "scripts/benchmarks/reference/recording.py", "scripts/training/sft.py", str(run_config)], env=env, check=True)
+    metrics = json.loads(result.read_text())
+    print("INKLING_MEMORY_RESULT", json.dumps(dict(data_sha256=hashlib.sha256(data.read_bytes()).hexdigest(), **metrics)))
+'
