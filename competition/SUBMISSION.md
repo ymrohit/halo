@@ -1,45 +1,40 @@
-# Submission
-
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+# Batched raw-text tokenization for Mistral Small 4
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track and category: `opt-mistral`, tokenization
+- Model: `mistralai/Mistral-Small-4-119B-2603`
+- Reference row: `mistral-small-4-tokenization-cpu16`
+- Best-use tracks: none
+- Team lead: @ymrohit
+- Intended branch of the public fork: `halo-mistral-tokenization`
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Halo used to encode raw documents individually, construct attention masks as Python lists and reread the output to find rejected rows. Eligible raw-text datasets now use batched Rust encoding and build the Arrow token and mask arrays in one pass. Large batches are split at document boundaries to limit memory. Dataset formats, existing output columns and customized tokenizers keep their original behavior through the stock path.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On one RTX 6000 PRO machine with 16 pinned CPUs, stock Halo processed **4,769,011.1 text-tokens/s** and the candidate processed **7,451,840.3 text-tokens/s**. The whole sample was the row’s only point. The kit measured three cold launches per side after one discarded warm-up per side. Preparation is deterministic. All input, batch-digest, cold-launch and whole-launch checks passed. In the separate packing benchmark, throughput increased from 4,322.3 to 6,598.0 input rows/s. [Tokenizer evidence](writeup/evidence/tokenization.json) · [Packing evidence](writeup/evidence/packed-preparation.json)
+
+A separate H200 test timed raw documents through one optimizer update on pretrained Ministral 3B. Median elapsed time fell from 59.32 s to 52.96 s across three alternating pairs. All six runs matched on prepared data, step-one loss and the observed adapter matrix after its update. [Measurements](writeup/evidence/training-start.json) · [Training replay](mistral/training_start/README.md)
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
+Run this on an RTX PRO 6000 in the official Blackwell 1.3.0 image from each clean checkout with its own empty scratch root and Hub cache. Allow **2 minutes per invocation**. Four measured invocations, including downloads, took 74.34 s and 71.55 s on stock, and 60.36 s and 60.99 s on the candidate. [Cold replay](writeup/evidence/judge-replay.json)
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+```sh
+python scripts/benchmarks/reference/compare.py measure mistral-small-4-tokenization-cpu16
+```
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+White Circle Halo, Mistral Small 4, FineWeb-Edu, Hugging Face Tokenizers and Datasets, NumPy, and Apache Arrow. Source links and the full reproduction procedure are in the [writeup](writeup/index.html).
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The measured gain is for raw-text preparation. Specialized dataset or tokenizer behavior can select the stock implementation, and the longest document must fit in memory.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @ymrohit, 2026-12-03

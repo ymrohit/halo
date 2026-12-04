@@ -1,0 +1,68 @@
+{
+  "jobs": {
+    "attempt-1": {
+      "id": "6b12a244dccc34da944d1fa0",
+      "status": {
+        "stage": "CANCELED"
+      },
+      "flavor": "rtx-pro-6000",
+      "started_at": null,
+      "created_at": "2026-12-04T11:21:40.110000+00:00",
+      "durations": null,
+      "url": "https://huggingface.co/jobs/YMRohit/6b12a244dccc34da944d1fa0",
+      "result": "Canceled during scheduling when H200 became available."
+    },
+    "attempt-2": {
+      "id": "6b12a2f6dccc34da944d2345",
+      "status": {
+        "stage": "ERROR",
+        "message": "Job failed with exit code: 1. Reason: Error"
+      },
+      "flavor": "h200",
+      "started_at": "2026-12-04T11:24:43.078000+00:00",
+      "created_at": "2026-12-04T11:24:38.479000+00:00",
+      "durations": {
+        "scheduling_secs": 4,
+        "running_secs": 185,
+        "total_secs": 190
+      },
+      "url": "https://huggingface.co/jobs/YMRohit/6b12a2f6dccc34da944d2345",
+      "result": "Preflight established corpus equality. No optimizer result; observer used an unsupported trainer keyword on the pinned release."
+    },
+    "attempt-3": {
+      "id": "6b12a3d15f905d980055221e",
+      "status": {
+        "stage": "ERROR",
+        "message": "Job failed with exit code: 1. Reason: Error"
+      },
+      "flavor": "h200",
+      "started_at": "2026-12-04T11:28:23.331000+00:00",
+      "created_at": "2026-12-04T11:28:17.882000+00:00",
+      "durations": {
+        "scheduling_secs": 5,
+        "running_secs": 95,
+        "total_secs": 100
+      },
+      "url": "https://huggingface.co/jobs/YMRohit/6b12a3d15f905d980055221e",
+      "result": "Untimed smoke stopped on baked-dataset schema detection. The loader treated a list as raw chat. The replay passes the baked path as a string."
+    },
+    "attempt-4": {
+      "id": "6b12a441dccc34da944d29ae",
+      "status": {
+        "stage": "COMPLETED"
+      },
+      "flavor": "h200",
+      "started_at": "2026-12-04T11:30:14.121000+00:00",
+      "created_at": "2026-12-04T11:30:09.916000+00:00",
+      "durations": {
+        "scheduling_secs": 4,
+        "running_secs": 524,
+        "total_secs": 529
+      },
+      "url": "https://huggingface.co/jobs/YMRohit/6b12a441dccc34da944d29ae",
+      "result": "Corrected full replay."
+    }
+  },
+  "estimated_billed_runtime_minutes": 15,
+  "runtime_estimate_usd_at_5_per_hour": 1.25
+}

@@ -1,0 +1,193 @@
+{
+  "base": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+  "current": "b18f496516b8ea8c8a09a35a0508e50524137f06",
+  "capped_delta_sha256": "d3a5810de3bf5c4d65ce5f66e40fc2d80b9bee99d8335d20e4b6a908ec566d8e",
+  "source": "64 synthetic documents with 262144 ASCII characters plus a document index each",
+  "timing": "One pinned CPU and one dataset worker per process with Rust parallelism disabled. Two fresh processes per variant and mode, ordered stock/current/capped/capped/current/stock. The two modes ran concurrently on separate pinned CPUs. RSS is Linux ru_maxrss measured after tokenization. Full Arrow IPC digests include every column, schema, row and boundary with transform metadata stripped.",
+  "results": {
+    "packed": [
+      {
+        "packed": true,
+        "initial_kib": 748848,
+        "tokenization_peak_kib": 1007384,
+        "inclusive_peak_kib": 1007384,
+        "tokenization_s": 5.850184749811888,
+        "raw_digest": "d74db2b09b7ff4c96f4ecbd18f6350a6c9bc0f84a8ae4ac33a05cf77cb6a7a90",
+        "output_digest": "7a1bd52080296320aed77ac82f645a8cfc9b0c16727f56622863a7c49d8cde85",
+        "output_rows": 835,
+        "output_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "variant": "stock"
+      },
+      {
+        "packed": true,
+        "initial_kib": 748612,
+        "tokenization_peak_kib": 1095732,
+        "inclusive_peak_kib": 1095732,
+        "tokenization_s": 3.5797915728762746,
+        "raw_digest": "d74db2b09b7ff4c96f4ecbd18f6350a6c9bc0f84a8ae4ac33a05cf77cb6a7a90",
+        "output_digest": "7a1bd52080296320aed77ac82f645a8cfc9b0c16727f56622863a7c49d8cde85",
+        "output_rows": 835,
+        "output_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "variant": "current"
+      },
+      {
+        "packed": true,
+        "initial_kib": 748644,
+        "tokenization_peak_kib": 797352,
+        "inclusive_peak_kib": 856680,
+        "tokenization_s": 3.4934571830090135,
+        "raw_digest": "d74db2b09b7ff4c96f4ecbd18f6350a6c9bc0f84a8ae4ac33a05cf77cb6a7a90",
+        "output_digest": "7a1bd52080296320aed77ac82f645a8cfc9b0c16727f56622863a7c49d8cde85",
+        "output_rows": 835,
+        "output_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "variant": "capped"
+      },
+      {
+        "packed": true,
+        "initial_kib": 748312,
+        "tokenization_peak_kib": 798416,
+        "inclusive_peak_kib": 857744,
+        "tokenization_s": 3.5983765441924334,
+        "raw_digest": "d74db2b09b7ff4c96f4ecbd18f6350a6c9bc0f84a8ae4ac33a05cf77cb6a7a90",
+        "output_digest": "7a1bd52080296320aed77ac82f645a8cfc9b0c16727f56622863a7c49d8cde85",
+        "output_rows": 835,
+        "output_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "variant": "capped"
+      },
+      {
+        "packed": true,
+        "initial_kib": 748124,
+        "tokenization_peak_kib": 1095724,
+        "inclusive_peak_kib": 1095724,
+        "tokenization_s": 3.609458748018369,
+        "raw_digest": "d74db2b09b7ff4c96f4ecbd18f6350a6c9bc0f84a8ae4ac33a05cf77cb6a7a90",
+        "output_digest": "7a1bd52080296320aed77ac82f645a8cfc9b0c16727f56622863a7c49d8cde85",
+        "output_rows": 835,
+        "output_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "variant": "current"
+      },
+      {
+        "packed": true,
+        "initial_kib": 748248,
+        "tokenization_peak_kib": 988704,
+        "inclusive_peak_kib": 988704,
+        "tokenization_s": 5.911665025865659,
+        "raw_digest": "d74db2b09b7ff4c96f4ecbd18f6350a6c9bc0f84a8ae4ac33a05cf77cb6a7a90",
+        "output_digest": "7a1bd52080296320aed77ac82f645a8cfc9b0c16727f56622863a7c49d8cde85",
+        "output_rows": 835,
+        "output_columns": [
+          "input_ids",
+          "seq_lengths"
+        ],
+        "variant": "stock"
+      }
+    ],
+    "unpacked": [
+      {
+        "packed": false,
+        "initial_kib": 748296,
+        "tokenization_peak_kib": 773848,
+        "inclusive_peak_kib": 773848,
+        "tokenization_s": 4.33342570788227,
+        "raw_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_rows": 64,
+        "output_columns": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "variant": "stock"
+      },
+      {
+        "packed": false,
+        "initial_kib": 748488,
+        "tokenization_peak_kib": 965300,
+        "inclusive_peak_kib": 965300,
+        "tokenization_s": 3.4389646311756223,
+        "raw_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_rows": 64,
+        "output_columns": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "variant": "current"
+      },
+      {
+        "packed": false,
+        "initial_kib": 748252,
+        "tokenization_peak_kib": 774100,
+        "inclusive_peak_kib": 774100,
+        "tokenization_s": 3.4711774289608,
+        "raw_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_rows": 64,
+        "output_columns": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "variant": "capped"
+      },
+      {
+        "packed": false,
+        "initial_kib": 748072,
+        "tokenization_peak_kib": 773588,
+        "inclusive_peak_kib": 773588,
+        "tokenization_s": 3.417281482135877,
+        "raw_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_rows": 64,
+        "output_columns": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "variant": "capped"
+      },
+      {
+        "packed": false,
+        "initial_kib": 748352,
+        "tokenization_peak_kib": 966160,
+        "inclusive_peak_kib": 966160,
+        "tokenization_s": 3.39800658589229,
+        "raw_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_rows": 64,
+        "output_columns": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "variant": "current"
+      },
+      {
+        "packed": false,
+        "initial_kib": 748512,
+        "tokenization_peak_kib": 774088,
+        "inclusive_peak_kib": 774088,
+        "tokenization_s": 4.262615538202226,
+        "raw_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_digest": "f60cbf6e3e2fd598c6a05fc36be04c3f7914ceaed7b9a166773b56666ffbd199",
+        "output_rows": 64,
+        "output_columns": [
+          "input_ids",
+          "attention_mask"
+        ],
+        "variant": "stock"
+      }
+    ]
+  }
+}

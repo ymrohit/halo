@@ -1,0 +1,188 @@
+{
+  "patch_sha256": "5bbbbc0fa570f1c6c190f798d51e11b81937800ee4d002f09a1c42c0db15dd23",
+  "early_patch_sha256": "02dfbb850c840912e1b971ca7dd5da843416a4dda9aaa698973d19f5b4f8d40a",
+  "ordinary_passed": 75,
+  "custom_tokenizer_passed": 9,
+  "standard_qwen_uses_direct_encoder": true,
+  "fresh_cases": {
+    "preexisting-int64": {
+      "stock_digest": "78a49474dd3d5a345d401b52dd9925bb503698f80072931c6ee2b4ba5f6b8dda",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "preexisting-int32": {
+      "stock_digest": "b16bfbb4431a26481ba87032b0644b1b2aa430f6a305ed487d10c6e80f316299",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "preexisting-uint32": {
+      "stock_digest": "b05281e56f2d674615ca5035226c0d157609e8a6bba676eb5042faab3d10c7db",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "preexisting-int8": {
+      "stock_digest": "78a49474dd3d5a345d401b52dd9925bb503698f80072931c6ee2b4ba5f6b8dda",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "preexisting-bool": {
+      "stock_digest": "36e31f1d63ce0b8d62801b48e4fbbc89f3bba2f627829c6ce1d83635d90ddb00",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "preexisting-float32": {
+      "stock_digest": "6a103046ff4c85bc66e0328a1319128d548a19b0ceff83c2653457d8d1cac66b",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "preexisting-string": {
+      "stock_digest": "78a49474dd3d5a345d401b52dd9925bb503698f80072931c6ee2b4ba5f6b8dda",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "format-numpy": {
+      "stock_digest": "b0192c84316b0158178fa1c687d994280e965e7fcd8a94890f3d6839a855d4e6",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "format-torch": {
+      "stock_digest": "b0192c84316b0158178fa1c687d994280e965e7fcd8a94890f3d6839a855d4e6",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "format-arrow": {
+      "stock_digest": "02b7f74562edc0dcd03d614ec0fae95d42114f58a4f8b87b70a368772f94dd38",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "format-pandas": {
+      "stock_digest": "567b623b56c917becdf731be391f6c4b7cb222afadd71267e23c6433bb615adf",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "already-flat": {
+      "stock_digest": "78a49474dd3d5a345d401b52dd9925bb503698f80072931c6ee2b4ba5f6b8dda",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "subset-hidden-doc": {
+      "stock_digest": "b0192c84316b0158178fa1c687d994280e965e7fcd8a94890f3d6839a855d4e6",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "subset-only-doc": {
+      "stock_digest": "b0192c84316b0158178fa1c687d994280e965e7fcd8a94890f3d6839a855d4e6",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "all-rejected": {
+      "stock_digest": "ce97ad2263968830cc6f1e82ebc26cb26c13873924a370e12bca207ee20b796f",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "mixed-empty-callback": {
+      "stock_digest": "03721b186a5981a00f9d80b7b72548c3f269fd6157097d6abd21ef89b97f59e1",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "deepcopied-tokenizer": {
+      "stock_digest": "b0192c84316b0158178fa1c687d994280e965e7fcd8a94890f3d6839a855d4e6",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "added-token": {
+      "stock_digest": "110fec7bd7926ecf395bc94d9985a068ed23907c3ca86d39a64a53c003adc63a",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "split-specials": {
+      "stock_digest": "8dc9f13ab00ebb8d9db53deb288b5ee98e9b9820e904c958903e49bfe086faf2",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    },
+    "wild-data": {
+      "stock_digest": "30efcc31797f1601a360a8563d7f164aade4e43f81bed644686026c9c623f1dd",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "length-callback": {
+      "stock_digest": "d25397ce9b6900efab398e10f9b13499ad8f24b18fbf2a5b55fcbc612ec9331e",
+      "early_patch_matches": false,
+      "compatible_patch_matches": true
+    },
+    "default": {
+      "stock_digest": "b0192c84316b0158178fa1c687d994280e965e7fcd8a94890f3d6839a855d4e6",
+      "early_patch_matches": true,
+      "compatible_patch_matches": true
+    }
+  },
+  "four_worker_case": {
+    "rows_in": 156,
+    "survived": 4,
+    "digest": "28af5898726ead0b5f4b22293a87e0aca3d9db617b2386086667fa37ba71e64c",
+    "same": true
+  },
+  "reviewer": {
+    "model": "gemini-4-carbon-low",
+    "cli": "agy",
+    "conversation_id": "481e9961-5e1b-458d-9a53-db0c324c330b",
+    "completed_rounds": 2
+  },
+  "memory_probe": {
+    "docs": 64,
+    "max_output_tokens": 64,
+    "process_cpu_count": 1,
+    "workers": 1,
+    "prefix": "zero-based document ID plus a space",
+    "repeated_ascii_text": " \". Water is evaporated in a warm room. Results are recorded after the control sample has dried completely. ",
+    "measurement": "resource.getrusage(RUSAGE_SELF).ru_maxrss in fresh processes after full tokenization",
+    "per_document_characters": {
+      "65536": [
+        {
+          "variant": "stock",
+          "max_rss_kib": 739264,
+          "before_tokenization_kib": 686272,
+          "elapsed_s": 1.706270240014419,
+          "output_sha256": "8ff0ff3a504b03df485fd7bb3984b4c6a18b61925738afbed0bbd867bf34532e"
+        },
+        {
+          "variant": "candidate",
+          "max_rss_kib": 739096,
+          "before_tokenization_kib": 686108,
+          "elapsed_s": 1.609890597872436,
+          "output_sha256": "8ff0ff3a504b03df485fd7bb3984b4c6a18b61925738afbed0bbd867bf34532e"
+        },
+        {
+          "variant": "candidate",
+          "max_rss_kib": 739324,
+          "before_tokenization_kib": 686168,
+          "elapsed_s": 1.5769110859837383,
+          "output_sha256": "8ff0ff3a504b03df485fd7bb3984b4c6a18b61925738afbed0bbd867bf34532e"
+        },
+        {
+          "variant": "stock",
+          "max_rss_kib": 738948,
+          "before_tokenization_kib": 685956,
+          "elapsed_s": 1.7253944328986108,
+          "output_sha256": "8ff0ff3a504b03df485fd7bb3984b4c6a18b61925738afbed0bbd867bf34532e"
+        }
+      ],
+      "262144": [
+        {
+          "variant": "stock",
+          "max_rss_kib": 760244,
+          "before_tokenization_kib": 748076,
+          "elapsed_s": 4.284190568141639,
+          "output_sha256": "8ff0ff3a504b03df485fd7bb3984b4c6a18b61925738afbed0bbd867bf34532e"
+        },
+        {
+          "variant": "candidate",
+          "max_rss_kib": 948588,
+          "before_tokenization_kib": 748320,
+          "elapsed_s": 3.391646691132337,
+          "output_sha256": "8ff0ff3a504b03df485fd7bb3984b4c6a18b61925738afbed0bbd867bf34532e"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "bounded-vs-stock": {
+    "row": "mistral-small-4-tokenization-cpu16",
+    "source_commit": "5e8c004a7cb95dfb177d3723f7e3f6e520e7b1a2",
+    "base_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+    "launches": 8,
+    "input_rows": 100000,
+    "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+    "digest_columns": [
+      "input_ids"
+    ]
+  },
+  "bounded-pack": {
+    "row": "mistral-small-4-data-processing-cpu16",
+    "source_commit": "5e8c004a7cb95dfb177d3723f7e3f6e520e7b1a2",
+    "base_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+    "launches": 8,
+    "input_rows": 100000,
+    "content_sha256": "89efddbd0d516ae1ad15d18e00bcb2a882e80af2f522a72263dbad0a57e27fc6",
+    "digest_columns": [
+      "input_ids",
+      "seq_lengths"
+    ]
+  },
+  "bounded-vs-compatible": {
+    "row": "mistral-small-4-tokenization-cpu16",
+    "source_commit": "5e8c004a7cb95dfb177d3723f7e3f6e520e7b1a2",
+    "base_commit": "b18f496516b8ea8c8a09a35a0508e50524137f06",
+    "launches": 8,
+    "input_rows": 100000,
+    "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+    "digest_columns": [
+      "input_ids"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparing Mistral training data in Halo</title>
+<style>
+:root{color-scheme:light;--ink:#172b27;--muted:#485b55;--rule:#c8d4ca;--accent:#07583f}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:#fafbf6;font:17px/1.55 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:2px solid var(--ink);padding-bottom:1.2rem}
+h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:500}
+h1{font-size:clamp(2.55rem,6vw,4rem);letter-spacing:-.045em;margin:.35em 0}
+h2{font-size:1.8rem;margin:2rem 0 .6rem} p{margin:.65rem 0 1rem}
+header p:first-child,figcaption,.byline{color:var(--muted);font-size:.9rem}
+figure{margin:1.4rem 0} .table-wrap{overflow-x:auto}
+table{width:100%;margin:0 0 .5rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:.65rem .4rem;vertical-align:top}
+th:first-child,td:first-child{text-align:left} th{font-size:.87rem}
+pre{padding:1rem;background:#edf1e9;overflow-x:auto;font-size:.82rem}
+code{font: .9em ui-monospace,monospace;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:.17em} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body><main><article>
+<header>
+<p>White Circle Halo Competition · Mistral optimization · Tokenization</p>
+<h1>Preparing Mistral training data in Halo</h1>
+<p>Halo prepared 100,000 documents for training in <strong>15.16 seconds</strong>, down from <strong>23.14 seconds</strong>. The packed token IDs and the boundaries between documents matched stock Halo in every measured launch.</p>
+<p class="byline">Team lead: @ymrohit</p>
+</header>
+<h2>Where the time went</h2>
+<p>Stock Halo called the tokenizer separately for each raw document, built an attention mask in Python and revisited the rows to remove empty outputs. The change batches compatible documents, asks the existing tokenizer for IDs without computing character offsets, and builds Arrow arrays for the IDs and masks in the same pass. It preserves each document’s order and end-of-sequence handling.</p>
+<figure><div class="table-wrap"><table>
+<thead><tr><th scope="col">Mistral Small 4 workload</th><th scope="col">Stock</th><th scope="col">Candidate</th><th scope="col">Throughput gain</th></tr></thead>
+<tbody><tr><th scope="row">Tokenizer · million tokens/s</th><td>4.77</td><td>7.45</td><td>56.3%</td></tr>
+<tr><th scope="row">Packed preparation · input rows/s</th><td>4,322</td><td>6,598</td><td>52.7%</td></tr></tbody></table></div>
+<figcaption>Medians of three interleaved cold runs per version on each reference row. The organizer’s timing noise margins were 2.2% and 2.9%, respectively. <a href="evidence/tokenization.json">Tokenizer runs</a> · <a href="evidence/packed-preparation.json">Packed runs</a></figcaption></figure>
+<p>The tokenizer produced 104,641,091 IDs from the pinned FineWeb-Edu sample. The independent packing comparison timed input loading through writing and reading back the prepared training dataset. The organizer’s kit compared every block of token IDs and packed sequence lengths. Its checks also covered inputs, cold launches and wall time. <a href="evidence/output-digests.json">Output hashes</a></p>
+<h2>What broke along the way</h2>
+<p>A prototype passed the benchmark while changing the behavior of datasets that already contained an <code>input_ids</code> column. For a boolean column, stock Halo returned booleans and the prototype returned integer token IDs. The candidate checks dataset formatting, existing columns and tokenizer customization before selecting the faster path. Specialized inputs use Halo’s existing implementation. The compatibility revision matched stock across 75 general cases, nine tokenizer overrides and 22 additional dataset and wrapper cases. <a href="evidence/dataset-contract-results.json">Compatibility checks</a></p>
+<p>Batching also kept more Rust encoding objects alive on long documents. The final change divides a batch at document boundaries when it exceeds 4,194,304 Unicode characters. In a separate local stress test using the Qwen tokenizer and 64 long ASCII documents, median packed-mode peak memory was 975 MiB on stock, 1,070 MiB with the initial batched version and 779 MiB with the bound. Each variant ran twice in a fresh process. The bound’s direct Mistral throughput difference of +1.2% was within the 5.4% noise margin. <a href="evidence/batch-memory-results.json">Memory runs</a> · <a href="evidence/memory-bound-ablation.json">Direct throughput comparison</a></p>
+<p>All 55 tests passed in the official Halo container across raw-text batching, rejection sentinels and preprocessing. The two new tests cover the existing boolean-column case and verify that splitting a batch preserves document order, token IDs and masks. <a href="evidence/regression-tests.json">Test command and result</a></p>
+<h2>How much sooner can training start?</h2>
+<p>We ran stock and candidate alternately on one H200 and clocked the time from 100,000 raw documents to a synchronized AdamW update in Halo’s trainer. Each launch loaded the pretrained Ministral 3 3B Instruct BF16 checkpoint from local disk and used rank-8 LoRA. Documents were truncated to 512 tokens. Before timing, we verified that the Small 4 tokenizer and the checkpoint’s own tokenizer produced the same IDs and masks across all 100,000 documents.</p>
+<figure><div class="table-wrap"><table>
+<thead><tr><th scope="col">Ministral 3B · median over three launches</th><th scope="col">Stock</th><th scope="col">Candidate</th></tr></thead>
+<tbody><tr><th scope="row">Prepare the documents</th><td>36.51 s</td><td>30.07 s</td></tr>
+<tr><th scope="row">Start trainer and finish one update</th><td>22.84 s</td><td>22.82 s</td></tr>
+<tr><th scope="row">Raw documents to first update</th><td>59.32 s</td><td>52.96 s</td></tr></tbody></table></div>
+<figcaption>The total is the median of the individually timed launches. Network downloads took 44.30 seconds before the comparison. Each launch rebuilt the prepared data and started a new trainer process.</figcaption></figure>
+<p>The candidate saved 6.20, 6.50 and 6.44 seconds across the three pairs. That’s 10.72% less elapsed time at the side medians. All six launches produced identical prepared records, the same loss of 2.323897, and the same checksum for the updated adapter matrix we observed. This result covers the first step on a 3B model. Later steps and full training runs were outside the measurement. <a href="evidence/training-start.json">Six launches and parameter checksums</a></p>
+<h2>How to reproduce</h2>
+<p>Use the official Halo Blackwell 1.3.0 image on an RTX PRO 6000 host with at least 16 usable CPUs. The row uses the public Mistral tokenizer and the first 100,000 documents of FineWeb-Edu <code>sample-10BT</code>. With a fresh scratch root and Hub cache, run this command from each checkout.</p>
+<pre><code>python scripts/benchmarks/reference/compare.py measure mistral-small-4-tokenization-cpu16</code></pre>
+<p>On a fresh RTX PRO 6000 worker we ran that exact command four times, each with an empty Hub cache and scratch directory. Including the public downloads, stock took 74.34 and 71.55 seconds, and the candidate took 60.36 and 60.99 seconds. The manifest allows two minutes per invocation. <a href="evidence/judge-replay.json">Cold replay on the declared hardware</a></p>
+<p>For the scored comparison, run the following from the candidate checkout. The stock revision is <code>2e91de0e3aab1387d608845ecc3ec119c7924775</code> and the measured candidate is <code>5e8c004a7cb95dfb177d3723f7e3f6e520e7b1a2</code>.</p>
+<pre><code>python scripts/benchmarks/reference/compare.py run mistral-small-4-tokenization-cpu16 --base 2e91de0e3aab1387d608845ecc3ec119c7924775 --root /scratch/halo-reference
+python scripts/benchmarks/reference/compare.py report /scratch/halo-reference/results/mistral-small-4-tokenization-cpu16</code></pre>
+<h2>Platforms used</h2>
+<p>Hugging Face Jobs ran the scored tokenizer comparison, its memory-bound comparison and the separate packing benchmark. The two jobs used one NVIDIA RTX PRO 6000 Blackwell Server Edition per job for a combined 921 seconds of running time. Sixteen pinned CPUs did the preparation work. The Hugging Face Hub supplied the public data and tokenizer. Codex helped implement and test the change. Claude Code challenged timing reproducibility, and Gemini through AGY reviewed dataset behavior and memory use. <a href="evidence/hardware.json">Hardware and job records</a></p>
+<p>A fresh RTX PRO 6000 worker ran the single-command timing check. An H200 ran the supplementary timing and training experiments, and a separate CPU worker ran the regression suite. The training experiment used HF Jobs ephemeral storage for the weights and data. <a href="evidence/h200-judge-replay.json">H200 command timing</a> · <a href="evidence/training-start-jobs.json">Training job receipts</a></p>
+<h2>Scope and materials</h2>
+<p>This entry measures raw-text preparation. A single very large document must still fit memory, and custom tokenizers and formatted datasets can take the original path. Training-step throughput, generation speed and model accuracy are separate outcomes.</p>
+<p>The implementation builds on Halo’s preprocessing and reference kit, Hugging Face Tokenizers and Datasets, NumPy and Apache Arrow. The public model and dataset provide the tokenizer and input documents. <a href="https://github.com/whitecircle/halo/tree/2e91de0e3aab1387d608845ecc3ec119c7924775">Halo source</a> · <a href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d">Mistral tokenizer</a> · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9">FineWeb-Edu</a> · <a href="https://github.com/huggingface/tokenizers">Tokenizers</a> · <a href="https://github.com/huggingface/datasets">Datasets</a> · <a href="https://numpy.org/">NumPy</a> · <a href="https://arrow.apache.org/">Arrow</a></p>
+</article></main></body></html>
