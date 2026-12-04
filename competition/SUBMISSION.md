@@ -17,6 +17,8 @@ Halo used to encode raw documents individually, construct attention masks as Pyt
 
 On one RTX 6000 PRO machine with 16 pinned CPUs, stock Halo processed **4,769,011.1 text-tokens/s** and the candidate processed **7,451,840.3 text-tokens/s**. The whole sample was the row’s only point. The kit measured three cold launches per side after one discarded warm-up per side. Preparation is deterministic. All input, batch-digest, cold-launch and whole-launch checks passed. In the separate packing benchmark, throughput increased from 4,322.3 to 6,598.0 input rows/s. [Tokenizer evidence](writeup/evidence/tokenization.json) · [Packing evidence](writeup/evidence/packed-preparation.json)
 
+The same official tokenizer comparison on a second host (H200, 16 pinned CPUs) gained 52.88%, with all output checks passing. [H200 replication](writeup/evidence/h200-tokenization.json)
+
 A separate H200 test timed raw documents through one optimizer update on pretrained Ministral 3B. Median elapsed time fell from 59.32 s to 52.96 s across three alternating pairs. All six runs matched on prepared data, step-one loss and the observed adapter matrix after its update. [Measurements](writeup/evidence/training-start.json) · [Training replay](mistral/training_start/README.md)
 
 ## How to reproduce
