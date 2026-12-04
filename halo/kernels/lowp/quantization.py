@@ -291,7 +291,7 @@ def quantize_nvfp4(t: torch.Tensor, axis: int = -1) -> BlockScaledTensor:
     return _quantize_fp4(t, axis, FORMAT_BLOCK_SIZE["nvfp4"], _nvfp4_core, pow2_scale=_POW2_SCALE["nvfp4"])
 
 
-def dequantize(q: BlockScaledTensor) -> torch.Tensor:
+def dequantize(q: BlockScaledTensor, *, global_scale_last: bool = False) -> torch.Tensor:
     work, axis = _move_axis_last(q.data, q.axis)
     scales, _ = _move_axis_last(q.scales, q.axis)
     if q.packed:
@@ -304,10 +304,12 @@ def dequantize(q: BlockScaledTensor) -> torch.Tensor:
     else:
         elems = work.float()
     scale_f = _e8m0_to_float(scales) if q.pow2_scale else scales.float()
-    if q.global_scale is not None:
+    if q.global_scale is not None and not global_scale_last:
         scale_f = scale_f * q.global_scale
     lead, k = elems.shape[:-1], elems.shape[-1]
     out = (elems.reshape(*lead, k // q.block_size, q.block_size) * scale_f.unsqueeze(-1)).reshape(*lead, k)
+    if q.global_scale is not None and global_scale_last:
+        out = out * q.global_scale
     return _restore_axis(out, axis, q.data.ndim).to(torch.bfloat16)
 
 

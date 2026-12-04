@@ -44,6 +44,7 @@ class FrozenExpertBank:
     data: torch.Tensor
     scales: torch.Tensor
     global_scale: torch.Tensor | None = None
+    global_scale_last: bool = False
 
     def __post_init__(self) -> None:
         if self.quant_format not in ("nvfp4", "mxfp8"):
@@ -88,7 +89,11 @@ class FrozenExpertBank:
             with torch.profiler.record_function(f"frozen_bank.dequantize_fused[{self.quant_format}]"):
                 global_scale = None if self.global_scale is None else self.global_scale[start:end]
                 return dequantize_bank_triton(
-                    self.data[start:end], self.scales[start:end], global_scale, self.quant_format
+                    self.data[start:end],
+                    self.scales[start:end],
+                    global_scale,
+                    self.quant_format,
+                    global_scale_last=self.global_scale_last,
                 )
         if self.data.is_cuda:
             warn_once(
@@ -117,7 +122,7 @@ class FrozenExpertBank:
                     pow2_scale=not packed,
                     global_scale=None if self.global_scale is None else self._row_global_scale(lo, hi),
                 )
-                out[lo - start : hi - start] = dequantize(chunk)
+                out[lo - start : hi - start] = dequantize(chunk, global_scale_last=self.global_scale_last)
         return out
 
     def _row_global_scale(self, start: int, end: int) -> torch.Tensor:
@@ -131,7 +136,11 @@ def warm_fused_dequant_kernels(banks: Iterable[FrozenExpertBank]) -> None:
     compiles it. A bank on the eager path launches nothing."""
     warmed = set()
     for bank in banks:
-        variant = (bank.quant_format, bank.in_features)
+        variant = (
+            bank.quant_format,
+            bank.in_features,
+            bank.global_scale_last if bank.quant_format == "nvfp4" else False,
+        )
         if variant not in warmed and supports_fused_dequant(bank.data, bank.in_features):
             warmed.add(variant)
             bank.dequantize_linear(0, 1)
@@ -168,7 +177,11 @@ def build_frozen_banks(
             global_scale = global_scale.contiguous()
         quant_format = "nvfp4" if data.dtype == torch.uint8 else "mxfp8"
         banks[slot.weight] = FrozenExpertBank(
-            quant_format, data[rows].contiguous(), scales[rows].contiguous(), global_scale
+            quant_format,
+            data[rows].contiguous(),
+            scales[rows].contiguous(),
+            global_scale,
+            global_scale_last=match_bf16_load,
         )
     return banks
 

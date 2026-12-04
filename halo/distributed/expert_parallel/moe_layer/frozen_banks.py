@@ -54,7 +54,13 @@ class EPFrozenBankMixin:
     def build_frozen_bank(self, name: str) -> FrozenExpertBank:
         """The bank over this layer's current buffers, so a device move is seen."""
         data, scales, global_scale = (getattr(self, f"{name}{part}", None) for part in _FROZEN_PARTS)
-        return FrozenExpertBank(self._frozen_formats[name], data, scales, global_scale)
+        return FrozenExpertBank(
+            self._frozen_formats[name],
+            data,
+            scales,
+            global_scale,
+            global_scale_last=self.ep_size == 1 and self.FAMILY is INKLING2_LOOP,
+        )
 
     def frozen_expert_banks(self) -> tuple[FrozenExpertBank, ...]:
         return tuple(self.build_frozen_bank(name) for name in getattr(self, "_frozen_formats", ()))

@@ -62,6 +62,18 @@ def test_nvfp4_dequantization_matches_the_release_arithmetic():
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 
 
+def test_inkling_uses_transformers_order_at_a_bf16_rounding_boundary():
+    # Code 3 is 1.5. These valid release-format scales place the two FP32 orders on opposite sides of a BF16 tie.
+    data = torch.full((1, 1, 8), 0x33, dtype=torch.uint8)
+    scales = torch.full((1, 1, 1), 0.021484375).to(torch.float8_e4m3fn)
+    factor = torch.tensor([0.059814453125]) / 2688
+    native = FrozenExpertBank("nvfp4", data, scales, factor, global_scale_last=True).dequantize_linear()
+    default = FrozenExpertBank("nvfp4", data, scales, factor).dequantize_linear()
+    expected = ((1.5 * scales.float()) * factor).bfloat16()
+    assert torch.equal(native, expected.expand_as(native))
+    assert not torch.equal(default, native)
+
+
 def test_nvfp4_low_nibble_is_the_first_element():
     """0x71 holds code 1 (0.5) low and code 7 (6.0) high; a swapped decode reads 6.0 first."""
     data = torch.full((1, 1, 8), 0x71, dtype=torch.uint8)
@@ -176,9 +188,9 @@ def fused_launches(monkeypatch):
     """The fused kernel replaced by a recorder of its arguments, which answers with the eager dequantization."""
     launches = []
 
-    def record(data, scales, global_scale, quant_format):
+    def record(data, scales, global_scale, quant_format, *, global_scale_last=False):
         launches.append((data, scales, global_scale, quant_format))
-        plain = FrozenExpertBank(quant_format, data.as_subclass(torch.Tensor), scales, global_scale)
+        plain = FrozenExpertBank(quant_format, data.as_subclass(torch.Tensor), scales, global_scale, global_scale_last)
         return plain.dequantize_linear()
 
     monkeypatch.setattr(frozen_bank, "dequantize_bank_triton", record)

@@ -31,7 +31,14 @@ def _e2m1(code):
 # neither compiles another.
 @triton.jit(do_not_specialize=["rows_per_scale"], do_not_specialize_on_alignment=["global_ptr"])
 def _nvfp4_bank_kernel(
-    data_ptr, scales_ptr, global_ptr, out_ptr, rows_per_scale, K: tl.constexpr, BLOCK_K: tl.constexpr
+    data_ptr,
+    scales_ptr,
+    global_ptr,
+    out_ptr,
+    rows_per_scale,
+    K: tl.constexpr,
+    BLOCK_K: tl.constexpr,
+    GLOBAL_LAST: tl.constexpr,
 ):
     """Row ``row`` of ``[E * N, K]``, columns ``[col0, col0 + BLOCK_K)``: low nibble first, a fp8 scale per 16
     elements times the fp32 global scale of the row's group (``rows_per_scale`` rows each, contiguous ``[E, G]``),
@@ -41,8 +48,13 @@ def _nvfp4_bank_kernel(
     packed = tl.load(data_ptr + row * (K // 2) + col0 // 2 + tl.arange(0, BLOCK_K // 2)).to(tl.int32)
     elements = tl.reshape(tl.join(_e2m1(packed & 0x0F), _e2m1(packed >> 4)), [BLOCK_K // 16, 16])
     scales = tl.load(scales_ptr + row * (K // 16) + col0 // 16 + tl.arange(0, BLOCK_K // 16)).to(tl.float32)
-    scales = mul_rn(scales, tl.load(global_ptr + row // rows_per_scale))
-    out = tl.reshape(mul_rn(elements, scales[:, None]), [BLOCK_K])
+    factor = tl.load(global_ptr + row // rows_per_scale)
+    if GLOBAL_LAST:
+        # Match the public Inkling Mini converter's FP32 evaluation order before rounding to BF16.
+        values = mul_rn(mul_rn(elements, scales[:, None]), factor)
+    else:
+        values = mul_rn(elements, mul_rn(scales, factor)[:, None])
+    out = tl.reshape(values, [BLOCK_K])
     tl.store(out_ptr + row * K + col0 + tl.arange(0, BLOCK_K), out.to(tl.bfloat16))
 
 
@@ -66,7 +78,12 @@ def supports_fused_dequant(data: torch.Tensor, in_features: int) -> bool:
 
 
 def dequantize_bank_triton(
-    data: torch.Tensor, scales: torch.Tensor, global_scale: torch.Tensor | None, quant_format: str
+    data: torch.Tensor,
+    scales: torch.Tensor,
+    global_scale: torch.Tensor | None,
+    quant_format: str,
+    *,
+    global_scale_last: bool = False,
 ) -> torch.Tensor:
     """bf16 ``[E, N, K]`` of a bank's contiguous CUDA ``data`` (``[E, N, K/2]`` nibbles or ``[E, N, K]`` e4m3) and
     ``scales`` (one per block along ``K``); NVFP4 takes its ``global_scale``, ``[E]`` or ``[E, G]`` over ``G`` equal
@@ -88,6 +105,7 @@ def dequantize_bank_triton(
             global_scale.float().contiguous(),
             out,
             rows_per_expert // scale_groups,
+            GLOBAL_LAST=global_scale_last,
             K=in_features,
             BLOCK_K=FUSED_DEQUANT_BLOCK,
         )
