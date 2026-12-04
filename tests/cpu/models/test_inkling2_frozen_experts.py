@@ -13,7 +13,7 @@ from transformers.models.inkling2.configuration_inkling2 import Inkling2Config, 
 from transformers.models.inkling2.modeling_inkling2 import Inkling2SparseMoeBlock
 
 from halo.callbacks.model_flops import estimate_rank_flops
-from halo.configs.parallelism_arguments import reject_frozen_experts_without_peft_adapters
+from halo.configs.parallelism_arguments import ParallelismArguments, reject_frozen_experts_without_peft_adapters
 from halo.distributed.expert_parallel.families.inkling2 import EPInkling2MoELayer
 from halo.distributed.expert_parallel.families.roster import ep_layer_classes, frozen_bank_families
 from halo.entrypoints import script
@@ -225,6 +225,14 @@ def test_frozen_quantized_experts_builds_beside_an_ep_group(expert_lora):
     """Attention-only LoRA leaves the banks untrained, as expert LoRA leaves them frozen."""
     config = make_parallelism_config(world_size=2, gpus_per_node=2, expert_lora=expert_lora, **_FROZEN_OK)
     assert config.frozen_quantized_experts
+
+
+def test_packed_expert_environment_default_preserves_explicit_config(monkeypatch):
+    monkeypatch.delenv("HALO_FROZEN_QUANTIZED_EXPERTS", raising=False)
+    assert not ParallelismArguments().frozen_quantized_experts
+    monkeypatch.setenv("HALO_FROZEN_QUANTIZED_EXPERTS", "1")
+    assert ParallelismArguments().frozen_quantized_experts
+    assert not ParallelismArguments(frozen_quantized_experts=False).frozen_quantized_experts
 
 
 def test_frozen_quantized_experts_on_one_gpu_require_grouped_gemm():

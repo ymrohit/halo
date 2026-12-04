@@ -7,7 +7,7 @@ from halo.config_validation import ValidatedConfig, present, require_int
 from halo.distributed.expert_parallel.config import EPBufferBackend
 from halo.distributed.parallelism_config import ParallelismConfig
 from halo.distributed.parallelism_rules import AXES, EPScope, PPSchedule, reject_cross_domain_determinism
-from halo.env import env_str
+from halo.env import env_flag, env_str
 from halo.kernels.lowp.spec import LowpBackend, LowpBackwardPrecision, LowpPrecision, LowpSpec
 from halo.models.moe.expert_lora_spec import ExpertLoraSpec, expert_target_projections
 from halo.models.moe.family_specs import INKLING2_PRE_524_ATTENTION_NAMES, MUSE_SPARK_ATTENTION_TARGETS
@@ -165,10 +165,11 @@ class ParallelismArguments(ValidatedConfig):
         },
     )
     frozen_quantized_experts: bool = field(
-        default=ParallelismConfig.frozen_quantized_experts,
+        default_factory=lambda: env_flag("HALO_FROZEN_QUANTIZED_EXPERTS", ParallelismConfig.frozen_quantized_experts),
         metadata={
             "help": "Keep a block-scaled release's routed experts in their shipped NVFP4/MXFP8 layout as a frozen "
             "base, dequantized per expert GEMM, instead of a bf16 copy. "
+            "HALO_FROZEN_QUANTIZED_EXPERTS sets its default. "
             "See agent-docs/optimization/low-precision-moe-kernels.md#frozen-expert-banks."
         },
     )

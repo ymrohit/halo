@@ -158,9 +158,8 @@ class ParallelismConfig:
             )
         if self.frozen_quantized_experts:
             needs = {
-                "expert_parallel_size >= 2 or one GPU with grouped GEMM": self.ep_size >= 2 or (
-                    self.world_size == 1 and self.use_grouped_gemm
-                ),
+                "expert_parallel_size >= 2 or one GPU with grouped GEMM": self.ep_size >= 2
+                or (self.world_size == 1 and self.use_grouped_gemm),
                 # A bank is sliced on the expert axis only, so every expert-TP rank would hold the full FFN width.
                 "expert_tensor_parallel_size: 1": self.expert_tp_size == 1,
                 "ep_lazy_loading: true": self.ep_lazy_loading,

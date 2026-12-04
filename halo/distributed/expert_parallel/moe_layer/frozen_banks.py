@@ -33,7 +33,10 @@ class EPFrozenBankMixin:
             super()._adopt_expert_params(experts, weights_already_sharded=weights_already_sharded)
             return
         banks = build_frozen_banks(
-            experts, slots, self.expert_start, self.expert_end,
+            experts,
+            slots,
+            self.expert_start,
+            self.expert_end,
             already_sharded=weights_already_sharded,
             match_bf16_load=self.ep_size == 1 and self.FAMILY is INKLING2_LOOP,
         )
