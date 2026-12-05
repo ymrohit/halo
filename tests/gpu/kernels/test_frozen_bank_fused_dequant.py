@@ -23,13 +23,15 @@ DEV = "cuda"
 SHAPES = ((4608, 4608), (4608, 2304))
 # An odd row count at one block of columns: a one-expert slice's MXFP8 scales start off 16-byte alignment.
 ODD_ROWS_SHAPE = (3, 256)
+# Mini down projection; four representative rows keep the width and edge values.
+MINI_DOWN_SHAPE = (4, 1152)
 # Muse Spark's: gate/up [2M, H_moe] with one global scale per half, down [H_moe, M], at 4096 each; (N, K, groups).
 SPARK_SHAPES = ((8192, 4096, 2), (4096, 4096, 1))
 # Local experts of the release's 256 at EP8 and EP4.
 SPARK_LOCAL_EXPERTS = (32, 64)
 
 
-def _eager(data, scales, global_scale, quant_format) -> torch.Tensor:
+def _eager(data, scales, global_scale, quant_format, *, global_scale_last=False) -> torch.Tensor:
     """The block-scaled oracle, a global of ``[E]`` or ``[E, G]`` broadcast to each row's group."""
     packed = quant_format == "nvfp4"
     if global_scale is not None:
@@ -44,7 +46,8 @@ def _eager(data, scales, global_scale, quant_format) -> torch.Tensor:
             packed=packed,
             pow2_scale=not packed,
             global_scale=global_scale,
-        )
+        ),
+        global_scale_last=global_scale_last,
     )
 
 
@@ -72,10 +75,11 @@ def _bank(quant_format: str, experts: int, n: int, k: int, generator: torch.Gene
 def check_bitwise() -> None:
     generator = torch.Generator(device=DEV).manual_seed(0)
     for quant_format in ("nvfp4", "mxfp8"):
-        for n, k in SHAPES:
+        for n, k in (*SHAPES, MINI_DOWN_SHAPE):
             data, scales, global_scale = _bank(quant_format, 3, n, k, generator)
-            fused = dequantize_bank_triton(data, scales, global_scale, quant_format)
-            eager = _eager(data, scales, global_scale, quant_format)
+            mini_order = (n, k) == MINI_DOWN_SHAPE and quant_format == "nvfp4"
+            fused = dequantize_bank_triton(data, scales, global_scale, quant_format, global_scale_last=mini_order)
+            eager = _eager(data, scales, global_scale, quant_format, global_scale_last=mini_order)
             same = torch.equal(fused.view(torch.int16), eager.view(torch.int16))
             assert same, (
                 f"{quant_format} [{n}, {k}]: {int((fused.view(torch.int16) != eager.view(torch.int16)).sum())} bits differ"

@@ -202,6 +202,7 @@ def fused_launches(monkeypatch):
     [
         (True, FUSED_DEQUANT_BLOCK, True),
         (True, 18 * FUSED_DEQUANT_BLOCK, True),
+        (True, 1152, True),
         (True, FUSED_DEQUANT_BLOCK // 2, False),
         (True, FUSED_DEQUANT_BLOCK + 32, False),
         (False, FUSED_DEQUANT_BLOCK, False),

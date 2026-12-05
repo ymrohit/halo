@@ -9,8 +9,9 @@ import triton.language as tl
 from halo.kernels.lowp.fake_quant_triton import mul_rn, pow2
 from halo.kernels.lowp.quantization import E8M0_BIAS, E8M0_NAN
 
-# Output elements per program: a multiple of both formats' block sizes (16, 32) that divides 2304 and 4608.
-FUSED_DEQUANT_BLOCK = 256
+# The minimum tile covers whole NVFP4/MXFP8 scale blocks, including the K=1152 Inkling Mini down projection.
+FUSED_DEQUANT_BLOCK = 128
+_PREFERRED_DEQUANT_BLOCK = 256
 # A kernel reads a module-level value only as a constexpr.
 _E8M0_BIAS = tl.constexpr(E8M0_BIAS)
 _E8M0_NAN = tl.constexpr(E8M0_NAN)
@@ -96,7 +97,9 @@ def dequantize_bank_triton(
             f"{data.device}"
         )
     out = torch.empty((num_experts, rows_per_expert, in_features), dtype=torch.bfloat16, device=data.device)
-    grid = (num_experts * rows_per_expert, in_features // FUSED_DEQUANT_BLOCK)
+    # Keep the previous tile on widths such as 2304 and 4608.
+    block_k = _PREFERRED_DEQUANT_BLOCK if in_features % _PREFERRED_DEQUANT_BLOCK == 0 else FUSED_DEQUANT_BLOCK
+    grid = (num_experts * rows_per_expert, in_features // block_k)
     if quant_format == "nvfp4":
         scale_groups = global_scale.shape[1] if global_scale.dim() == 2 else 1
         _nvfp4_bank_kernel[grid](
@@ -107,10 +110,10 @@ def dequantize_bank_triton(
             rows_per_expert // scale_groups,
             GLOBAL_LAST=global_scale_last,
             K=in_features,
-            BLOCK_K=FUSED_DEQUANT_BLOCK,
+            BLOCK_K=block_k,
         )
     else:
         _mxfp8_bank_kernel[grid](
-            data.contiguous(), scales.contiguous(), out, K=in_features, BLOCK_K=FUSED_DEQUANT_BLOCK
+            data.contiguous(), scales.contiguous(), out, K=in_features, BLOCK_K=block_k
         )
     return out
