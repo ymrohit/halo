@@ -1,0 +1,35 @@
+{
+  "optimizer_seed": 113,
+  "train": 4092,
+  "sanity": 4,
+  "test": 2048,
+  "codes": [
+    "BLR",
+    "BRT",
+    "DRK",
+    "FRM",
+    "OBS",
+    "ROT"
+  ],
+  "positive_counts": [
+    512,
+    48,
+    69,
+    499,
+    44,
+    108
+  ],
+  "positive_weights": [
+    2.6442744751632725,
+    6.0,
+    6.0,
+    2.683356256929595,
+    6.0,
+    6.0
+  ],
+  "answerable_visibly_flawed": 1577,
+  "photos_sha256": {
+    "fit_pool": "1ea8b5e1e9f5ccbb76cb2a5e0ff058619e22e675fc57552922eb2c1b6291d049",
+    "screen": "bff80ff62ec5c716b4968c8c52f66b539566e8ea3e03a7606f229f0a6a205469"
+  }
+}

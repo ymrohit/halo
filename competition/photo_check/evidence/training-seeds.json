@@ -1,0 +1,45 @@
+{
+  "preselected_seed": 113,
+  "same_fit_pool_and_reserved_test_in_all_runs": true,
+  "distinct_source_ids_in_fit_stage_one_and_confirmation": [
+    4096,
+    2048,
+    2048
+  ],
+  "fit_ids_sha256": "b1dbeae113ad3b715f052ab6e7a40c3d44240310cd34f0fcde8bfab82decc2e3",
+  "confirmation_ids_sha256": "e1c1250e412a8f673e9d1c0a97b95a9c5fc85e2071d03d3e17c4333a88d65a64",
+  "strict_criterion_passed_all_seeds": true,
+  "per_seed": {
+    "113": {
+      "artifact_sha256": "9f5a32b5d8cdf991f78c1887e881a1d2a2176e93da09d2a41f1991b84b6817be",
+      "train_seconds": 596.8678596080001,
+      "incumbent_max_absolute_difference_against_seed113_job": {
+        "seed83_binary_logit": 0.0,
+        "seed83_action_probs": 0.0
+      },
+      "confirm_scores_sha256": "97bbbaddb88020e3c4c05fbd2a3f9edb238bd61fd39d51ec075d44980c2e910f",
+      "strict_confirmation_criterion_passed": true
+    },
+    "127": {
+      "artifact_sha256": "33e487b8a30a1ade1da49368081f38ffab74f53e5fb3eae6f31f918cec24e4b3",
+      "train_seconds": 601.2126327359999,
+      "incumbent_max_absolute_difference_against_seed113_job": {
+        "seed83_binary_logit": 0.0,
+        "seed83_action_probs": 0.0
+      },
+      "confirm_scores_sha256": "56281bc8551dfebf7bf2f493d3102880c20805d3afbbb528cb3f42bb95ae755c",
+      "strict_confirmation_criterion_passed": true
+    },
+    "139": {
+      "artifact_sha256": "ea6ea37e8946b18e0a30848aa117495a0f9c64c07b9017788f6365f633f0ce6e",
+      "train_seconds": 607.0700882370002,
+      "incumbent_max_absolute_difference_against_seed113_job": {
+        "seed83_binary_logit": 0.0,
+        "seed83_action_probs": 0.0
+      },
+      "confirm_scores_sha256": "ce2a0f3b2ff69ae1e869eb439e9494eb3c9e9a7a86e47dadce16f5f8ffc697b1",
+      "strict_confirmation_criterion_passed": true
+    }
+  },
+  "interpretation": "Replicates change the continued-training seed while keeping warm start, fit IDs and fresh evaluation photos fixed. They are training stability checks on one held-out study."
+}

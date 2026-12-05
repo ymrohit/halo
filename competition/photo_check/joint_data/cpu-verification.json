@@ -1,0 +1,45 @@
+{
+  "kind": "local CPU input and objective verification",
+  "no_new_fitting_or_cuda": true,
+  "source_rows": {
+    "train": 4092,
+    "sanity": 4,
+    "screen": 2048,
+    "reserve": 2048
+  },
+  "official_labels_and_order_checked": true,
+  "positive_weights": [
+    2.6442744751632725,
+    6.0,
+    6.0,
+    2.683356256929595,
+    6.0,
+    6.0
+  ],
+  "checked_masks": 4092,
+  "preserved_jpeg_bytes_by_split_for_one_verified_parquet_row": {
+    "train": 391890,
+    "sanity": 558581,
+    "screen": 945522,
+    "reserve": 241417
+  },
+  "stored_original_photos": 0,
+  "objective_fixture": {
+    "examples": 2,
+    "multi_label_and_answerable_penalty": true,
+    "causal_positions": [
+      2,
+      1
+    ],
+    "actual_loss": 1.5324969291687012,
+    "manual_softplus_loss": 1.5324969291687012,
+    "gradient_checked": true
+  },
+  "stage_one_message_rows": {
+    "train": 3479,
+    "validation": 14
+  },
+  "warm_tensors": 110,
+  "warm_sha256": "297d4716b85d149dbe0bde3f14c1b3414d180fe3a04974f59349a97322d68659",
+  "cpu_torch": "2.10.0+cu130"
+}

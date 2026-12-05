@@ -1,0 +1,10 @@
+{
+  "base": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "warm_adapter_sha256": "297d4716b85d149dbe0bde3f14c1b3414d180fe3a04974f59349a97322d68659",
+  "full_lora_sha256": "9f5a32b5d8cdf991f78c1887e881a1d2a2176e93da09d2a41f1991b84b6817be",
+  "weight_bytes": 5607280,
+  "seed": 113,
+  "optimizer_steps": 512,
+  "trainable_parameters": 2795520
+}

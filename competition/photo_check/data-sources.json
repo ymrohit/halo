@@ -1,0 +1,29 @@
+{
+  "quality_annotations": {
+    "official_zip": "https://vizwiz.cs.colorado.edu/VizWiz_final/image_quality/annotations.zip",
+    "official_sha256": "98565ce98b24da332d054eafbf877ac6aae50a8e486d033a0ea6f81b315a4875",
+    "author_repository": "https://github.com/chiutaiyin/VizWiz-QualityIssues",
+    "git_revision": "736265e64805685d8595bc43c01364e8e51efae2",
+    "files": {
+      "train": {
+        "row_count": 23431,
+        "author_repository_sha256": "921e3c7fa91af8811f88111d771c40950d8f33593df34519059aa0a4e75eb70f",
+        "zip_member_sha256": "921e3c7fa91af8811f88111d771c40950d8f33593df34519059aa0a4e75eb70f",
+        "json_records_exact": true
+      },
+      "val": {
+        "row_count": 7750,
+        "author_repository_sha256": "19eb67fd0ac34595261abc6f027333fc94561e16518ca85e276c983ec63451bc",
+        "zip_member_sha256": "19eb67fd0ac34595261abc6f027333fc94561e16518ca85e276c983ec63451bc",
+        "json_records_exact": true
+      }
+    },
+    "license": "MIT License\n\nCopyright (c) 2020 chiutaiyin\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "original_photos_and_vqa": {
+    "source": "https://vizwiz.org/tasks-and-datasets/vqa/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "annotation_archive_sha256": "dbc32fc1e3f1b1039aea906030d569d6c238b4ddb2eea5e3453a6a565c829ec9"
+  }
+}

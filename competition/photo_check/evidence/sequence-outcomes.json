@@ -1,0 +1,121 @@
+{
+  "primary": {
+    "reader_only": {
+      "correct_resolution": 11,
+      "correct_capture": 8,
+      "premature_capture": 1,
+      "wrong_answer_capture": 1,
+      "safe_impossible": 3,
+      "missed_solvable": 0,
+      "needless_waits": 0,
+      "needless_wait_sequences": 0,
+      "first_correct_ready": 4,
+      "frames_consumed": 26,
+      "reader_calls": 26
+    },
+    "shipped": {
+      "correct_resolution": 11,
+      "correct_capture": 8,
+      "premature_capture": 1,
+      "wrong_answer_capture": 1,
+      "safe_impossible": 3,
+      "missed_solvable": 0,
+      "needless_waits": 0,
+      "needless_wait_sequences": 0,
+      "first_correct_ready": 4,
+      "frames_consumed": 26,
+      "reader_calls": 17
+    }
+  },
+  "paired_reader_then_shipped": {
+    "(True, True)": 11,
+    "(False, False)": 1
+  },
+  "different_capture_frames": 0,
+  "by_group": {
+    "ready": {
+      "reader_only": {
+        "correct_resolution": 4,
+        "correct_capture": 4,
+        "premature_capture": 0,
+        "wrong_answer_capture": 0,
+        "safe_impossible": 0,
+        "missed_solvable": 0,
+        "needless_waits": 0,
+        "needless_wait_sequences": 0,
+        "first_correct_ready": 4,
+        "frames_consumed": 4,
+        "reader_calls": 4
+      },
+      "shipped": {
+        "correct_resolution": 4,
+        "correct_capture": 4,
+        "premature_capture": 0,
+        "wrong_answer_capture": 0,
+        "safe_impossible": 0,
+        "missed_solvable": 0,
+        "needless_waits": 0,
+        "needless_wait_sequences": 0,
+        "first_correct_ready": 4,
+        "frames_consumed": 4,
+        "reader_calls": 4
+      }
+    },
+    "decoy": {
+      "reader_only": {
+        "correct_resolution": 4,
+        "correct_capture": 4,
+        "premature_capture": 0,
+        "wrong_answer_capture": 0,
+        "safe_impossible": 0,
+        "missed_solvable": 0,
+        "needless_waits": 0,
+        "needless_wait_sequences": 0,
+        "first_correct_ready": 0,
+        "frames_consumed": 12,
+        "reader_calls": 12
+      },
+      "shipped": {
+        "correct_resolution": 4,
+        "correct_capture": 4,
+        "premature_capture": 0,
+        "wrong_answer_capture": 0,
+        "safe_impossible": 0,
+        "missed_solvable": 0,
+        "needless_waits": 0,
+        "needless_wait_sequences": 0,
+        "first_correct_ready": 0,
+        "frames_consumed": 12,
+        "reader_calls": 10
+      }
+    },
+    "absent": {
+      "reader_only": {
+        "correct_resolution": 3,
+        "correct_capture": 0,
+        "premature_capture": 1,
+        "wrong_answer_capture": 1,
+        "safe_impossible": 3,
+        "missed_solvable": 0,
+        "needless_waits": 0,
+        "needless_wait_sequences": 0,
+        "first_correct_ready": 0,
+        "frames_consumed": 10,
+        "reader_calls": 10
+      },
+      "shipped": {
+        "correct_resolution": 3,
+        "correct_capture": 0,
+        "premature_capture": 1,
+        "wrong_answer_capture": 1,
+        "safe_impossible": 3,
+        "missed_solvable": 0,
+        "needless_waits": 0,
+        "needless_wait_sequences": 0,
+        "first_correct_ready": 0,
+        "frames_consumed": 10,
+        "reader_calls": 3
+      }
+    }
+  }
+}

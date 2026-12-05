@@ -1,0 +1,39 @@
+{
+  "provider": "Hugging Face Jobs",
+  "scope": "Private verification jobs for the original reserve and prospective photo cohort, including the two setup failures.",
+  "jobs": {
+    "entrant_private_access_attempt": {
+      "jobId": "6b1372bd5f905d980058544f",
+      "totalMinutes": 4,
+      "totalCostMicroUsd": 333332,
+      "hardwareFlavor": "h200",
+      "startedAt": "2026-12-05T02:11:16.000Z",
+      "completedAt": "2026-12-05T02:14:25.000Z"
+    },
+    "entrant_verified_mount": {
+      "jobId": "6b137409dccc34da945077ad",
+      "totalMinutes": 16,
+      "totalCostMicroUsd": 1333328,
+      "hardwareFlavor": "h200",
+      "startedAt": "2026-12-05T02:16:49.000Z",
+      "completedAt": "2026-12-05T02:31:38.000Z"
+    },
+    "prospective_import_attempt": {
+      "jobId": "6b137426dccc34da945077f3",
+      "totalMinutes": 1,
+      "totalCostMicroUsd": 83333,
+      "hardwareFlavor": "h200",
+      "startedAt": "2026-12-05T02:17:16.000Z",
+      "completedAt": "2026-12-05T02:17:19.000Z"
+    },
+    "prospective_verified": {
+      "jobId": "6b13745c5f905d9800585884",
+      "totalMinutes": 11,
+      "totalCostMicroUsd": 916663,
+      "hardwareFlavor": "h200",
+      "startedAt": "2026-12-05T02:18:11.000Z",
+      "completedAt": "2026-12-05T02:28:53.000Z"
+    }
+  },
+  "total_usd": 2.666656
+}

@@ -1,0 +1,30 @@
+{
+  "train": {
+    "offset": 0,
+    "rows": 4092,
+    "label_sha256": "d15cd50d2e0d94f5cd84394f7af5adcd59e6058be4c817a6f103805ef471dc50",
+    "images_sha256": "9a6073cf1589b12f91dcda8ac2b83218d9e0f20982fa5b4cd8d2d0db01d979df",
+    "first_jpeg_sha256": "0944c01ce301d200e9138c889820c2ac0cc87ff22e08943dcf21f43395b103ad"
+  },
+  "sanity": {
+    "offset": 4092,
+    "rows": 4,
+    "label_sha256": "f634958429c6accd8511dd9f63d3dad6cd7333ea31ef4f8ab965cb9441f18fc3",
+    "images_sha256": "77d29bca0cb89a6345701d911f9464bb773dd28889d53d03815ed284cb50673b",
+    "first_jpeg_sha256": "c7f4065aafe7b3f0c305cff267a6ffa1f2f56d8e2ec67c1d24a4ddfe63680552"
+  },
+  "screen": {
+    "offset": 14336,
+    "rows": 2048,
+    "label_sha256": "961a18a380d58a3e5093612c25e50f08d6877d7ca4a38d28e497d7d2b415bb72",
+    "images_sha256": "bff80ff62ec5c716b4968c8c52f66b539566e8ea3e03a7606f229f0a6a205469",
+    "first_jpeg_sha256": "40e715a3f539d4ca711f54d3a561514e53be0a5f2440beb43a6cf1356489093d"
+  },
+  "reserve": {
+    "offset": 17952,
+    "rows": 2048,
+    "label_sha256": "792a5b21aef5711ea07079c8890787ce5fb17f5938c7561d7c0467787f43e5ba",
+    "images_sha256": "78a6e1f605a99b698a107a32bd1796e6fe42c6fb642437e9de71db1f54dd7b06",
+    "first_jpeg_sha256": "d6eed1b5ba6f3fe5410378d3b3840c3cde198f51d34c878b2fe7b9b038036e33"
+  }
+}

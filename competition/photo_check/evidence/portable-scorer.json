@@ -1,0 +1,40 @@
+{
+  "repo": "YMRohit/halo-vizwiz-posttraining",
+  "revision": "68179afae956ea0328227c264383ec8da39b202e",
+  "stock_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "stock_had_entrant_script": false,
+  "source_sha256": {
+    "competition/photo_check/retake_eval.py": "0103bc5b3fae36d7b13377fc94d96d1ca89f9e656ebf6ad2fde479972ad6d310",
+    "competition/photo_check/retake_eval_model.py": "0b1fd004286aab5a5ef882e99ca4d3d56f032ac76207d31cd7e4b07daf37d3cd",
+    "competition/photo_check/native.py": "72cd430a22430d4eb18998e084cdcf152e7f1f1db12def1a06727e2eb9666a61",
+    "competition/photo_check/action_inference.py": "dcc3e5dd644fdf9645a5dfd0e55b88e066da6c291e6f805a0b301afd11527da0",
+    "competition/photo_check/joint_data.py": "a71f14514163b9f9eeb8c26456bd56d41ae4f23ae73bfada312d6ed7829533c6",
+    "competition/photo_check/sample.py": "f07450d6f3f661567bff92f5bd7675754fcfdc39b919f1fb24fbcfb8fc0bbb59",
+    "competition/photo_check/data-sources.json": "8ad275377a6f4c54fd7b536953682fb004964f682b206296b7e9764039eec9a1",
+    "competition/photo_check/joint_data/splits.json": "63eb6933d5ad77cc76507c1a2d0f8f8f488b7cf939e068522cc15a8e01ec91ab",
+    "competition/photo_check/joint_data/setup.json": "caf58cac8e86faff26898a4e7b03735fb6791dd1cd6e4ec1d6e7fc4610f40ed2"
+  },
+  "cpu_checks": {
+    "stock_portable": {
+      "stdout_sha256": "3fc2240b59fe77e0897d2682d33426070f0d34971fe31dea47c0f6c22949e696",
+      "base_named": 121,
+      "base_answerable": 171,
+      "seed113_named": 225,
+      "seed113_answerable": 94
+    },
+    "candidate_portable": {
+      "stdout_sha256": "3fc2240b59fe77e0897d2682d33426070f0d34971fe31dea47c0f6c22949e696",
+      "base_named": 121,
+      "base_answerable": 171,
+      "seed113_named": 225,
+      "seed113_answerable": 94
+    },
+    "candidate_local": {
+      "stdout_sha256": "3fc2240b59fe77e0897d2682d33426070f0d34971fe31dea47c0f6c22949e696",
+      "base_named": 121,
+      "base_answerable": 171,
+      "seed113_named": 225,
+      "seed113_answerable": 94
+    }
+  }
+}

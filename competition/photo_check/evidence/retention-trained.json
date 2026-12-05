@@ -1,0 +1,122 @@
+{
+  "arithmetic": {
+    "correct": 6,
+    "n": 6,
+    "items": [
+      {
+        "pass": true,
+        "output_sha256": "b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc"
+      },
+      {
+        "pass": true,
+        "output_sha256": "29db0c6782dbd5000559ef4d9e953e300e2b479eed26d887ef3f92b921c06a67"
+      },
+      {
+        "pass": true,
+        "output_sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+      },
+      {
+        "pass": true,
+        "output_sha256": "44cb730c420480a0477b505ae68af508fb90f96cf0ec54c6ad16949dd427f13a"
+      },
+      {
+        "pass": true,
+        "output_sha256": "13671077b66a29874a2578b5240319092ef2a1043228e433e9b006b5e53e7513"
+      },
+      {
+        "pass": true,
+        "output_sha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+      }
+    ]
+  },
+  "knowledge": {
+    "correct": 6,
+    "n": 6,
+    "items": [
+      {
+        "pass": true,
+        "output_sha256": "a0a6ca091c70a95296d9c1bd308ae70eb64bc2ac8a35b2713045510db3d8eddb"
+      },
+      {
+        "pass": true,
+        "output_sha256": "ade4ba57ff4495605cb5ee58592b7a6bf5857d7909bbcb1232fa0e059b93ea67"
+      },
+      {
+        "pass": true,
+        "output_sha256": "3325c2b56f2bd49455356ae390f870bd53352ef2affb17eac0216448a01fa636"
+      },
+      {
+        "pass": true,
+        "output_sha256": "d0d22019186582c6a842762ec016c71601d45dae437ec65a75799d86c8f392c0"
+      },
+      {
+        "pass": true,
+        "output_sha256": "ed657064daf740734d4a4ae31406cb294a17dc2dbd422ce90a86ed9816f0ded4"
+      },
+      {
+        "pass": true,
+        "output_sha256": "5175e55e70ab38846e6bda4e75ffa18299ab70bd6f324db124bf414ac5a7ed45"
+      }
+    ]
+  },
+  "instructions": {
+    "correct": 5,
+    "n": 6,
+    "items": [
+      {
+        "pass": false,
+        "output_sha256": "b37d0605a16938353c18fff0934e32f818be837386dee60bb1a2da2ab6e2961e"
+      },
+      {
+        "pass": true,
+        "output_sha256": "405f9c85ed0dbe94c51f0396cf5d139f03544fbfc4ae626942ec38068a107670"
+      },
+      {
+        "pass": true,
+        "output_sha256": "b78de00e2b562b251dfc52d43a812d5eb4685b4209b91e69ba690b8cfb2758bc"
+      },
+      {
+        "pass": true,
+        "output_sha256": "578ad6f09e4016404bc4fb0ddb63ddb9737fd4be27d8d810614721a7669a294a"
+      },
+      {
+        "pass": true,
+        "output_sha256": "f4a4ce5fa6340a35aa5db0b4b6d31a6fbaa6052356460dbb0537657d803f5be2"
+      },
+      {
+        "pass": true,
+        "output_sha256": "7b346904f63cc07f1d8cc2d88d7dae08a3f088a0e4159d5214c27a6571a51eb4"
+      }
+    ]
+  },
+  "json_tool_selection": {
+    "correct": 6,
+    "n": 6,
+    "items": [
+      {
+        "pass": true,
+        "output_sha256": "a8ebcf992c95e23a68ea6cb390d021aa9d1cc644ae8dda128ede30b5cd433552"
+      },
+      {
+        "pass": true,
+        "output_sha256": "b7d9ccb329f1a4d8f276b6d93e20f25547863ff58d3e4b11c04c36e73f0b3f2d"
+      },
+      {
+        "pass": true,
+        "output_sha256": "5100076e53f0d73ce46839e1811b9205a60e8b50846c854a1bf694945e7af213"
+      },
+      {
+        "pass": true,
+        "output_sha256": "d0c1ab77da1b2cf9a5c2b5059a579bd61c90dafb97a8322e8204d83d82a0ccc5"
+      },
+      {
+        "pass": true,
+        "output_sha256": "7bf4b0835002d1c537d9833894ad888c70d6b42810dac3c0e4743b920be6c22a"
+      },
+      {
+        "pass": true,
+        "output_sha256": "79e18efb3a41e9edb7de15a700c68f864cfb943ee75bb59c6a9eee909d3cd01f"
+      }
+    ]
+  }
+}

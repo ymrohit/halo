@@ -1,0 +1,322 @@
+{
+  "source_sha256": "c0cece397e54e37ad61bf48721476b5e34c80f6b33229921813a15dcc888f323",
+  "cohort": "confirmation",
+  "photos": 1935,
+  "alerts": 385,
+  "methods": {
+    "s83": {
+      "named": 195,
+      "answerable": 111,
+      "target": 233,
+      "named_when_blur_absent": 64
+    },
+    "native": {
+      "named": 225,
+      "answerable": 94,
+      "target": 253,
+      "named_when_blur_absent": 76
+    },
+    "archived_ensemble_joint": {
+      "named": 194,
+      "answerable": 142,
+      "target": 227,
+      "named_when_blur_absent": 46
+    },
+    "archived_gemma_joint": {
+      "named": 177,
+      "answerable": 155,
+      "target": 216,
+      "named_when_blur_absent": 46
+    },
+    "archived_gemma": {
+      "named": 182,
+      "answerable": 149,
+      "target": 214,
+      "named_when_blur_absent": 48
+    },
+    "archived_siglip_matched": {
+      "named": 167,
+      "answerable": 144,
+      "target": 215,
+      "named_when_blur_absent": 46
+    },
+    "ensemble_joint_4096": {
+      "named": 198,
+      "answerable": 127,
+      "target": 231,
+      "named_when_blur_absent": 57
+    },
+    "expanded_direct_4096": {
+      "named": 201,
+      "answerable": 130,
+      "target": 233,
+      "named_when_blur_absent": 59
+    },
+    "specialist_4096": {
+      "named": 212,
+      "answerable": 122,
+      "target": 237,
+      "named_when_blur_absent": 64
+    },
+    "gemma_separate_4096": {
+      "named": 200,
+      "answerable": 128,
+      "target": 226,
+      "named_when_blur_absent": 61
+    },
+    "siglip_separate_4096": {
+      "named": 183,
+      "answerable": 121,
+      "target": 229,
+      "named_when_blur_absent": 55
+    },
+    "quality_question_4096": {
+      "named": 115,
+      "answerable": 187,
+      "target": 165,
+      "named_when_blur_absent": 40
+    },
+    "question_only_4096": {
+      "named": 85,
+      "answerable": 208,
+      "target": 135,
+      "named_when_blur_absent": 36
+    },
+    "specialist_1024": {
+      "named": 200,
+      "answerable": 131,
+      "target": 236,
+      "named_when_blur_absent": 49
+    },
+    "specialist_2048": {
+      "named": 206,
+      "answerable": 121,
+      "target": 241,
+      "named_when_blur_absent": 53
+    },
+    "joint_fusion": {
+      "named": 228,
+      "answerable": 101,
+      "target": 253,
+      "named_when_blur_absent": 72
+    },
+    "incumbent_fusion": {
+      "named": 219,
+      "answerable": 117,
+      "target": 240,
+      "named_when_blur_absent": 71
+    }
+  },
+  "paired_95": {
+    "s83": {
+      "native": {
+        "named_per_100": [
+          -11.59,
+          -3.4
+        ],
+        "interruptions_per_100": [
+          0.63,
+          8.19
+        ]
+      },
+      "specialist_4096": {
+        "named_per_100": [
+          -7.94,
+          1.32
+        ],
+        "interruptions_per_100": [
+          -7.82,
+          0.84
+        ]
+      },
+      "joint_fusion": {
+        "named_per_100": [
+          -12.5,
+          -4.22
+        ],
+        "interruptions_per_100": [
+          -1.17,
+          6.4
+        ]
+      },
+      "incumbent_fusion": {
+        "named_per_100": [
+          -9.75,
+          -2.31
+        ],
+        "interruptions_per_100": [
+          -4.93,
+          2.34
+        ]
+      }
+    },
+    "native": {
+      "s83": {
+        "named_per_100": [
+          3.4,
+          11.59
+        ],
+        "interruptions_per_100": [
+          -8.19,
+          -0.63
+        ]
+      },
+      "specialist_4096": {
+        "named_per_100": [
+          -0.32,
+          9.09
+        ],
+        "interruptions_per_100": [
+          -12.16,
+          -3.46
+        ]
+      },
+      "joint_fusion": {
+        "named_per_100": [
+          -4.19,
+          2.83
+        ],
+        "interruptions_per_100": [
+          -4.95,
+          1.61
+        ]
+      },
+      "incumbent_fusion": {
+        "named_per_100": [
+          -2.61,
+          5.8
+        ],
+        "interruptions_per_100": [
+          -9.65,
+          -1.55
+        ]
+      }
+    },
+    "specialist_4096": {
+      "s83": {
+        "named_per_100": [
+          -1.32,
+          7.94
+        ],
+        "interruptions_per_100": [
+          -0.84,
+          7.82
+        ]
+      },
+      "native": {
+        "named_per_100": [
+          -9.09,
+          0.32
+        ],
+        "interruptions_per_100": [
+          3.46,
+          12.16
+        ]
+      },
+      "joint_fusion": {
+        "named_per_100": [
+          -8.39,
+          -1.53
+        ],
+        "interruptions_per_100": [
+          3.27,
+          9.31
+        ]
+      },
+      "incumbent_fusion": {
+        "named_per_100": [
+          -5.94,
+          0.36
+        ],
+        "interruptions_per_100": [
+          -0.64,
+          5.12
+        ]
+      }
+    },
+    "joint_fusion": {
+      "s83": {
+        "named_per_100": [
+          4.22,
+          12.5
+        ],
+        "interruptions_per_100": [
+          -6.4,
+          1.17
+        ]
+      },
+      "native": {
+        "named_per_100": [
+          -2.83,
+          4.19
+        ],
+        "interruptions_per_100": [
+          -1.61,
+          4.95
+        ]
+      },
+      "specialist_4096": {
+        "named_per_100": [
+          1.53,
+          8.39
+        ],
+        "interruptions_per_100": [
+          -9.31,
+          -3.27
+        ]
+      },
+      "incumbent_fusion": {
+        "named_per_100": [
+          -0.82,
+          5.25
+        ],
+        "interruptions_per_100": [
+          -6.68,
+          -1.12
+        ]
+      }
+    },
+    "incumbent_fusion": {
+      "s83": {
+        "named_per_100": [
+          2.31,
+          9.75
+        ],
+        "interruptions_per_100": [
+          -2.34,
+          4.93
+        ]
+      },
+      "native": {
+        "named_per_100": [
+          -5.8,
+          2.61
+        ],
+        "interruptions_per_100": [
+          1.55,
+          9.65
+        ]
+      },
+      "specialist_4096": {
+        "named_per_100": [
+          -0.36,
+          5.94
+        ],
+        "interruptions_per_100": [
+          -5.12,
+          0.64
+        ]
+      },
+      "joint_fusion": {
+        "named_per_100": [
+          -5.25,
+          0.82
+        ],
+        "interruptions_per_100": [
+          1.12,
+          6.68
+        ]
+      }
+    }
+  }
+}

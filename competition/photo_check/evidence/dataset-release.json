@@ -1,0 +1,73 @@
+{
+  "repo": "YMRohit/halo-vizwiz-posttraining",
+  "revision": "c2a466d0ed90695bd78dfef37853787c759e1a2f",
+  "total_parquet_rows": 11685,
+  "total_bytes": 5431361825,
+  "eligible_index": {
+    "path": "audit/reserve-eligible.jsonl.gz",
+    "sha256": "6f14ff0af115819d7baff8815573c176e4e07316bdc24a15316af85632794449",
+    "rows": 1935,
+    "bytes": 126998,
+    "remote_sha256_match": true,
+    "zero_based_panel_sizes": {
+      "0": 482,
+      "1": 481,
+      "2": 484,
+      "3": 488
+    },
+    "source_raw_rows": 2048,
+    "eligible_after_fit_component_filter": 1935,
+    "exact_jpeg_matches_to_fit": 16,
+    "scores_generated_before_filter": true
+  },
+  "files": {
+    "data/train.parquet": {
+      "rows": 4092,
+      "sha256": "2ee2f56b808d5ece2fc6ba938ab8b38c2085ed40e8cc1048f1e2ed3acf109660",
+      "bytes": 2004953858,
+      "bytes_and_sha256_match": true,
+      "remote_rows": 4092,
+      "remote_schema_matches": true
+    },
+    "data/sanity.parquet": {
+      "rows": 4,
+      "sha256": "74726f35fdb0f39b0573804d61b9e5284fac1ea8b6daeeaca6b7b84fd3d8e7d2",
+      "bytes": 2089389,
+      "bytes_and_sha256_match": true,
+      "remote_rows": 4,
+      "remote_schema_matches": true
+    },
+    "data/screen.parquet": {
+      "rows": 2048,
+      "sha256": "9af69ab3d52904484210e9f7ac732eb110d8ddcb06a4332785cd07debc04704a",
+      "bytes": 1006535464,
+      "bytes_and_sha256_match": true,
+      "remote_rows": 2048,
+      "remote_schema_matches": true
+    },
+    "data/reserve.parquet": {
+      "rows": 2048,
+      "sha256": "b3f003617b897c3ba0e0b4e926a2e2c1b7de14b216e633aa66fdef822f51de84",
+      "bytes": 997458046,
+      "bytes_and_sha256_match": true,
+      "remote_rows": 2048,
+      "remote_schema_matches": true
+    },
+    "warmup/train.parquet": {
+      "rows": 3479,
+      "sha256": "d14b654daab0cab94e49dc6646a8ece53ef7465e1ccb0d98e012c8a22ad01a1c",
+      "bytes": 1419532715,
+      "bytes_and_sha256_match": true,
+      "remote_rows": 3479,
+      "remote_schema_matches": true
+    },
+    "warmup/validation.parquet": {
+      "rows": 14,
+      "sha256": "9eb68ceed46abbc2560638a1cef3d029025b4369a2fbe32c8864251e552af226",
+      "bytes": 658006,
+      "bytes_and_sha256_match": true,
+      "remote_rows": 14,
+      "remote_schema_matches": true
+    }
+  }
+}

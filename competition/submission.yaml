@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,15 +31,15 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Learning which photographic flaw warrants a retake"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Rank photo-question pairs by whether a specific visible flaw warrants interrupting the photographer. Learn from answerable photographs with visible defects as hard negatives."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "python \"$(hf download YMRohit/halo-vizwiz-posttraining --repo-type dataset --revision 68179afae956ea0328227c264383ec8da39b202e --include 'scorer/*' --local-dir \"$HOME/.cache/halo-competition/scorer-68179af\" -q)/scorer/retake_eval.py\" --model YMRohit/halo-retake-seed113-private --revision de76d306da03d96634c8b92c35f9f1e8a613a3c4"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 3     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Human-supported defect named on a crowd-unanswerable photo-question pair"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "correct names per 385 alerts"
+  baseline: 121    # headline number WITHOUT your change (base commit, or the base model)
+  value: 225       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 113
+  conditions: "Same question, image, native seven logits, six training-derived weight corrections, BF16, SDPA, four photos per batch, at most 70 visual tokens per image. Four fixed panels of a reserved slice of the VizWiz publisher training split. Excluding fitting-linked image components leaves 1,935 photos and fixed quotas of 96, 96, 96 and 97 alerts. The seed-113 LoRA was selected before opening the reserve. An answerable question received a flag 171 times with the base and 94 with the tuned model."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"label": "Reserve, frozen original and seed-113 adapter, evaluation seed 113", "baseline": 121, "value": 225}, {"label": "Reserve, frozen original and seed-113 adapter, evaluation seed 127", "baseline": 121, "value": 225}, {"label": "Reserve, frozen original and seed-113 adapter, evaluation seed 139", "baseline": 121, "value": 225}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +102,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/YMRohit/halo-retake-seed113-private"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "competition/photo_check/joint-recipe.yaml"            # path of the Halo config you trained with
+  command: "python competition/photo_check/joint_train.py --work /tmp/halo-photo-train --output /tmp/halo-seed113"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/YMRohit/halo-vizwiz-posttraining"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/photo_check/joint_data.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "python \"$(hf download YMRohit/halo-vizwiz-posttraining --repo-type dataset --revision 68179afae956ea0328227c264383ec8da39b202e --include 'scorer/*' --local-dir \"$HOME/.cache/halo-competition/scorer-68179af\" -q)/scorer/retake_eval.py\" --model \"$MODEL\" --seed \"${SEED:-113}\""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/YMRohit/halo-vizwiz-posttraining/resolve/c2a466d0ed90695bd78dfef37853787c759e1a2f/audit/reserve-eligible.jsonl.gz"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -149,17 +149,17 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["https://huggingface.co/google/gemma-4-26B-A4B-it", "https://vizwiz.org/tasks-and-datasets/vqa/", "https://vizwiz.org/tasks-and-datasets/image-quality-issues/", "https://github.com/chiutaiyin/VizWiz-QualityIssues", "https://huggingface.co/google/siglip-base-patch16-224", "https://huggingface.co/facebook/dinov2-base"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/photo_check/evidence/artifact.json", "competition/photo_check/evidence/comparison-hardware.json", "competition/photo_check/evidence/continuation-cost.json", "competition/photo_check/evidence/cutoff.json", "competition/photo_check/evidence/dataset-release.json", "competition/photo_check/evidence/defects.json", "competition/photo_check/evidence/entrant-h200.json", "competition/photo_check/evidence/older-validation.json", "competition/photo_check/evidence/portable-scorer.json", "competition/photo_check/evidence/prospective-provenance.json", "competition/photo_check/evidence/prospective.json", "competition/photo_check/evidence/reserve-comparison.json", "competition/photo_check/evidence/retention-base.json", "competition/photo_check/evidence/retention-trained.json", "competition/photo_check/evidence/sequence-outcomes.json", "competition/photo_check/evidence/trained-controls.json", "competition/photo_check/evidence/training-seeds.json", "competition/photo_check/evidence/training.json", "competition/photo_check/evidence/verification-cost.json"]       # paths with logs, traces or profiles
+agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}, {"name": "AGY", "model": "gemini-4-carbon-low"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Private working draft. Public model, data, writeup, X post and final hand-in are pending."           # free form: anything else the judges should know
+limitations: "Primary measurements use withheld photos from the publisher training split. The outcome is agreement with human quality and answerability labels. Photographer identities are unavailable and human follow-up benefit remains unmeasured."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {"model": "google/gemma-4-26B-A4B-it", "base_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52", "checkpoint_revision": "de76d306da03d96634c8b92c35f9f1e8a613a3c4", "adapter_sha256": "9f5a32b5d8cdf991f78c1887e881a1d2a2176e93da09d2a41f1991b84b6817be", "warm_start": "https://huggingface.co/YMRohit/halo-vizwiz-warm83/tree/828a87274671955de29608e577649b8ee031069b", "alternate_training_seeds": "127 and 139 produced 238 and 233 supported names at the same 385-alert budget.", "full_writeup_source": "competition/photo_check/writeup.md", "prospective_cohort": "4,267 previously unused photos, 848 alerts per model, 253 vs 518 supported warnings and 362 vs 203 warnings on answerable questions (original vs tuned). 31.25 more supported warnings per 100 alerts (paired 95% interval 27.59 to 35.03).", "evaluator_repetitions": "Each checkpoint ran in three new processes. Every score vector for all 2,048 raw photos matched its original H200 archive exactly.", "dataset_revision": "c2a466d0ed90695bd78dfef37853787c759e1a2f"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

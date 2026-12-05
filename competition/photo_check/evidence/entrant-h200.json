@@ -1,0 +1,372 @@
+{
+  "provider_job": "6b137409dccc34da945077ad",
+  "stage": "COMPLETED",
+  "hardware": {
+    "cuda_device": "NVIDIA H200",
+    "half_precision": "bfloat16",
+    "public_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "hf_token_present": false,
+    "adapter_sha256": "9f5a32b5d8cdf991f78c1887e881a1d2a2176e93da09d2a41f1991b84b6817be"
+  },
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "seeds": [
+    113,
+    127,
+    139
+  ],
+  "sha256_original_score_archive": "33e5a37947be8ad4f1129f7a1146d335c519cc4677e609c1dd6abbea7ebb8f6f",
+  "reference_vector_sha256": {
+    "base": "810c0e5e90f11a33dfc30f221ca5e654cf1c205931a171d0202eadeb4c7afb39",
+    "seed113": "a5e1b9c5c386c07892b2cc0299b1e789017875926c409e9c3f45e0bff1a61324"
+  },
+  "source_sha256": {
+    "competition/photo_check/retake_eval.py": "0103bc5b3fae36d7b13377fc94d96d1ca89f9e656ebf6ad2fde479972ad6d310",
+    "competition/photo_check/retake_eval_model.py": "0b1fd004286aab5a5ef882e99ca4d3d56f032ac76207d31cd7e4b07daf37d3cd",
+    "competition/photo_check/native.py": "72cd430a22430d4eb18998e084cdcf152e7f1f1db12def1a06727e2eb9666a61",
+    "competition/photo_check/action_inference.py": "dcc3e5dd644fdf9645a5dfd0e55b88e066da6c291e6f805a0b301afd11527da0",
+    "competition/photo_check/joint_data.py": "a71f14514163b9f9eeb8c26456bd56d41ae4f23ae73bfada312d6ed7829533c6",
+    "competition/photo_check/sample.py": "f07450d6f3f661567bff92f5bd7675754fcfdc39b919f1fb24fbcfb8fc0bbb59",
+    "competition/photo_check/data-sources.json": "8ad275377a6f4c54fd7b536953682fb004964f682b206296b7e9764039eec9a1",
+    "competition/photo_check/joint_data/splits.json": "63eb6933d5ad77cc76507c1a2d0f8f8f488b7cf939e068522cc15a8e01ec91ab",
+    "competition/photo_check/joint_data/setup.json": "caf58cac8e86faff26898a4e7b03735fb6791dd1cd6e4ec1d6e7fc4610f40ed2"
+  },
+  "access": "No account token in worker. The mounted private adapter was passed to --model by its local snapshot path. The official inputs and base weights were downloaded on ephemeral storage.",
+  "measurements": [
+    {
+      "tag": "base",
+      "seed": 113,
+      "seconds": 173.57205075200181,
+      "summary": {
+        "photos": 1935,
+        "alerts": 385,
+        "named": 121,
+        "answerable": 171,
+        "targets": 184,
+        "panels": [
+          {
+            "panel": 0,
+            "photos": 482,
+            "alerts": 96,
+            "named": 31,
+            "answerable": 46,
+            "targets": 45
+          },
+          {
+            "panel": 1,
+            "photos": 481,
+            "alerts": 96,
+            "named": 32,
+            "answerable": 35,
+            "targets": 50
+          },
+          {
+            "panel": 2,
+            "photos": 484,
+            "alerts": 96,
+            "named": 35,
+            "answerable": 44,
+            "targets": 46
+          },
+          {
+            "panel": 3,
+            "photos": 488,
+            "alerts": 97,
+            "named": 23,
+            "answerable": 46,
+            "targets": 43
+          }
+        ],
+        "model": "google/gemma-4-26B-A4B-it",
+        "partial": false,
+        "source": "reserve",
+        "rows_scored": 2048,
+        "seed": 113,
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+      },
+      "prediction_count": 2048,
+      "score_vector_sha256": "810c0e5e90f11a33dfc30f221ca5e654cf1c205931a171d0202eadeb4c7afb39",
+      "matched_original_counts": true,
+      "matched_original_scores": true
+    },
+    {
+      "tag": "seed113",
+      "seed": 113,
+      "seconds": 143.18068904599932,
+      "summary": {
+        "photos": 1935,
+        "alerts": 385,
+        "named": 225,
+        "answerable": 94,
+        "targets": 253,
+        "panels": [
+          {
+            "panel": 0,
+            "photos": 482,
+            "alerts": 96,
+            "named": 57,
+            "answerable": 25,
+            "targets": 62
+          },
+          {
+            "panel": 1,
+            "photos": 481,
+            "alerts": 96,
+            "named": 52,
+            "answerable": 26,
+            "targets": 61
+          },
+          {
+            "panel": 2,
+            "photos": 484,
+            "alerts": 96,
+            "named": 61,
+            "answerable": 20,
+            "targets": 68
+          },
+          {
+            "panel": 3,
+            "photos": 488,
+            "alerts": 97,
+            "named": 55,
+            "answerable": 23,
+            "targets": 62
+          }
+        ],
+        "model": "/adapter",
+        "partial": false,
+        "source": "reserve",
+        "rows_scored": 2048,
+        "seed": 113,
+        "revision": null
+      },
+      "prediction_count": 2048,
+      "score_vector_sha256": "a5e1b9c5c386c07892b2cc0299b1e789017875926c409e9c3f45e0bff1a61324",
+      "matched_original_counts": true,
+      "matched_original_scores": true
+    },
+    {
+      "tag": "base",
+      "seed": 127,
+      "seconds": 138.88308617498842,
+      "summary": {
+        "photos": 1935,
+        "alerts": 385,
+        "named": 121,
+        "answerable": 171,
+        "targets": 184,
+        "panels": [
+          {
+            "panel": 0,
+            "photos": 482,
+            "alerts": 96,
+            "named": 31,
+            "answerable": 46,
+            "targets": 45
+          },
+          {
+            "panel": 1,
+            "photos": 481,
+            "alerts": 96,
+            "named": 32,
+            "answerable": 35,
+            "targets": 50
+          },
+          {
+            "panel": 2,
+            "photos": 484,
+            "alerts": 96,
+            "named": 35,
+            "answerable": 44,
+            "targets": 46
+          },
+          {
+            "panel": 3,
+            "photos": 488,
+            "alerts": 97,
+            "named": 23,
+            "answerable": 46,
+            "targets": 43
+          }
+        ],
+        "model": "google/gemma-4-26B-A4B-it",
+        "partial": false,
+        "source": "reserve",
+        "rows_scored": 2048,
+        "seed": 127,
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+      },
+      "prediction_count": 2048,
+      "score_vector_sha256": "810c0e5e90f11a33dfc30f221ca5e654cf1c205931a171d0202eadeb4c7afb39",
+      "matched_original_counts": true,
+      "matched_original_scores": true
+    },
+    {
+      "tag": "seed113",
+      "seed": 127,
+      "seconds": 147.61300655899686,
+      "summary": {
+        "photos": 1935,
+        "alerts": 385,
+        "named": 225,
+        "answerable": 94,
+        "targets": 253,
+        "panels": [
+          {
+            "panel": 0,
+            "photos": 482,
+            "alerts": 96,
+            "named": 57,
+            "answerable": 25,
+            "targets": 62
+          },
+          {
+            "panel": 1,
+            "photos": 481,
+            "alerts": 96,
+            "named": 52,
+            "answerable": 26,
+            "targets": 61
+          },
+          {
+            "panel": 2,
+            "photos": 484,
+            "alerts": 96,
+            "named": 61,
+            "answerable": 20,
+            "targets": 68
+          },
+          {
+            "panel": 3,
+            "photos": 488,
+            "alerts": 97,
+            "named": 55,
+            "answerable": 23,
+            "targets": 62
+          }
+        ],
+        "model": "/adapter",
+        "partial": false,
+        "source": "reserve",
+        "rows_scored": 2048,
+        "seed": 127,
+        "revision": null
+      },
+      "prediction_count": 2048,
+      "score_vector_sha256": "a5e1b9c5c386c07892b2cc0299b1e789017875926c409e9c3f45e0bff1a61324",
+      "matched_original_counts": true,
+      "matched_original_scores": true
+    },
+    {
+      "tag": "base",
+      "seed": 139,
+      "seconds": 138.54051404500206,
+      "summary": {
+        "photos": 1935,
+        "alerts": 385,
+        "named": 121,
+        "answerable": 171,
+        "targets": 184,
+        "panels": [
+          {
+            "panel": 0,
+            "photos": 482,
+            "alerts": 96,
+            "named": 31,
+            "answerable": 46,
+            "targets": 45
+          },
+          {
+            "panel": 1,
+            "photos": 481,
+            "alerts": 96,
+            "named": 32,
+            "answerable": 35,
+            "targets": 50
+          },
+          {
+            "panel": 2,
+            "photos": 484,
+            "alerts": 96,
+            "named": 35,
+            "answerable": 44,
+            "targets": 46
+          },
+          {
+            "panel": 3,
+            "photos": 488,
+            "alerts": 97,
+            "named": 23,
+            "answerable": 46,
+            "targets": 43
+          }
+        ],
+        "model": "google/gemma-4-26B-A4B-it",
+        "partial": false,
+        "source": "reserve",
+        "rows_scored": 2048,
+        "seed": 139,
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+      },
+      "prediction_count": 2048,
+      "score_vector_sha256": "810c0e5e90f11a33dfc30f221ca5e654cf1c205931a171d0202eadeb4c7afb39",
+      "matched_original_counts": true,
+      "matched_original_scores": true
+    },
+    {
+      "tag": "seed113",
+      "seed": 139,
+      "seconds": 142.80142551400058,
+      "summary": {
+        "photos": 1935,
+        "alerts": 385,
+        "named": 225,
+        "answerable": 94,
+        "targets": 253,
+        "panels": [
+          {
+            "panel": 0,
+            "photos": 482,
+            "alerts": 96,
+            "named": 57,
+            "answerable": 25,
+            "targets": 62
+          },
+          {
+            "panel": 1,
+            "photos": 481,
+            "alerts": 96,
+            "named": 52,
+            "answerable": 26,
+            "targets": 61
+          },
+          {
+            "panel": 2,
+            "photos": 484,
+            "alerts": 96,
+            "named": 61,
+            "answerable": 20,
+            "targets": 68
+          },
+          {
+            "panel": 3,
+            "photos": 488,
+            "alerts": 97,
+            "named": 55,
+            "answerable": 23,
+            "targets": 62
+          }
+        ],
+        "model": "/adapter",
+        "partial": false,
+        "source": "reserve",
+        "rows_scored": 2048,
+        "seed": 139,
+        "revision": null
+      },
+      "prediction_count": 2048,
+      "score_vector_sha256": "a5e1b9c5c386c07892b2cc0299b1e789017875926c409e9c3f45e0bff1a61324",
+      "matched_original_counts": true,
+      "matched_original_scores": true
+    }
+  ]
+}

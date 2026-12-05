@@ -1,0 +1,48 @@
+{
+  "region": "us-east",
+  "device": "NVIDIA H200",
+  "physical_cpu_cores": 8,
+  "memory_mib": 125000,
+  "timeout_seconds_per_app": 3000,
+  "rates_usd": {
+    "h200_per_second": 0.001386,
+    "core_second": 1.31e-05,
+    "gib_second": 2.22e-06
+  },
+  "source": "https://modal.com/pricing",
+  "rate_checked_utc": "2026-12-04",
+  "region_rate_source": "https://modal.com/docs/guide/region-selection",
+  "narrow_region_multiplier": 1.75,
+  "jobs": {
+    "train_and_screen_113": {
+      "id": "ap-p90kOpWsRKui3CwP5QsCAt",
+      "started": "2026-12-04 17:35:16+00:00",
+      "stopped": "2026-12-04 17:58:24+00:00",
+      "seconds": 1388.0,
+      "estimated_usd": 4.2794
+    },
+    "confirm_113_score_only": {
+      "id": "ap-EeWMwXW2rOdDE3OWzerwtP",
+      "started": "2026-12-04 17:58:49+00:00",
+      "stopped": "2026-12-04 18:07:48+00:00",
+      "seconds": 539.0,
+      "estimated_usd": 1.6618
+    },
+    "train_and_confirm_127": {
+      "id": "ap-rgxJ0XSdwS3DCXR4ACRXsc",
+      "started": "2026-12-04 17:58:49+00:00",
+      "stopped": "2026-12-04 18:23:05+00:00",
+      "seconds": 1456.0,
+      "estimated_usd": 4.4891
+    },
+    "train_and_confirm_139": {
+      "id": "ap-xBZbeIleoVq2BpllF0qXQR",
+      "started": "2026-12-04 17:58:49+00:00",
+      "stopped": "2026-12-04 18:22:14+00:00",
+      "seconds": 1405.0,
+      "estimated_usd": 4.3318
+    }
+  },
+  "estimated_total_usd": 14.7621,
+  "description": "Sum of complete app lifetimes at the listed GPU plus requested CPU and memory rates, multiplied by 1.75 for the narrow US East region. Actual metered charge can differ."
+}

@@ -1,0 +1,41 @@
+{
+  "repo": "YMRohit/halo-vizwiz-posttraining",
+  "revision": "6ed6b5d2916905b86a8f7a2431c8c9b126a22d10",
+  "directory": "audit/prospective",
+  "sha256": {
+    "locked-holdout.json.gz": "f8d7951a03b3282ade2476c0559904186cfc1d5f7c127e47bb9f66b794fe4b24",
+    "paired-scores.json.gz": "4b2d5150c26538f530cb095d4e144c3e77edf929fee98b2767cb81d0f082b81a",
+    "prior-dhashes.json.gz": "eea3ae323447b120e1d67a7d8de5ccc601acad7ba33465e3db742b6cab62edec",
+    "eligibility.json": "dc173a8b9ea58d07f57357c10afad146551607470ff23fa6e9ce7c62b0e37173",
+    "progress.json": "7c5e9dc5db9ccb7389aa108d4c3c313c48b80d6c3b71e34d2bc9d938f9e974d8",
+    "protocol.md": "11d5ccaea83a623f5737ae711d4698c493afd5035091ff05ae5c186c879a5e4c",
+    "compute-lock.md": "d47f8dea6ece30f769390803743e3c59587818b88e81199fe12f47da6857be05",
+    "analyze.py": "cafa6126fc7e2dc4425e8e5e04c153ddc2e94fad4ba6e361afb9eb3b8d6b46ea",
+    "verify_graph.py": "743b5a2dd34b57ffdf4abe57894c88ffb3de781f85703ff96f6798f83500af5e",
+    "provenance.json": "16d5e62ca4e7391663d4ae6d2d5db8d79ac5e4d0204c070c86faadcdd88466ba",
+    "independent-check.json": "96f0f1412e5dbf430c2a3f851252f83930a49802390b4235199d87361f070c75",
+    "result.json": "92ebf22b4bcdfd59175748f7e6dde633982ef3d006423143c5e6b0c605646871",
+    "README.md": "47c4f35c6e3e17f5b371d1826060e2f4a4fd753772e6ed945e5d610f251a2d4b",
+    "checksums.json": "84c8558187ac70d1c2a7fd81bacd1ef3cbe1c45439d06425ac0471b4eb58cc02"
+  },
+  "all_bytes_reread": true,
+  "independent_recheck": {
+    "real_source_labels_verified": 4863,
+    "unique_clean_components": 4267,
+    "per_panel_counts_rechecked": {
+      "base": {
+        "named": 253,
+        "answerable": 362,
+        "target_catches": 416,
+        "alerts": 848
+      },
+      "seed113": {
+        "named": 518,
+        "answerable": 203,
+        "target_catches": 575,
+        "alerts": 848
+      }
+    },
+    "paired_source_sha256": "4b2d5150c26538f530cb095d4e144c3e77edf929fee98b2767cb81d0f082b81a"
+  }
+}

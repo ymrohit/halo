@@ -1,0 +1,10 @@
+{
+  "steps": 512,
+  "elapsed_seconds": 596.8678596080001,
+  "loss": 0.29433578165480867,
+  "peak_gib": 65.73730087280273,
+  "trainable_parameters": 2795520,
+  "warm_start_verified_tensors": 110,
+  "torch_version": "2.11.0+cu130",
+  "device": "NVIDIA H200"
+}

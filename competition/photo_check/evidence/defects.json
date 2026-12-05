@@ -1,0 +1,163 @@
+{
+  "source_sha256": "33e5a37947be8ad4f1129f7a1146d335c519cc4677e609c1dd6abbea7ebb8f6f",
+  "reference": "base-control/reserve-analysis.json > fit_excluded",
+  "photos": 1935,
+  "panel_sizes": [
+    482,
+    481,
+    484,
+    488
+  ],
+  "panel_quotas": [
+    96,
+    96,
+    96,
+    97
+  ],
+  "eligible_targets": 392,
+  "cause_names": {
+    "BLR": "Blur",
+    "BRT": "Excess brightness",
+    "DRK": "Too dark",
+    "FRM": "Framing",
+    "OBS": "Obstruction",
+    "ROT": "Rotation"
+  },
+  "policies": {
+    "base": {
+      "totals": {
+        "alerts": 385,
+        "correct_named": 121,
+        "answerable_flagged": 171
+      },
+      "by_chosen_cause": {
+        "BLR": {
+          "alerts": 10,
+          "correct_named": 6,
+          "answerable_flagged": 3
+        },
+        "BRT": {
+          "alerts": 3,
+          "correct_named": 1,
+          "answerable_flagged": 1
+        },
+        "DRK": {
+          "alerts": 3,
+          "correct_named": 1,
+          "answerable_flagged": 0
+        },
+        "FRM": {
+          "alerts": 369,
+          "correct_named": 113,
+          "answerable_flagged": 167
+        },
+        "OBS": {
+          "alerts": 0,
+          "correct_named": 0,
+          "answerable_flagged": 0
+        },
+        "ROT": {
+          "alerts": 0,
+          "correct_named": 0,
+          "answerable_flagged": 0
+        }
+      },
+      "selected_filenames_sha256": "f42bcf85cabcbf97b249165eba0a38ec9bc4e2167d616cd8c489dcaac92b5e61"
+    },
+    "seed113": {
+      "totals": {
+        "alerts": 385,
+        "correct_named": 225,
+        "answerable_flagged": 94
+      },
+      "by_chosen_cause": {
+        "BLR": {
+          "alerts": 164,
+          "correct_named": 101,
+          "answerable_flagged": 43
+        },
+        "BRT": {
+          "alerts": 6,
+          "correct_named": 6,
+          "answerable_flagged": 0
+        },
+        "DRK": {
+          "alerts": 14,
+          "correct_named": 9,
+          "answerable_flagged": 2
+        },
+        "FRM": {
+          "alerts": 193,
+          "correct_named": 104,
+          "answerable_flagged": 48
+        },
+        "OBS": {
+          "alerts": 3,
+          "correct_named": 2,
+          "answerable_flagged": 0
+        },
+        "ROT": {
+          "alerts": 5,
+          "correct_named": 3,
+          "answerable_flagged": 1
+        }
+      },
+      "selected_filenames_sha256": "42acebb1757cf93f46bea317848a7d2359d676461d31c6de0581b699c097f9a4"
+    }
+  },
+  "delta_seed113_minus_base": {
+    "BLR": {
+      "alerts": 154,
+      "correct_named": 95,
+      "answerable_flagged": 40
+    },
+    "BRT": {
+      "alerts": 3,
+      "correct_named": 5,
+      "answerable_flagged": -1
+    },
+    "DRK": {
+      "alerts": 11,
+      "correct_named": 8,
+      "answerable_flagged": 2
+    },
+    "FRM": {
+      "alerts": -176,
+      "correct_named": -9,
+      "answerable_flagged": -119
+    },
+    "OBS": {
+      "alerts": 3,
+      "correct_named": 2,
+      "answerable_flagged": 0
+    },
+    "ROT": {
+      "alerts": 5,
+      "correct_named": 3,
+      "answerable_flagged": 1
+    }
+  },
+  "net_difference": {
+    "alerts": 0,
+    "correct_named": 104,
+    "answerable_flagged": -77
+  },
+  "blur_share_of_net_gain": 0.9134615384615384,
+  "selected_by_both": 211,
+  "selected_by_each_exclusively": 174,
+  "partition": {
+    "base": {
+      "correct_names_among_shared_alerts": 104,
+      "correct_names_among_exclusive_alerts": 17,
+      "correct_blur_among_shared_alerts": 4,
+      "correct_blur_among_exclusive_alerts": 2
+    },
+    "seed113": {
+      "correct_names_among_shared_alerts": 141,
+      "correct_names_among_exclusive_alerts": 84,
+      "correct_blur_among_shared_alerts": 64,
+      "correct_blur_among_exclusive_alerts": 37
+    }
+  },
+  "interpretation": "Counts use the one emitted name on each selected alert. Human votes can support more than one flaw. Each model ranks the photos independently, so changed selection and changed naming contribute."
+}

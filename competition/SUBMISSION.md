@@ -1,45 +1,30 @@
-# Submission
+# Learning which photographic flaw warrants a retake
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**White Circle Halo Competition · Google DeepMind Gemma post-training · planned public branch `halo-gemma-posttraining`**
 
-## Track
+Team lead: @ymrohit
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+A photographer asks a question about a picture. An imperfect picture can still contain the answer. We trained Gemma to identify the occasions when a specific visible flaw warrants interrupting the photographer. Each of six outputs learns a joint target from two human judgments: people could not answer this question, and a majority saw this flaw. Answerable pictures with a visible defect receive extra weight as negative examples. [Training recipe](photo_check/joint-recipe.yaml) · [Original VizWiz questions](https://vizwiz.org/tasks-and-datasets/vqa/) · [Quality annotations](https://vizwiz.org/tasks-and-datasets/image-quality-issues/)
 
-## What changed and why
+On **1,935 held-out photos with 385 alerts per model**, the original Gemma named a supported flaw **121** times. The selected seed-113 adapter did so **225** times. Alerts on questions people could answer fell from **171 to 94**. Both runs used the same photos, questions, prompt and inference settings. The data came from a reserved part of the publisher’s training split with fitting-linked images excluded. The outcome measures agreement with crowd judgments. An improvement in a photographer’s eventual answer remains unverified. [Matched comparison](photo_check/evidence/reserve-comparison.json) · [Per-defect results](photo_check/evidence/defects.json)
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+On a second set of **4,267 previously unused photos** from the same publisher, both models had 848 alerts. Correctly named warnings rose from **253 to 518**. Alerts on answerable questions fell from **362 to 203**. We fixed the selection and scoring rules before running either model. [Prospective comparison](photo_check/evidence/prospective.json) · [Protocol](photo_check/evidence/prospective-protocol.md)
 
-## Result
+## Reproduction
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
+In the official Halo Hopper image from the repository root, score either model with the same entry point. The experiment used one H200. The selected adapter is a complete LoRA over the pinned Google base.
 
 ```bash
-# the one command from run.command in submission.yaml
+python competition/photo_check/retake_eval.py --model google/gemma-4-26B-A4B-it
+python competition/photo_check/retake_eval.py --model YMRohit/halo-retake-seed113-private --revision de76d306da03d96634c8b92c35f9f1e8a613a3c4
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+The CPU command `python competition/photo_check/retake_eval.py --replay` audits the recorded predictions. [Training and evaluation discussion](photo_check/writeup.md) · [Original model](https://huggingface.co/google/gemma-4-26B-A4B-it)
 
-## What it builds on
+## Platforms used
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Modal hosted Halo training and the original matched H200 comparisons. Hugging Face hosted both adapters, the datasets, three H200 evaluation passes per model and the second photo comparison. [H200 reruns](photo_check/evidence/entrant-h200.json) · [Hardware](photo_check/evidence/comparison-hardware.json) · [Training receipts](photo_check/evidence/continuation-cost.json)
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by @ymrohit on 2026-12-03.

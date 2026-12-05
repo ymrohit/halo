@@ -1,0 +1,25 @@
+{
+  "thresholds": {
+    "seed113": 0.4720121920108795,
+    "seed83": 0.2795441093265167
+  },
+  "rule": "Alert if the maximum corrected joint score is strictly above its frozen screen 80th percentile.",
+  "methods": {
+    "seed113": {
+      "photos": 1935,
+      "warnings": 375,
+      "named": 224,
+      "answerable_interrupted": 88,
+      "coverage": 0.1937984496124031,
+      "named_precision": 0.5973333333333334
+    },
+    "seed83": {
+      "photos": 1935,
+      "warnings": 369,
+      "named": 194,
+      "answerable_interrupted": 100,
+      "coverage": 0.19069767441860466,
+      "named_precision": 0.5257452574525745
+    }
+  }
+}

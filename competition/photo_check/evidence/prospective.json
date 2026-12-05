@@ -1,0 +1,440 @@
+{
+  "status": "complete_locked_cohort",
+  "clean": {
+    "totals": {
+      "base": {
+        "photos": 4267,
+        "alerts": 848,
+        "named": 253,
+        "target_catches": 416,
+        "answerable": 362,
+        "all_gold_targets": 845,
+        "correct_without_any_majority_blur": 104,
+        "descriptive_always_blur_on_same_selected_alerts": 286,
+        "named_by_predicted_flaw": {
+          "BLR": 11,
+          "BRT": 0,
+          "DRK": 2,
+          "FRM": 240,
+          "OBS": 0,
+          "ROT": 0
+        },
+        "misses": {
+          "flagged_target_wrong_name": 163,
+          "flagged_unanswerable_without_majority_flaw": 70,
+          "target_not_flagged": 429
+        }
+      },
+      "seed113": {
+        "photos": 4267,
+        "alerts": 848,
+        "named": 518,
+        "target_catches": 575,
+        "answerable": 203,
+        "all_gold_targets": 845,
+        "correct_without_any_majority_blur": 145,
+        "descriptive_always_blur_on_same_selected_alerts": 405,
+        "named_by_predicted_flaw": {
+          "BLR": 285,
+          "BRT": 10,
+          "DRK": 18,
+          "FRM": 199,
+          "OBS": 3,
+          "ROT": 3
+        },
+        "misses": {
+          "flagged_target_wrong_name": 57,
+          "flagged_unanswerable_without_majority_flaw": 70,
+          "target_not_flagged": 270
+        }
+      }
+    },
+    "panels": {
+      "base": {
+        "1.1": {
+          "photos": 454,
+          "alerts": 90,
+          "named": 26,
+          "target_catches": 39,
+          "answerable": 43
+        },
+        "1.2": {
+          "photos": 453,
+          "alerts": 90,
+          "named": 27,
+          "target_catches": 42,
+          "answerable": 43
+        },
+        "1.3": {
+          "photos": 437,
+          "alerts": 87,
+          "named": 33,
+          "target_catches": 48,
+          "answerable": 32
+        },
+        "1.4": {
+          "photos": 453,
+          "alerts": 90,
+          "named": 27,
+          "target_catches": 47,
+          "answerable": 34
+        },
+        "1.5": {
+          "photos": 442,
+          "alerts": 88,
+          "named": 23,
+          "target_catches": 39,
+          "answerable": 37
+        },
+        "1.6": {
+          "photos": 457,
+          "alerts": 91,
+          "named": 28,
+          "target_catches": 41,
+          "answerable": 44
+        },
+        "1.7": {
+          "photos": 199,
+          "alerts": 39,
+          "named": 12,
+          "target_catches": 17,
+          "answerable": 18
+        },
+        "2.1": {
+          "photos": 458,
+          "alerts": 91,
+          "named": 28,
+          "target_catches": 52,
+          "answerable": 29
+        },
+        "2.2": {
+          "photos": 446,
+          "alerts": 89,
+          "named": 29,
+          "target_catches": 49,
+          "answerable": 35
+        },
+        "2.3": {
+          "photos": 438,
+          "alerts": 87,
+          "named": 20,
+          "target_catches": 42,
+          "answerable": 41
+        },
+        "2.4": {
+          "photos": 30,
+          "alerts": 6,
+          "named": 0,
+          "target_catches": 0,
+          "answerable": 6
+        }
+      },
+      "seed113": {
+        "1.1": {
+          "photos": 454,
+          "alerts": 90,
+          "named": 58,
+          "target_catches": 63,
+          "answerable": 22
+        },
+        "1.2": {
+          "photos": 453,
+          "alerts": 90,
+          "named": 49,
+          "target_catches": 53,
+          "answerable": 31
+        },
+        "1.3": {
+          "photos": 437,
+          "alerts": 87,
+          "named": 60,
+          "target_catches": 63,
+          "answerable": 20
+        },
+        "1.4": {
+          "photos": 453,
+          "alerts": 90,
+          "named": 55,
+          "target_catches": 62,
+          "answerable": 15
+        },
+        "1.5": {
+          "photos": 442,
+          "alerts": 88,
+          "named": 47,
+          "target_catches": 60,
+          "answerable": 18
+        },
+        "1.6": {
+          "photos": 457,
+          "alerts": 91,
+          "named": 56,
+          "target_catches": 60,
+          "answerable": 23
+        },
+        "1.7": {
+          "photos": 199,
+          "alerts": 39,
+          "named": 26,
+          "target_catches": 26,
+          "answerable": 10
+        },
+        "2.1": {
+          "photos": 458,
+          "alerts": 91,
+          "named": 59,
+          "target_catches": 65,
+          "answerable": 18
+        },
+        "2.2": {
+          "photos": 446,
+          "alerts": 89,
+          "named": 56,
+          "target_catches": 65,
+          "answerable": 17
+        },
+        "2.3": {
+          "photos": 438,
+          "alerts": 87,
+          "named": 51,
+          "target_catches": 57,
+          "answerable": 24
+        },
+        "2.4": {
+          "photos": 30,
+          "alerts": 6,
+          "named": 1,
+          "target_catches": 1,
+          "answerable": 5
+        }
+      }
+    }
+  },
+  "raw": {
+    "totals": {
+      "base": {
+        "photos": 4863,
+        "alerts": 968,
+        "named": 283,
+        "target_catches": 485,
+        "answerable": 404,
+        "all_gold_targets": 1027,
+        "correct_without_any_majority_blur": 114,
+        "descriptive_always_blur_on_same_selected_alerts": 322,
+        "named_by_predicted_flaw": {
+          "BLR": 10,
+          "BRT": 4,
+          "DRK": 2,
+          "FRM": 267,
+          "OBS": 0,
+          "ROT": 0
+        },
+        "misses": {
+          "flagged_target_wrong_name": 202,
+          "flagged_unanswerable_without_majority_flaw": 79,
+          "target_not_flagged": 542
+        }
+      },
+      "seed113": {
+        "photos": 4863,
+        "alerts": 968,
+        "named": 613,
+        "target_catches": 677,
+        "answerable": 217,
+        "all_gold_targets": 1027,
+        "correct_without_any_majority_blur": 189,
+        "descriptive_always_blur_on_same_selected_alerts": 457,
+        "named_by_predicted_flaw": {
+          "BLR": 324,
+          "BRT": 25,
+          "DRK": 40,
+          "FRM": 220,
+          "OBS": 2,
+          "ROT": 2
+        },
+        "misses": {
+          "flagged_target_wrong_name": 64,
+          "flagged_unanswerable_without_majority_flaw": 74,
+          "target_not_flagged": 350
+        }
+      }
+    },
+    "panels": {
+      "base": {
+        "1.1": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 29,
+          "target_catches": 44,
+          "answerable": 49
+        },
+        "1.2": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 33,
+          "target_catches": 51,
+          "answerable": 45
+        },
+        "1.3": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 34,
+          "target_catches": 54,
+          "answerable": 42
+        },
+        "1.4": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 33,
+          "target_catches": 55,
+          "answerable": 37
+        },
+        "1.5": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 29,
+          "target_catches": 49,
+          "answerable": 41
+        },
+        "1.6": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 31,
+          "target_catches": 50,
+          "answerable": 44
+        },
+        "1.7": {
+          "photos": 223,
+          "alerts": 44,
+          "named": 12,
+          "target_catches": 17,
+          "answerable": 23
+        },
+        "2.1": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 28,
+          "target_catches": 60,
+          "answerable": 32
+        },
+        "2.2": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 29,
+          "target_catches": 52,
+          "answerable": 40
+        },
+        "2.3": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 25,
+          "target_catches": 53,
+          "answerable": 45
+        },
+        "2.4": {
+          "photos": 32,
+          "alerts": 6,
+          "named": 0,
+          "target_catches": 0,
+          "answerable": 6
+        }
+      },
+      "seed113": {
+        "1.1": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 63,
+          "target_catches": 70,
+          "answerable": 23
+        },
+        "1.2": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 64,
+          "target_catches": 67,
+          "answerable": 30
+        },
+        "1.3": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 70,
+          "target_catches": 73,
+          "answerable": 25
+        },
+        "1.4": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 70,
+          "target_catches": 78,
+          "answerable": 14
+        },
+        "1.5": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 57,
+          "target_catches": 70,
+          "answerable": 23
+        },
+        "1.6": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 62,
+          "target_catches": 69,
+          "answerable": 24
+        },
+        "1.7": {
+          "photos": 223,
+          "alerts": 44,
+          "named": 28,
+          "target_catches": 28,
+          "answerable": 13
+        },
+        "2.1": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 67,
+          "target_catches": 74,
+          "answerable": 19
+        },
+        "2.2": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 64,
+          "target_catches": 73,
+          "answerable": 19
+        },
+        "2.3": {
+          "photos": 512,
+          "alerts": 102,
+          "named": 66,
+          "target_catches": 73,
+          "answerable": 23
+        },
+        "2.4": {
+          "photos": 32,
+          "alerts": 6,
+          "named": 2,
+          "target_catches": 2,
+          "answerable": 4
+        }
+      }
+    }
+  },
+  "paired_ci": {
+    "draws": 10000,
+    "seed": 42113,
+    "named_per_100_flags": [
+      27.59433962264151,
+      35.02653301886788
+    ],
+    "answerable_per_100_flags": [
+      -22.287735849056602,
+      -15.919811320754716
+    ]
+  },
+  "observed_difference_per_100": {
+    "named": 31.25,
+    "answerable": -18.75
+  },
+  "primary_gate_passed": true
+}
