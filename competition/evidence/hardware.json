@@ -1,0 +1,32 @@
+{
+  "id": "6b11b79aeac0109646ac8756",
+  "status": {
+    "stage": "COMPLETED"
+  },
+  "created_at": "2026-12-03T18:40:26.628000+00:00",
+  "started_at": "2026-12-03T18:40:31.440000+00:00",
+  "durations": {
+    "scheduling_secs": 4,
+    "running_secs": 693,
+    "total_secs": 698
+  },
+  "docker_image": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0",
+  "flavor": "rtx-pro-6000",
+  "url": "https://huggingface.co/jobs/YMRohit/6b11b79aeac0109646ac8756",
+  "machine": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.73.04, 97887 MiB",
+  "cpu_quota": "2300000 100000",
+  "patch_sha256": "5bbbbc0fa570f1c6c190f798d51e11b81937800ee4d002f09a1c42c0db15dd23",
+  "commit": "b18f496516b8ea8c8a09a35a0508e50524137f06",
+  "rows_started": [
+    "muse-spark-open-tokenization-cpu16",
+    "muse-glimmer-30b-tokenization-cpu16"
+  ],
+  "row_exits": {
+    "muse-spark-open-tokenization-cpu16": 0,
+    "muse-glimmer-30b-tokenization-cpu16": 0
+  },
+  "first_head_cold_from_row_start_upper_seconds": 66.35,
+  "begin_utc": "2026-12-03T18:40:34.082Z",
+  "first_head_complete_by_utc": "2026-12-03T18:41:40.432Z",
+  "definition": "Historical HF job timestamp from HALO_START with fresh scratch and Hub caches through the start of the next warm-up. Includes official driver and pinned file preparation."
+}

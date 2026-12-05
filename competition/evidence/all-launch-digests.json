@@ -1,0 +1,198 @@
+{
+  "spark": {
+    "base-1": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 23.615,
+      "cpu_seconds": 277.187
+    },
+    "base-2": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 23.9,
+      "cpu_seconds": 279.655
+    },
+    "base-3": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 23.931,
+      "cpu_seconds": 278.556
+    },
+    "head-1": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 15.601,
+      "cpu_seconds": 162.027
+    },
+    "head-2": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 15.59,
+      "cpu_seconds": 161.43
+    },
+    "head-3": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 15.489,
+      "cpu_seconds": 163.416
+    },
+    "warm-up-base": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 23.794,
+      "cpu_seconds": 281.805
+    },
+    "warm-up-head": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 15.714,
+      "cpu_seconds": 161.459
+    }
+  },
+  "glimmer": {
+    "base-1": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 24.286,
+      "cpu_seconds": 274.245
+    },
+    "base-2": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 30.364,
+      "cpu_seconds": 278.05
+    },
+    "base-3": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 38.227,
+      "cpu_seconds": 286.999
+    },
+    "head-1": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 16.293,
+      "cpu_seconds": 165.897
+    },
+    "head-2": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 16.57,
+      "cpu_seconds": 166.961
+    },
+    "head-3": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 21.232,
+      "cpu_seconds": 171.192
+    },
+    "warm-up-base": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 24.615,
+      "cpu_seconds": 275.63
+    },
+    "warm-up-head": {
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 100954325,
+      "tokenize_s": 16.485,
+      "cpu_seconds": 165.519
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "purpose": "Clean judge-command cold correctness check on local unranked i9-13900K/RTX 4090 host (CPU-only 16 workers), no new official score. Independent empty HF_HOME and scratch root per side.",
+  "command": "python scripts/benchmarks/reference/compare.py measure muse-spark-open-tokenization-cpu16 --root <fresh-root>",
+  "runs": {
+    "stock": {
+      "source": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+      "row": "muse-spark-open-tokenization-cpu16",
+      "seconds_start_to_reference_line": 63.33,
+      "source_log_birth_utc": "2026-12-05T02:44:48.127856+00:00",
+      "source_log_last_write_utc": "2026-12-05T02:45:51.457561+00:00",
+      "measure_seconds": 31.9,
+      "batch_digests_sha256": "7358369a7f365094cfbf632a3568d96956d71141f1226b3ade31e3ee2ee71391",
+      "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "total_tokens": 100954325,
+      "input_rows": 100000
+    },
+    "meta": {
+      "source": "b18f496516b8ea8c8a09a35a0508e50524137f06",
+      "row": "muse-spark-open-tokenization-cpu16",
+      "seconds_start_to_reference_line": 56.222,
+      "source_log_birth_utc": "2026-12-05T02:45:51.691614+00:00",
+      "source_log_last_write_utc": "2026-12-05T02:46:47.913510+00:00",
+      "measure_seconds": 23.4,
+      "batch_digests_sha256": "7358369a7f365094cfbf632a3568d96956d71141f1226b3ade31e3ee2ee71391",
+      "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "content_sha256": "521cdfea2b8fc43c96c9ed0c69183e1e1dce074e732816d5b64642a25f40e9d6",
+      "total_tokens": 100954325,
+      "input_rows": 100000
+    }
+  }
+}

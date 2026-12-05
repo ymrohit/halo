@@ -1,0 +1,99 @@
+{
+  "cpu": 2,
+  "timing_scope": "Halo tokenize_dataset only; includes backend startup and the built-in stock Gigatoken parity check; excludes tokenizer file/dataset loading and output validation",
+  "gigatoken_version": "0.9.0",
+  "models": {
+    "spark": {
+      "orders": [
+        [
+          "stock_hf",
+          "stock_gigatoken",
+          "candidate_hf"
+        ],
+        [
+          "stock_gigatoken",
+          "candidate_hf",
+          "stock_hf"
+        ],
+        [
+          "candidate_hf",
+          "stock_hf",
+          "stock_gigatoken"
+        ]
+      ],
+      "input_rows": 1047,
+      "source_text_sha256": "50207c037df2a2189310afe778cf1954a367fe37a22c848a1ea18cd8daa967c4",
+      "tokenizer_file_sha256": "ac2f41ef2444dec82fdc90e334f80543f298535005fe78aec7e8311ef86f84d0",
+      "output_sha256": "7f2fd8d59d78946cb43defc06b24dc8eaec74e0bf7fe8bb19a7f85616e419665",
+      "token_count": 92519,
+      "tokenize_seconds_by_order": {
+        "stock_hf": [
+          0.819289,
+          1.35356,
+          0.977225
+        ],
+        "stock_gigatoken": [
+          1.689472,
+          1.686967,
+          1.75242
+        ],
+        "candidate_hf": [
+          0.860079,
+          1.717844,
+          0.925698
+        ]
+      },
+      "median_tokenize_seconds": {
+        "stock_hf": 0.977225,
+        "stock_gigatoken": 1.689472,
+        "candidate_hf": 0.925698
+      }
+    },
+    "nemotron": {
+      "orders": [
+        [
+          "stock_hf",
+          "stock_gigatoken",
+          "candidate_hf"
+        ],
+        [
+          "stock_gigatoken",
+          "candidate_hf",
+          "stock_hf"
+        ],
+        [
+          "candidate_hf",
+          "stock_hf",
+          "stock_gigatoken"
+        ]
+      ],
+      "input_rows": 1047,
+      "source_text_sha256": "50207c037df2a2189310afe778cf1954a367fe37a22c848a1ea18cd8daa967c4",
+      "tokenizer_file_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "output_sha256": "d7984cb75e88e95839d23e1e0318da6ac64868ab0ab69a2541595a8c875b0c50",
+      "token_count": 98970,
+      "tokenize_seconds_by_order": {
+        "stock_hf": [
+          0.57916,
+          0.584374,
+          0.575419
+        ],
+        "stock_gigatoken": [
+          1.043274,
+          1.077967,
+          1.222548
+        ],
+        "candidate_hf": [
+          0.528074,
+          0.497056,
+          0.581003
+        ]
+      },
+      "median_tokenize_seconds": {
+        "stock_hf": 0.57916,
+        "stock_gigatoken": 1.077967,
+        "candidate_hf": 0.528074
+      }
+    }
+  }
+}
