@@ -8,6 +8,8 @@ Stock Halo runs single-GPU attention LoRA by expanding the released expert matri
 
 The organizer’s recorder measured **51.06 → 20.23 GiB peak allocation (60.38% less)**. Median warm throughput was **169.15 → 185.00 attended tokens/s (9.37% higher)**. All six launches used the same H200, data and command. The first pair was fractionally slower with packed experts. Each pair matched on every batch digest, loss, gradient norm and optimizer-step record. [Organizer-recorder results](inkling_memory/tile128-finalist.json)
 
+The complete 16-update command finished sooner in each pair. Median elapsed time fell from **68.07 to 51.46 seconds (24.40%)**, including process startup and data preparation. Each process started fresh on the same worker with a shared download cache. Stock ran first in pairs one and three. [Individual launch times](inkling_memory/tile128-finalist.json)
+
 | Pair | Stock peak GiB | Packed peak GiB | Stock tokens/s | Packed tokens/s |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | 51.055 | 20.226 | 189.63 | 189.43 |
