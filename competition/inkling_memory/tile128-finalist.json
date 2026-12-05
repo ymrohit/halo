@@ -1,0 +1,428 @@
+{
+  "ab": {
+    "job": {
+      "id": "6b13833f5f905d98005890f5",
+      "url": "https://huggingface.co/jobs/YMRohit/6b13833f5f905d98005890f5",
+      "status": {
+        "stage": "COMPLETED"
+      },
+      "flavor": "h200",
+      "durations": {
+        "scheduling_secs": 5,
+        "running_secs": 323,
+        "total_secs": 328
+      }
+    },
+    "screen": {
+      "gains": [
+        3.006357326606317,
+        3.0750560828931044
+      ],
+      "peak_deltas_gib": [
+        -4.76837158203125e-07,
+        -4.76837158203125e-07
+      ]
+    },
+    "hardware": "NVIDIA H200, GPU-79454633-39d8-01b2-d135-b9d56d18953c, 595.112.13, 143771 MiB",
+    "arms": [
+      {
+        "launch": 1,
+        "side": "packed",
+        "checks": {
+          "same_data_order_loss_gradient_and_tokens": true,
+          "same_initial": true,
+          "same_final": true,
+          "changed_all_240": true
+        },
+        "metrics": {
+          "warm_attended_per_s": 51.368091724515345,
+          "warm_inclusive_per_s": 51.358621208093254,
+          "cold_first_step_seconds": 13.301737842004513,
+          "all_16_inclusive_seconds": 63.867737063003005,
+          "load_peak_gib": 18.2276349067688,
+          "train_peak_gib": 20.226430416107178,
+          "peak_gib": 20.226430416107178,
+          "wall_seconds": 102.3554756869853
+        },
+        "final_adapter_sha256": "835497986c5ffa7f30014f540aa404a21b5cde0705e08d79896c010774925fbd"
+      },
+      {
+        "launch": 2,
+        "side": "tile128",
+        "checks": {
+          "same_data_order_loss_gradient_and_tokens": true,
+          "same_initial": true,
+          "same_final": true,
+          "changed_all_240": true
+        },
+        "metrics": {
+          "warm_attended_per_s": 154.43083890978204,
+          "warm_inclusive_per_s": 154.34428692319855,
+          "cold_first_step_seconds": 3.8026062220160384,
+          "all_16_inclusive_seconds": 20.628625841985922,
+          "load_peak_gib": 18.2276349067688,
+          "train_peak_gib": 20.22642993927002,
+          "peak_gib": 20.22642993927002,
+          "wall_seconds": 53.68276811900432
+        },
+        "final_adapter_sha256": "835497986c5ffa7f30014f540aa404a21b5cde0705e08d79896c010774925fbd"
+      },
+      {
+        "launch": 3,
+        "side": "tile128",
+        "checks": {
+          "same_data_order_loss_gradient_and_tokens": true,
+          "same_initial": true,
+          "same_final": true,
+          "changed_all_240": true
+        },
+        "metrics": {
+          "warm_attended_per_s": 159.4427235136569,
+          "warm_inclusive_per_s": 159.35447252440724,
+          "cold_first_step_seconds": 3.4917178180185147,
+          "all_16_inclusive_seconds": 19.788718830037396,
+          "load_peak_gib": 18.2276349067688,
+          "train_peak_gib": 20.22642993927002,
+          "peak_gib": 20.22642993927002,
+          "wall_seconds": 51.93454857301549
+        },
+        "final_adapter_sha256": "835497986c5ffa7f30014f540aa404a21b5cde0705e08d79896c010774925fbd"
+      },
+      {
+        "launch": 4,
+        "side": "packed",
+        "checks": {
+          "same_data_order_loss_gradient_and_tokens": true,
+          "same_initial": true,
+          "same_final": true,
+          "changed_all_240": true
+        },
+        "metrics": {
+          "warm_attended_per_s": 51.85034653535438,
+          "warm_inclusive_per_s": 51.8409856251808,
+          "cold_first_step_seconds": 7.418788206996396,
+          "all_16_inclusive_seconds": 57.51428636701894,
+          "load_peak_gib": 18.2276349067688,
+          "train_peak_gib": 20.226430416107178,
+          "peak_gib": 20.226430416107178,
+          "wall_seconds": 90.0716132039961
+        },
+        "final_adapter_sha256": "835497986c5ffa7f30014f540aa404a21b5cde0705e08d79896c010774925fbd"
+      }
+    ]
+  },
+  "native": {
+    "job": {
+      "id": "6b1384a65f905d9800589444",
+      "url": "https://huggingface.co/jobs/YMRohit/6b1384a65f905d9800589444",
+      "status": {
+        "stage": "COMPLETED"
+      },
+      "flavor": "h200",
+      "durations": {
+        "scheduling_secs": 3,
+        "running_secs": 372,
+        "total_secs": 375
+      }
+    },
+    "protocol": {
+      "base": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+      "head": "196b40721fd00b02c3c65fc097f06b8eebddc6d7",
+      "halo_tree": "98a44a2173bb64aff80362a36664364257d079df",
+      "command_sha256": "8fe7a0705fad24ed4ea64099af08c6a1dc1c17db727dd46a3a591ab4b6b2cdcc",
+      "order": [
+        [
+          "stock",
+          "challenger"
+        ],
+        [
+          "challenger",
+          "stock"
+        ],
+        [
+          "stock",
+          "challenger"
+        ]
+      ],
+      "locked_training_sha256": "a2a08147a3228b3fc23b43585bc7bcb2967e6a14557383005b9459efd77b4b1d"
+    },
+    "hardware": {
+      "gpu": "NVIDIA H200, GPU-46be6037-5d70-1511-f2f9-a3011229aca3, 580.196.07, 143771 MiB"
+    },
+    "common_values": {
+      "data_sha256": "ef26bfe2dd22d19c11119a575ffbd35b00b585c2f786fc8bc7ea033ca01ea528",
+      "batch_digests": {
+        "0": [
+          "a0ad5b26ab521555",
+          "9e608d4375fa09dc",
+          "ad019c66da269701",
+          "ee9ec001821dae44",
+          "f192e226a42185f5",
+          "87b90f5f225e0f50",
+          "cee7108d51f89a68",
+          "8088232fd2ef093f",
+          "006bef6430d1d8a8",
+          "46b8c735f27a537f",
+          "eca4b7b5a7ee8445",
+          "d877687e04075fbd",
+          "54bd2e9043698b68",
+          "490f8fbaeaa5ce7b",
+          "94fda1a80bad18fb",
+          "6b207bfe24bdcefd"
+        ]
+      },
+      "losses": [
+        2.0970711708068848,
+        1.034633994102478,
+        1.8450043201446533,
+        0.7547237873077393,
+        0.9280127286911011,
+        1.39065682888031,
+        1.0548906326293945,
+        1.1005356311798096,
+        0.5728697776794434,
+        0.9725243449211121,
+        0.8230499029159546,
+        0.5098925828933716,
+        0.43846064805984497,
+        0.43584802746772766,
+        0.8887624740600586,
+        0.5049472451210022
+      ],
+      "grad_norms": [
+        2.192127227783203,
+        1.540470004081726,
+        2.914996862411499,
+        0.7555524110794067,
+        1.4361201524734497,
+        2.2760257720947266,
+        1.8646154403686523,
+        2.1041324138641357,
+        0.9563754200935364,
+        3.142975330352783,
+        3.180359363555908,
+        1.164596438407898,
+        1.224001407623291,
+        1.9266165494918823,
+        2.245650053024292,
+        1.503369927406311
+      ],
+      "stepped_parameters": {
+        "0": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      },
+      "parameter_steps": {
+        "0": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "arms": [
+      {
+        "pair": 1,
+        "side": "stock",
+        "halo_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+        "gpu_name": "NVIDIA H200",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "num_steps": 16,
+        "peak_mem_allocated_gib": 51.055030822753906,
+        "peak_mem_reserved_gib": 51.912109375,
+        "tokens_per_second_per_gpu": 189.6344908671656,
+        "wall_seconds": 79.77682594800717
+      },
+      {
+        "pair": 1,
+        "side": "challenger",
+        "halo_commit": "196b40721fd00b02c3c65fc097f06b8eebddc6d7",
+        "gpu_name": "NVIDIA H200",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "num_steps": 16,
+        "peak_mem_allocated_gib": 20.22642993927002,
+        "peak_mem_reserved_gib": 20.90625,
+        "tokens_per_second_per_gpu": 189.43373879020524,
+        "wall_seconds": 51.54769109498011
+      },
+      {
+        "pair": 2,
+        "side": "challenger",
+        "halo_commit": "196b40721fd00b02c3c65fc097f06b8eebddc6d7",
+        "gpu_name": "NVIDIA H200",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "num_steps": 16,
+        "peak_mem_allocated_gib": 20.22642993927002,
+        "peak_mem_reserved_gib": 20.90625,
+        "tokens_per_second_per_gpu": 183.99799725220282,
+        "wall_seconds": 51.32951476902235
+      },
+      {
+        "pair": 2,
+        "side": "stock",
+        "halo_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+        "gpu_name": "NVIDIA H200",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "num_steps": 16,
+        "peak_mem_allocated_gib": 51.058570861816406,
+        "peak_mem_reserved_gib": 51.91015625,
+        "tokens_per_second_per_gpu": 160.10162646593548,
+        "wall_seconds": 63.81081145600183
+      },
+      {
+        "pair": 3,
+        "side": "stock",
+        "halo_commit": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+        "gpu_name": "NVIDIA H200",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "num_steps": 16,
+        "peak_mem_allocated_gib": 51.054542541503906,
+        "peak_mem_reserved_gib": 51.912109375,
+        "tokens_per_second_per_gpu": 169.15387114300788,
+        "wall_seconds": 68.06838661199436
+      },
+      {
+        "pair": 3,
+        "side": "challenger",
+        "halo_commit": "196b40721fd00b02c3c65fc097f06b8eebddc6d7",
+        "gpu_name": "NVIDIA H200",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "num_steps": 16,
+        "peak_mem_allocated_gib": 20.22642993927002,
+        "peak_mem_reserved_gib": 20.90625,
+        "tokens_per_second_per_gpu": 185.0016508332392,
+        "wall_seconds": 51.46121544300695
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "checks": {
+          "data_sha256": true,
+          "batch_digests": true,
+          "losses": true,
+          "grad_norms": true,
+          "stepped_parameters": true,
+          "parameter_steps": true
+        }
+      },
+      {
+        "pair": 2,
+        "checks": {
+          "data_sha256": true,
+          "batch_digests": true,
+          "losses": true,
+          "grad_norms": true,
+          "stepped_parameters": true,
+          "parameter_steps": true
+        }
+      },
+      {
+        "pair": 3,
+        "checks": {
+          "data_sha256": true,
+          "batch_digests": true,
+          "losses": true,
+          "grad_norms": true,
+          "stepped_parameters": true,
+          "parameter_steps": true
+        }
+      }
+    ],
+    "host_wall_seconds": 369.5765821120003,
+    "medians": {
+      "stock": {
+        "peak_mem_allocated_gib": 51.055030822753906,
+        "tokens_per_second_per_gpu": 169.15387114300788,
+        "wall_seconds": 68.06838661199436
+      },
+      "challenger": {
+        "peak_mem_allocated_gib": 20.22642993927002,
+        "tokens_per_second_per_gpu": 185.0016508332392,
+        "wall_seconds": 51.46121544300695
+      }
+    },
+    "memory_reduction_percent": 60.38308152336749
+  },
+  "provider_billing": {
+    "source": "Hugging Face Jobs usage API",
+    "jobs": {
+      "6b13833f5f905d98005890f5": {
+        "jobId": "6b13833f5f905d98005890f5",
+        "hardwareFlavor": "h200",
+        "totalMinutes": 7,
+        "totalCostMicroUsd": 583331,
+        "startedAt": "2026-12-05T03:21:41.000Z",
+        "completedAt": "2026-12-05T03:27:03.000Z"
+      },
+      "6b1384a65f905d9800589444": {
+        "jobId": "6b1384a65f905d9800589444",
+        "hardwareFlavor": "h200",
+        "totalMinutes": 7,
+        "totalCostMicroUsd": 583331,
+        "startedAt": "2026-12-05T03:27:37.000Z",
+        "completedAt": "2026-12-05T03:33:48.000Z"
+      }
+    },
+    "minutes": 14,
+    "usd": 1.166662
+  }
+}

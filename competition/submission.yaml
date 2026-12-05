@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Train Inkling-2-Mini on one GPU with packed frozen experts"
+title: "Keep Inkling-2-Mini experts packed during single-GPU LoRA"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Keep the release's expert matrices in compact form during single-GPU LoRA, and dequantize each projection on demand. Reproduce the stock loader's scaling and rounding so that training follows the same trajectory."
+description: "Keep the released NVFP4 and MXFP8 expert banks packed at expert-parallel size one. Decode a projection when needed, preserving the BF16 loader’s arithmetic. Enable the fused decoder at the Mini down-projection width of 1,152 columns."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -93,16 +93,16 @@ run:
 result:
   metric: "Peak CUDA memory allocated across loading and training, lower is better"  # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "GiB"
-  baseline: 51.05646514892578  # headline number WITHOUT your change (base commit, or the base model)
-  value: 20.226430416107178  # the same WITH it
+  baseline: 51.055030822753906  # headline number WITHOUT your change (base commit, or the base model)
+  value: 20.22642993927002  # the same WITH it
   repeats: 3  # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Halo's stock recorder; median of three matched pairs on two H200 jobs, 16 updates each, max length 256, batch 1. Warm throughput fell from 169.46 to 52.06 attended tokens/s. Separate adapter checksum audit is included."  # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Stock Halo recorder on one physical H200. Three matched pairs of 16 updates, max length 256, batch 1. Median peak allocated memory fell 60.38%. Warm throughput was 169.15 with stock and 185.00 attended tokens/s/GPU with the change (9.37% higher). All six launches matched on batch, loss, gradient norm and optimizer-step records."  # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{"label": "Native matched pair 1, peak GiB", "baseline": 51.05646514892578, "value": 20.226430416107178}, {"label": "Native matched pair 2, peak GiB", "baseline": 51.05878448486328, "value": 20.226430416107178}, {"label": "Native matched pair 3, peak GiB", "baseline": 51.056068420410156, "value": 20.226430416107178}]  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"label": "Native pair 1, peak allocated GiB", "baseline": 51.055030822753906, "value": 20.22642993927002}, {"label": "Native pair 2, peak allocated GiB", "baseline": 51.058570861816406, "value": 20.22642993927002}, {"label": "Native pair 3, peak allocated GiB", "baseline": 51.054542541503906, "value": 20.22642993927002}]  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -178,11 +178,11 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/inkling_memory/h200-final.json", "competition/inkling_memory/h200-gsm8k-16x3.json", "competition/inkling_memory/h200-native-2x2.json", "competition/inkling_memory/h200-native-three-pairs.json", "competition/inkling_memory/judge-dry.json"]  # paths with logs, traces or profiles
-agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "AGY", "model": "gemini-4-carbon-low"}]  # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Local draft. Rated hardware is H200. Hugging Face Jobs supplied the measurement hardware. No public writeup or trajectories have been attached yet."  # free form: anything else the judges should know
-limitations: "Decoding experts each update reduces steady-state throughput. Measurements are from one GPU, frozen expert banks and text-attention LoRA at short context. Larger sequences and different optimizers still require testing. L4 capacity was tested on earlier variants. Organizers rank their own rerun."  # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/inkling_memory/tile128-finalist.json", "competition/inkling_memory/ab-result.json", "competition/inkling_memory/ada-release-result.json", "competition/inkling_memory/h200-final.json", "competition/inkling_memory/h200-gsm8k-16x3.json", "competition/inkling_memory/h200-native-2x2.json", "competition/inkling_memory/h200-native-three-pairs.json", "competition/inkling_memory/judge-dry.json"]  # paths with logs, traces or profiles
+agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "AGY", "model": "gemini-4-carbon-low"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}]  # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "HF Jobs supplied the H200s. The six native launches compare stock BF16 to the final packed implementation. The four packed-versus-packed launches separately isolate the 128-column tile. Older dated measurements describe the predecessor. Public writeup and final review are pending."  # free form: anything else the judges should know
+limitations: "This custom memory benchmark uses single-GPU short-context attention LoRA. Median warm throughput was 9.37% higher on this workload and individual launch rates varied. Larger batch sizes, context lengths and other adapter targets were not measured on this source. Earlier L4 trials used an older implementation."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {"model": "thinkingmachines/Inkling-2-Mini", "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", "implementation_commit": "b3d3c10934daf0175412a052e0b496f70466b7f9"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {"model": "thinkingmachines/Inkling-2-Mini", "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", "implementation_commit": "196b40721fd00b02c3c65fc097f06b8eebddc6d7", "peak_reduction_percent": "60.38", "warm_tokens_per_second_stock": "169.15", "warm_tokens_per_second_candidate": "185.00", "warm_tokens_per_second_pairs": "189.63 stock / 189.43 candidate; 160.10 stock / 184.00 candidate; 169.15 stock / 185.00 candidate", "release_projection_counts": "24 gate/up projections of width 2304, 24 down projections of width 1152", "tile_only_run": "51.61 to 156.94 warm attended tokens/s/GPU in two balanced pairs", "adapter_check": "All 240 trainable tensors changed and matched the historical BF16 adapter set in each of four A/B processes.", "ada_check": "RTX 4090 sampled all 24 down projections. All 110592 BF16 outputs matched the stock release converter. A shifted-scale negative control changed 81068 outputs.", "data_rows": "96", "study_model_input": "Released NVFP4 and MXFP8 expert banks"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

@@ -1,17 +1,27 @@
 # One-GPU Inkling-2-Mini training with packed experts
 
-**Local research draft for `opt-inkling`, category `other`.** The model is `thinkingmachines/Inkling-2-Mini`. Team lead @ymrohit. Local branch `halo-inkling-mini-single-gpu`.
+**Track** `opt-inkling`, custom memory benchmark (`other`), one H200. **Team lead** @ymrohit. **Branch** `halo-inkling-mini-fused-down`. **Best-use tracks** none.
 
-The released model has quantized expert weights. The stock single-GPU LoRA path expands these during loading. This change keeps the expert banks in their original compact form and decodes one projection at a time. The arithmetic preserves the stock loader’s order of scaling and rounding. A user enables the mode with `HALO_FROZEN_QUANTIZED_EXPERTS=1`. [Upstream model release](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9)
+Stock Halo runs single-GPU attention LoRA by expanding the released expert matrices to BF16. Setting `HALO_FROZEN_QUANTIZED_EXPERTS=1` keeps the original NVFP4 and MXFP8 banks compressed and decodes one projection at a time. A 128-column tile handles all 24 down projections of width 1,152. The existing 256-column tile handles the 24 gate/up projections of width 2,304. The scale and rounding order follows the stock loader. [Official base](https://github.com/whitecircle/halo/tree/2e91de0e3aab1387d608845ecc3ec119c7924775) · [Pinned model release](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9)
 
 ## Results
 
-On one H200, three paired 16-update runs used a median **51.06 GiB** with stock Halo and **20.23 GiB** with the packed experts. The organizer’s own recorder measured a **60.38% reduction** across three pairs with the identical command. Warm throughput fell from **169.46 to 52.06 attended tokens/second**. Every paired update had identical input-batch digests, losses and gradient norms. All 240 trainable tensors changed and the resulting adapters matched byte for byte. In a separate three-update diagnostic all 48 fully decoded expert-projection checksums matched as well. [Three organizer-recorder pairs](inkling_memory/h200-native-three-pairs.json) · [Separate final adapter checks](inkling_memory/h200-gsm8k-16x3.json) · [Projection audit](inkling_memory/h200-final.json)
+The organizer’s recorder measured **51.06 → 20.23 GiB peak allocation (60.38% less)**. Median warm throughput was **169.15 → 185.00 attended tokens/s (9.37% higher)**. All six launches used the same H200, data and command. The first pair was fractionally slower with packed experts. Each pair matched on every batch digest, loss, gradient norm and optimizer-step record. [Organizer-recorder results](inkling_memory/tile128-finalist.json)
 
-The data comprised 96 public GSM8K worked examples, with seed 42, maximum length 256 and batch size one. Peak CUDA memory measures device allocations, excluding total platform overhead. Longer contexts, larger batches and other adapter targets can have different memory and speed costs. [Evaluation protocol](inkling_memory/long_protocol.md)
+| Pair | Stock peak GiB | Packed peak GiB | Stock tokens/s | Packed tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 51.055 | 20.226 | 189.63 | 189.43 |
+| 2 | 51.059 | 20.226 | 160.10 | 184.00 |
+| 3 | 51.055 | 20.226 | 169.15 | 185.00 |
 
-## Replay and platforms used
+On a separate H200, changing the tile raised median warm throughput from 51.61 to 156.94 tokens/s in two pairs. Each of the four processes updated all 240 trainable adapter tensors and reproduced the historical BF16 run’s final adapter checksum. [Packed-path comparison](inkling_memory/ab-result.json)
 
-The [literal command](inkling_memory/judge_command.txt) is embedded in [the manifest](submission.yaml). Run it from each Halo checkout on one H200 in the sponsor image. It prepares the same pinned public data and calls the stock reference recorder and SFT trainer. Hugging Face Jobs supplied the H200 workers. Public release and writeup are pending. [Public GSM8K source](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866)
+A separate RTX 4090 decoder check sampled four full-width rows from each of the 24 down projections. All 110,592 BF16 weights matched the pinned stock converter bit for bit. [Physical CUDA cross-check](inkling_memory/ada-release-result.json)
+
+## Reproduction and limits
+
+From a clean checkout, run the manifest command verbatim on stock `2e91de0e` and candidate `196b4072` in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. It selects the first 96 public GSM8K training examples, seed 42, maximum length 256, batch one and 16 optimizer updates. Hugging Face Jobs supplied the H200s. Peak memory counts CUDA allocations during model load and training. Other context lengths, batch sizes and adapter targets require separate measurement. [Literal command](inkling_memory/judge_command.txt) · [Manifest](submission.yaml) · [Pinned GSM8K data](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866)
+
+## Acknowledgment
 
 Rules read and accepted by @ymrohit on 2026-12-03.
