@@ -1,0 +1,53 @@
+{
+  "cpu": 1,
+  "timing_scope": "Halo tokenize_dataset only; includes backend startup and the built-in stock Gigatoken parity check; excludes tokenizer file/dataset loading and output validation",
+  "gigatoken_version": "0.9.0",
+  "models": {
+    "qwen": {
+      "orders": [
+        [
+          "stock_hf",
+          "stock_gigatoken",
+          "candidate_hf"
+        ],
+        [
+          "stock_gigatoken",
+          "candidate_hf",
+          "stock_hf"
+        ],
+        [
+          "candidate_hf",
+          "stock_hf",
+          "stock_gigatoken"
+        ]
+      ],
+      "input_rows": 1047,
+      "source_text_sha256": "50207c037df2a2189310afe778cf1954a367fe37a22c848a1ea18cd8daa967c4",
+      "tokenizer_file_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "output_sha256": "1c3e4eb15780852534d374bf26011e50da616fa9bbb6a665a7ec7fca38dae15b",
+      "token_count": 95931,
+      "tokenize_seconds_by_order": {
+        "stock_hf": [
+          1.182029,
+          1.141355,
+          1.125417
+        ],
+        "stock_gigatoken": [
+          1.383923,
+          1.354345,
+          1.337809
+        ],
+        "candidate_hf": [
+          1.116778,
+          1.077664,
+          1.081513
+        ]
+      },
+      "median_tokenize_seconds": {
+        "stock_hf": 1.141355,
+        "stock_gigatoken": 1.354345,
+        "candidate_hf": 1.081513
+      }
+    }
+  }
+}

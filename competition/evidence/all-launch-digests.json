@@ -1,0 +1,352 @@
+{
+  "first": {
+    "base-1": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 35.53,
+      "cpu_seconds": 302.887
+    },
+    "base-2": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 43.122,
+      "cpu_seconds": 314.11
+    },
+    "base-3": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 51.259,
+      "cpu_seconds": 319.414
+    },
+    "head-1": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 25.724,
+      "cpu_seconds": 197.312
+    },
+    "head-2": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 33.476,
+      "cpu_seconds": 209.509
+    },
+    "head-3": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 40.179,
+      "cpu_seconds": 214.885
+    },
+    "warm-up-base": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 31.563,
+      "cpu_seconds": 301.907
+    },
+    "warm-up-head": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 31.532,
+      "cpu_seconds": 209.249
+    }
+  },
+  "packed": {
+    "base-1": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 328.71
+    },
+    "base-2": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 328.643
+    },
+    "base-3": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 307.417
+    },
+    "head-1": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 209.515
+    },
+    "head-2": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 223.279
+    },
+    "head-3": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 219.861
+    },
+    "warm-up-base": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 329.458
+    },
+    "warm-up-head": {
+      "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211",
+      "digest_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "cpu_seconds": 194.15
+    }
+  },
+  "repeat": {
+    "base-1": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 31.519,
+      "cpu_seconds": 313.031
+    },
+    "base-2": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 26.39,
+      "cpu_seconds": 307.046
+    },
+    "base-3": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 26.982,
+      "cpu_seconds": 310.519
+    },
+    "base-4": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 26.598,
+      "cpu_seconds": 306.859
+    },
+    "base-5": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 26.077,
+      "cpu_seconds": 307.578
+    },
+    "base-6": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 27.268,
+      "cpu_seconds": 310.194
+    },
+    "head-1": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 18.456,
+      "cpu_seconds": 199.468
+    },
+    "head-2": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 18.768,
+      "cpu_seconds": 197.794
+    },
+    "head-3": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 18.29,
+      "cpu_seconds": 197.523
+    },
+    "head-4": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 18.368,
+      "cpu_seconds": 198.199
+    },
+    "head-5": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 18.289,
+      "cpu_seconds": 197.473
+    },
+    "head-6": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 18.365,
+      "cpu_seconds": 197.657
+    },
+    "warm-up-base": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 40.965,
+      "cpu_seconds": 323.757
+    },
+    "warm-up-head": {
+      "content_sha256": "4ab6a53af7e4cafcda68bfcaedd3f137754a63b97b042a956854d660b521cc62",
+      "digest_columns": [
+        "input_ids"
+      ],
+      "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+      "input_rows": 100000,
+      "tokenized_rows": 100000,
+      "total_tokens": 103997880,
+      "tokenize_s": 23.967,
+      "cpu_seconds": 201.98
+    }
+  }
+}
