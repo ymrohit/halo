@@ -6,14 +6,20 @@ The scored adapter uses `google/gemma-4-26B-A4B-it` at revision `4d7ae4984b7db7d
 python competition/photo_check/joint_train.py --work /scratch/photo-check --output /scratch/seed113
 ```
 
-The default warm start resolves `YMRohit/halo-vizwiz-warm83` at revision `828a87274671955de29608e577649b8ee031069b`. A local copy can be passed with `--warm /path/to/adapter`. Both paths check its original SHA-256 **297d4716b85d149dbe0bde3f14c1b3414d180fe3a04974f59349a97322d68659** and compare all 110 restored tensors. The judge can also reconstruct both stages in order, using the following commands.
+The default warm start resolves `YMRohit/halo-vizwiz-warm83` at revision `828a87274671955de29608e577649b8ee031069b`. A local copy can be passed with `--warm /path/to/adapter`. Both paths check its original SHA-256 **297d4716b85d149dbe0bde3f14c1b3414d180fe3a04974f59349a97322d68659** and compare all 110 restored tensors. The manifest command covers both stages in one invocation. It starts from the original Google model.
+
+```bash
+bash competition/photo_check/train_from_base.sh /scratch/halo-photo-run /scratch/halo-retrained
+```
+
+The wrapper runs the following training entry points in separate processes.
 
 ```bash
 python competition/photo_check/actions.py train --seed 83 --out /scratch/stage-one
 python competition/photo_check/joint_train.py --regenerated-warm /scratch/stage-one/seed-83/adapter --work /scratch/continuation --output /scratch/retrained
 ```
 
-The separate regenerated option records its actual input hash. A previous independent stage-one replay did yield a different serialized adapter. A fresh two-stage fit measures training reproducibility and can produce different logits. The distributed final adapter is the complete LoRA and needs only the base model for inference.
+The separate regenerated option records its actual input hash. The completed full retrain produced different serialized adapters at both stages. Its scores appear in the [two-cohort verification](evidence/full-retrain.json). The distributed final adapter is the complete LoRA and needs only the base model for inference.
 
 ## Inputs and optimizer
 

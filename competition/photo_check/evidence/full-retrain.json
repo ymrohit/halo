@@ -1,0 +1,281 @@
+{
+  "job": "6b137a5b5f905d9800586eee",
+  "release_commit": "fd720dd30dafef8e81cd4b23c6b2a327b7b3e983",
+  "warm_steps": 384,
+  "joint_steps": 512,
+  "warm_sha256": "643c7a49a467e1b2bb84ca00bf5278bd45c87d5af36ccc4f32cd571897dd8e2b",
+  "trained_sha256": "ecf01838379512a9b1b608f2701d881256c85e2f3a6840aba3d51699326c7372",
+  "original_warm_bytes": false,
+  "original_tuned_bytes": false,
+  "base_exact_score_rows": 2048,
+  "reserve": {
+    "base": {
+      "photos": 1935,
+      "alerts": 385,
+      "named": 121,
+      "answerable": 171,
+      "targets": 184,
+      "panels": [
+        {
+          "panel": 0,
+          "photos": 482,
+          "alerts": 96,
+          "named": 31,
+          "answerable": 46,
+          "targets": 45
+        },
+        {
+          "panel": 1,
+          "photos": 481,
+          "alerts": 96,
+          "named": 32,
+          "answerable": 35,
+          "targets": 50
+        },
+        {
+          "panel": 2,
+          "photos": 484,
+          "alerts": 96,
+          "named": 35,
+          "answerable": 44,
+          "targets": 46
+        },
+        {
+          "panel": 3,
+          "photos": 488,
+          "alerts": 97,
+          "named": 23,
+          "answerable": 46,
+          "targets": 43
+        }
+      ]
+    },
+    "nominated": {
+      "photos": 1935,
+      "alerts": 385,
+      "named": 225,
+      "answerable": 94,
+      "targets": 253,
+      "panels": [
+        {
+          "panel": 0,
+          "photos": 482,
+          "alerts": 96,
+          "named": 57,
+          "answerable": 25,
+          "targets": 62
+        },
+        {
+          "panel": 1,
+          "photos": 481,
+          "alerts": 96,
+          "named": 52,
+          "answerable": 26,
+          "targets": 61
+        },
+        {
+          "panel": 2,
+          "photos": 484,
+          "alerts": 96,
+          "named": 61,
+          "answerable": 20,
+          "targets": 68
+        },
+        {
+          "panel": 3,
+          "photos": 488,
+          "alerts": 97,
+          "named": 55,
+          "answerable": 23,
+          "targets": 62
+        }
+      ]
+    },
+    "retrained": {
+      "photos": 1935,
+      "alerts": 385,
+      "named": 227,
+      "answerable": 95,
+      "targets": 253,
+      "panels": [
+        {
+          "panel": 0,
+          "photos": 482,
+          "alerts": 96,
+          "named": 55,
+          "answerable": 27,
+          "targets": 59
+        },
+        {
+          "panel": 1,
+          "photos": 481,
+          "alerts": 96,
+          "named": 51,
+          "answerable": 26,
+          "targets": 62
+        },
+        {
+          "panel": 2,
+          "photos": 484,
+          "alerts": 96,
+          "named": 60,
+          "answerable": 21,
+          "targets": 67
+        },
+        {
+          "panel": 3,
+          "photos": 488,
+          "alerts": 97,
+          "named": 61,
+          "answerable": 21,
+          "targets": 65
+        }
+      ]
+    }
+  },
+  "prospective": {
+    "base": {
+      "photos": 4267,
+      "alerts": 848,
+      "named": 253,
+      "answerable": 362,
+      "target_catches": 416,
+      "correct_without_majority_blur": 104,
+      "named_by_flaw": {
+        "BLR": 11,
+        "BRT": 0,
+        "DRK": 2,
+        "FRM": 240,
+        "OBS": 0,
+        "ROT": 0
+      },
+      "unflagged_targets": 429,
+      "flagged_target_wrong_name": 163
+    },
+    "seed113": {
+      "photos": 4267,
+      "alerts": 848,
+      "named": 518,
+      "answerable": 203,
+      "target_catches": 575,
+      "correct_without_majority_blur": 145,
+      "named_by_flaw": {
+        "BLR": 285,
+        "BRT": 10,
+        "DRK": 18,
+        "FRM": 199,
+        "OBS": 3,
+        "ROT": 3
+      },
+      "unflagged_targets": 270,
+      "flagged_target_wrong_name": 57
+    },
+    "retrained": {
+      "photos": 4267,
+      "alerts": 848,
+      "named": 496,
+      "answerable": 218,
+      "target_catches": 567,
+      "correct_without_majority_blur": 147,
+      "named_by_flaw": {
+        "BLR": 243,
+        "BRT": 9,
+        "DRK": 21,
+        "FRM": 220,
+        "OBS": 3,
+        "ROT": 0
+      },
+      "unflagged_targets": 278,
+      "flagged_target_wrong_name": 71
+    }
+  },
+  "prospective_intervals": {
+    "seed113_minus_base": {
+      "named": [
+        27.59433962264151,
+        35.02653301886788
+      ],
+      "answerable": [
+        -22.287735849056602,
+        -15.919811320754716
+      ],
+      "target_catches": [
+        15.919811320754716,
+        22.287735849056602
+      ],
+      "correct_without_majority_blur": [
+        2.830188679245283,
+        7.429245283018868
+      ]
+    },
+    "retrained_minus_base": {
+      "named": [
+        25.235849056603772,
+        32.54716981132076
+      ],
+      "answerable": [
+        -20.754716981132077,
+        -14.268867924528301
+      ],
+      "target_catches": [
+        15.09433962264151,
+        21.462264150943398
+      ],
+      "correct_without_majority_blur": [
+        2.94811320754717,
+        7.665094339622642
+      ]
+    },
+    "retrained_minus_seed113": {
+      "named": [
+        -4.481132075471698,
+        -0.35377358490566035
+      ],
+      "answerable": [
+        -0.35377358490566035,
+        3.419811320754717
+      ],
+      "target_catches": [
+        -2.7122641509433962,
+        0.9433962264150944
+      ],
+      "correct_without_majority_blur": [
+        -1.4150943396226414,
+        1.7688679245283019
+      ]
+    }
+  },
+  "directional_criterion_on_both": true,
+  "timings": {
+    "warm": 623.67,
+    "continuation": 932.16,
+    "reserve-original": 152.86,
+    "reserve-retrained": 159.99,
+    "prospective": 355.76
+  },
+  "dataset": {
+    "repo": "YMRohit/halo-vizwiz-posttraining",
+    "revision": "f63cf6e39c3412c78077827755a3c2575f533aab",
+    "directory": "audit/retrained-83-113",
+    "private": true,
+    "sha256": {
+      "reserve-retrained-scores.json.gz": "764540f3a114e4e69b347c4fc820bd8426368e84e3c4fc5f2127a26d487aa6e3",
+      "prospective-scores.json.gz": "ec0cdd8e9422ea088e8ba50b6cad0ff29589b1ca9cdfdde822f24595efbad760",
+      "reserve-retrained.json": "da72a416cf1d733fffb8a8aa5036181fb60e7720452f243a4d07724b586fdc33",
+      "prospective-summary.json": "4887449e78dd5b2afafdf3458cd6c6a5a30a9a8d2a3df9cf0bfba4496dc9b8a9",
+      "prospective-receipt.json": "299b29c0382f5b4039abc859759da9b77a1bb097262ed21ec2e8db870bfae189",
+      "completion.json": "7d97a9d54c959f8cc04bd49b55f92a93a741feba51f650623e8f0466f266ebda",
+      "environment.json": "137046823c5ad4448848545b33914915964530d3f67b8c6ad92e6e9a8b6eea18",
+      "trained/training.json": "99836f8a1c9a9f792ec0a2966a9deba5b8234ebcc54372d2e9fc422887497df7",
+      "trained/replay.json": "737662d55ec42eb87349f29ea2a0e38d54084a10fbdaee4a115d5e3b47c7d723",
+      "warm/training-metrics.json": "2e38757fab3a06e375caf6aa9a299b35586468e0647bb8448215535dca542b17",
+      "verification.json": "186080fcac8f99a6219ce7133fdcd937650ae1a07b6933da953bc5873647f009",
+      "protocol.md": "6d5bbee23c2cbeffa3d71c85a0dbdd544fc77f9086df4ef824839b17a644477c",
+      "prospective_worker.py": "695245c76ecc21be44d1132f86d3c042351ce9481d26ab03eba9058340000d3d",
+      "prospective-ablation.json": "a5003be31f3105e82e69d0d0e51dddc73ea44c67ef000801c21de17c9cb01bf2"
+    }
+  },
+  "metered_usd": 3.166654,
+  "metered_minutes": 38,
+  "comparison_scope": "The pristine base and retrained model both ran on the original reserve in this job. On the additional test the retrained model used the original batches, and the fixed earlier base and nominated vectors supplied comparison scores."
+}

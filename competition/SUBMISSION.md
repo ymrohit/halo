@@ -10,6 +10,8 @@ On **1,935 held-out photos with 385 alerts per model**, the original Gemma named
 
 On a second set of **4,267 previously unused photos** from the same publisher, both models had 848 alerts. Correctly named warnings rose from **253 to 518**. Alerts on answerable questions fell from **362 to 203**. We fixed the selection and scoring rules before running either model. [Prospective comparison](photo_check/evidence/prospective.json) · [Protocol](photo_check/evidence/prospective-protocol.md)
 
+Starting again from Google’s original weights also reproduced the gain on both cohorts. The independent retrain correctly named **227** flaws on the reserve and **496** on the larger set. [Two-stage retrain](photo_check/evidence/full-retrain.json)
+
 ## Reproduction
 
 In the official Halo Hopper image from the repository root, score either model with the same entry point. The experiment used one H200. The selected adapter is a complete LoRA over the pinned Google base.
