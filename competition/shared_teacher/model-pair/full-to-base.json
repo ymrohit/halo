@@ -1,0 +1,18 @@
+{
+  "source_side": "gpt-oss-safeguard-20b",
+  "verified_sha256_pairs": {
+    "model-00000-of-00002.safetensors": [
+      "ef82af3aff019605840ebd545957b8493a65a179a8c11339e50753d311195d12",
+      "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427"
+    ],
+    "model-00001-of-00002.safetensors": [
+      "19684279c3bf220c0bf6e63a86ee22a2724debb6972c7ad59b0d8aa42dff642d",
+      "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea"
+    ],
+    "model-00002-of-00002.safetensors": [
+      "e18569972d3995dd7327e4423a6a3de5b1356223d4f710808bfcbac09f2b4d5d",
+      "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303"
+    ]
+  },
+  "seconds": 9.628587228013203
+}

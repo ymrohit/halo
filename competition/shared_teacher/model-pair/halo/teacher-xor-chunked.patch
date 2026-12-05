@@ -1,0 +1,213 @@
+diff --git a/halo/configs/distillation.py b/halo/configs/distillation.py
+index 1e41203016f7b09bde75408c5fb3a45ece55202c..9f0fa0daef5b6022760d4a31e5d55dc7e8eac6e5 100644
+--- a/halo/configs/distillation.py
++++ b/halo/configs/distillation.py
+@@ -253,6 +253,7 @@ class TeacherDistillScriptArguments(VisionTrainingArguments, ConversationRenderA
+     PROJECT_NAME: ClassVar[str] = "llm_distillation"
+ 
+     teacher_model: str | None = field(default=None, metadata={"help": "Name or path of the teacher model."})
++    teacher_xor_bundle: str | None = field(default=None, metadata={"help": "Local lossless GPT-OSS teacher delta over the pinned frozen BF16 LoRA base."})
+     teacher_model_revision: str | None = field(
+         default=None,
+         metadata={
+diff --git a/halo/models/gpt_oss_xor_teacher.py b/halo/models/gpt_oss_xor_teacher.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6c84e7823c5abeb95b23b7358d03adfc228384d
+--- /dev/null
++++ b/halo/models/gpt_oss_xor_teacher.py
+@@ -0,0 +1,142 @@
++"""A distinct frozen GPT-OSS teacher, materialized one module group at a time over an immutable LoRA base."""
++import copy
++import hashlib
++import json
++from pathlib import Path
++import zlib
++
++from accelerate import init_empty_weights
++import numpy as np
++import torch
++from torch import nn
++from transformers import AutoModelForCausalLM
++
++
++def _cpu_bytes(p):
++    return p.detach().contiguous().view(torch.uint8).reshape(-1).cpu().numpy().tobytes()
++
++
++def _restore(base, record, stream):
++    with stream.open("rb") as fd:
++        fd.seek(record["offset"])
++        stored = fd.read(record["length"])
++    if hashlib.sha256(stored).hexdigest() != record["patch_sha256"]:
++        raise ValueError("Frozen teacher patch checksum differs")
++    plain = zlib.decompress(stored)
++    count = record["changed_bytes"]
++    if record["mode"] == "sparse":
++        dtype = "<u4" if base.numel()*base.element_size() <= 2**32 else "<u8"
++        split = np.dtype(dtype).itemsize * count
++        if len(plain) != split + count:
++            raise ValueError("Frozen teacher sparse length differs")
++        offsets = torch.from_numpy(np.frombuffer(plain[:split],dtype=dtype).astype("int64")).to(base.device)
++        changes = torch.from_numpy(np.frombuffer(plain[split:],dtype="u1").copy()).to(base.device)
++        data = base.detach().contiguous().view(torch.uint8).reshape(-1).clone()
++        data[offsets] = data[offsets].bitwise_xor(changes)
++    elif record["mode"] == "dense":
++        if len(plain) != base.numel()*base.element_size():
++            raise ValueError("Frozen teacher XOR length differs")
++        delta = torch.from_numpy(np.frombuffer(plain,dtype="u1").copy()).to(base.device)
++        data = base.detach().contiguous().view(torch.uint8).reshape(-1).bitwise_xor(delta)
++    else:
++        raise ValueError("Unknown teacher patch format")
++    return nn.Parameter(data.view(base.dtype).reshape(base.shape),requires_grad=False)
++
++
++class FrozenXorGroups:
++    """Only the teacher shell's parameter references change. The student and its autograd versions never change."""
++    def __init__(self, model, manifest, path, *, pin_output_head=False):
++        self.model = model
++        self.entries = manifest["tensors"]
++        self.stream = path / "patches.bin"
++        self.pinned_names = set()
++        self.pinned_bytes = 0
++        self.slots = {}
++        self.active = set()
++        self.restored_calls = 0
++        self.peak_group_bytes = 0
++        self.aliases = {}
++        by_group = {}
++        for name, p in model.named_parameters():
++            parent, leaf = name.rsplit(".",1)
++            self.slots[name] = (model.get_submodule(parent),leaf)
++            if self.entries[name]["changed_bytes"]:
++                # Chunked KL reads the output projection directly and retains it for backward recomputation.
++                if pin_output_head and self.slots[name][0] is model.get_output_embeddings():
++                    self.pinned_names.add(name)
++                    continue
++                parts = name.split(".")
++                group = ".".join(parts[:3]) if name.startswith("model.layers.") else parent
++                by_group.setdefault(group,[]).append(name)
++        for group,names in by_group.items():
++            module = model.get_submodule(group)
++            module.register_forward_pre_hook(self.before(group,names))
++            module.register_forward_hook(self.after(group,names),always_call=True)
++
++    def bind(self, student, *, train_prepared):
++        if hasattr(student,"get_base_model"):
++            student = student.get_base_model()
++        actual = {k.replace(".base_layer.","."):p for k,p in student.named_parameters() if ".lora_" not in k}
++        if self.active or set(actual)!=set(self.entries) or set(actual)!=set(self.slots):
++            raise ValueError("Student and teacher must have matching canonical parameter names")
++        self.pinned_bytes = 0
++        for k,p in actual.items():
++            r=self.entries[k]
++            if train_prepared and p.requires_grad:
++                raise ValueError("Teacher sharing requires an immutable student base; only LoRA may train")
++            if list(p.shape)!=r["shape"] or str(p.dtype)!=r["dtype"] or not p.is_contiguous():
++                raise ValueError(f"Incompatible frozen parameter {k}")
++            if train_prepared and hashlib.sha256(_cpu_bytes(p)).hexdigest()!=r["base_sha256"]:
++                raise ValueError(f"Frozen base does not match patch input for {k}")
++            shell,leaf=self.slots[k]
++            alias=nn.Parameter(p.detach(),requires_grad=False)
++            shell._parameters[leaf]=alias
++            self.aliases[k]=alias
++            if train_prepared and k in self.pinned_names:
++                recovered = _restore(alias, r, self.stream)
++                if hashlib.sha256(_cpu_bytes(recovered)).hexdigest() != r["target_sha256"]:
++                    raise ValueError(f"Reconstructed teacher output projection differs for {k}")
++                shell._parameters[leaf] = recovered
++                self.pinned_bytes += recovered.numel() * recovered.element_size()
++
++    def before(self, group, names):
++        def load(module,args):
++            if group in self.active or torch.is_grad_enabled():
++                raise RuntimeError("Frozen teacher group requires nonreentrant no_grad inference")
++            self.active.add(group)
++            total=0
++            for k in names:
++                shell,leaf=self.slots[k]
++                recovered=_restore(self.aliases[k],self.entries[k],self.stream)
++                shell._parameters[leaf]=recovered
++                total+=recovered.numel()*recovered.element_size()
++            self.restored_calls+=1
++            self.peak_group_bytes=max(self.peak_group_bytes,total)
++        return load
++
++    def after(self, group, names):
++        def release(module,args,result):
++            for k in names:
++                shell,leaf=self.slots[k]
++                shell._parameters[leaf]=self.aliases[k]
++            self.active.discard(group)
++        return release
++
++
++def make_frozen_xor_teacher(student, config, bundle, *, pin_output_head=False):
++    """Build only module structure and independent rotary buffers; no dense teacher checkpoint is opened."""
++    path=Path(bundle)
++    manifest=json.loads((path/"manifest.json").read_bytes())
++    if manifest["format"]!="halo-gptoss-xor-v1" or config.model_type!="gpt_oss" or student.config.model_type!="gpt_oss":
++        raise ValueError("Frozen teacher patches currently support GPT-OSS only")
++    if getattr(config,"quantization_config",None) or getattr(student.config,"quantization_config",None):
++        raise ValueError("Frozen teacher runtime currently supports unpacked floating-point weights only")
++    if any(p.dtype!=torch.bfloat16 for p in student.parameters()):
++        raise ValueError("Frozen teacher proof currently requires a BF16 LoRA base")
++    teacher_config = copy.deepcopy(config)
++    with init_empty_weights(include_buffers=False):
++        teacher=AutoModelForCausalLM.from_config(teacher_config,attn_implementation="eager",dtype=torch.bfloat16)
++    hooks=FrozenXorGroups(teacher,manifest,path,pin_output_head=pin_output_head)
++    hooks.bind(student,train_prepared=False)
++    teacher._halo_frozen_xor_groups=hooks
++    return teacher
+diff --git a/halo/trainers/distillation/teacher_distillation.py b/halo/trainers/distillation/teacher_distillation.py
+index ba2fcf699f5ae97ffbe035b4523432fa84df8d7c..7927310048f468c59092a029f30b78bd939e4e7f 100644
+--- a/halo/trainers/distillation/teacher_distillation.py
++++ b/halo/trainers/distillation/teacher_distillation.py
+@@ -205,6 +205,9 @@ class DistributedTeacherDistillationTrainer(
+         self.model.add_model_tags(self._tag_names)
+ 
+         self._configure_distributed_modes()
++        frozen_groups = getattr(self.teacher_model, "_halo_frozen_xor_groups", None)
++        if frozen_groups is not None:
++            frozen_groups.bind(self.accelerator.unwrap_model(self.model),train_prepared=True)
+         self._vocab_width, device = place_frozen_scorer(
+             self.teacher_model, self.model, resolve_tokenizer(self.processing_class), teacher_tokenizer
+         )
+diff --git a/scripts/training/distillation/teacher_distill.py b/scripts/training/distillation/teacher_distill.py
+index c1d97ec836af878f3473dc868050d8858f7b367c..ce9be5e41a1f863167bd01d9d6cc495c820ab6df 100755
+--- a/scripts/training/distillation/teacher_distill.py
++++ b/scripts/training/distillation/teacher_distill.py
+@@ -192,14 +192,26 @@ def main():
+     # Before any teacher weight loads (the trainer checks again).
+     vocab_width = resolve_shared_vocab_width(student_model.config, teacher_config, tokenizer, teacher_tokenizer)
+     reject_topk_covering_vocab(training_config.distill_topk, vocab_width, student_model)
+-    teacher_model = _load_distill_teacher(
+-        args=args,
+-        model_config=model_config,
+-        training_config=training_config,
+-        requested_attn=attn_default,
+-        is_vlm=_teacher_takes_image_class(args, model_config, image_run=is_vlm, multimodal_student=policy.is_vlm),
+-        local_rank=context.local_rank,
+-    )
++    xor_bundle = args.teacher_xor_bundle or os.environ.get("HALO_GPT_OSS_TEACHER_XOR")
++    if xor_bundle:
++        from halo.models.gpt_oss_xor_teacher import make_frozen_xor_teacher
++        if (not model_config.use_peft or is_vlm or int(os.environ.get("WORLD_SIZE","1")) != 1 or
++                model_config.attn_implementation != "eager" or
++                args.train_sinks or args.reset_sinks):
++            raise ValueError("Frozen teacher patches require one rank, ordinary eager BF16 GPT-OSS LoRA and fixed sinks")
++        teacher_model = make_frozen_xor_teacher(
++            student_model,teacher_config,xor_bundle,pin_output_head=training_config.use_chunked_distillation_loss
++        )
++    else:
++        teacher_model = _load_distill_teacher(
++            args=args,
++            model_config=model_config,
++            training_config=training_config,
++            requested_attn=attn_default,
++            is_vlm=_teacher_takes_image_class(args, model_config, image_run=is_vlm, multimodal_student=policy.is_vlm),
++            local_rank=context.local_rank,
++        )
++
+ 
+     log_model_info(student_model, tokenizer)
+     if is_global_main_process():

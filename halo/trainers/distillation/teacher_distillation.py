@@ -205,6 +205,9 @@ class DistributedTeacherDistillationTrainer(
         self.model.add_model_tags(self._tag_names)
 
         self._configure_distributed_modes()
+        frozen_groups = getattr(self.teacher_model, "_halo_frozen_xor_groups", None)
+        if frozen_groups is not None:
+            frozen_groups.bind(self.accelerator.unwrap_model(self.model),train_prepared=True)
         self._vocab_width, device = place_frozen_scorer(
             self.teacher_model, self.model, resolve_tokenizer(self.processing_class), teacher_tokenizer
         )

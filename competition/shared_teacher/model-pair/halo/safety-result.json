@@ -1,0 +1,13 @@
+{
+  "cpu_target_logit_sha256": "9b6f143081ea4c978e9bdc8f9faab1bf2c032795bfdaad5492812195163b2e7d",
+  "plain_input_grad_sha256": "63de5165cc43ed6b92358ede857599526d7c41505edd48c4a8e278e16a54dfc6",
+  "teacher_interposed_input_grad_sha256": "63de5165cc43ed6b92358ede857599526d7c41505edd48c4a8e278e16a54dfc6",
+  "input_gradient_nonzero": 2110,
+  "guards": {
+    "teacher_grad_enabled": "Frozen teacher group requires nonreentrant no_grad inference",
+    "trainable_base": "Teacher sharing requires an immutable student base; only LoRA may train",
+    "corrupt_patch": "Frozen teacher patch checksum differs",
+    "wrong_base": "Frozen base does not match patch input for model.embed_tokens.weight"
+  },
+  "corruption_restored_all_teacher_aliases": true
+}

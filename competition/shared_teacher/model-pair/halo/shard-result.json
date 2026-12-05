@@ -1,0 +1,27 @@
+{
+  "source_layouts": [
+    "single file",
+    "two indexed student shards",
+    "three differently ordered indexed teacher shards"
+  ],
+  "stripe_bytes": [
+    1048576,
+    37,
+    4093
+  ],
+  "verified_tensors": 37,
+  "verified_tensor_bytes_per_run": 630000,
+  "identical_manifest_bytes_across_layouts": true,
+  "identical_patch_stream_across_layouts": true,
+  "exact_tensor_reconstruction_all_three": true,
+  "manifest_sha256": "448cea86b582cf07e37b289ad3863ff9236a9e48e8c9a6e4bd90b6ce7a482d3b",
+  "stream_sha256": "9fbf0348418d8ae63695dc9fe30bedd4246ebdd9959fc6110636b11389efa74c",
+  "stream_bytes": 34926,
+  "rejections": {
+    "wrong_shard_index": "Weight index does not describe model-00001-of-00003.safetensors exactly",
+    "missing_parameter_in_index": "Weight index does not describe model-00001-of-00003.safetensors exactly",
+    "shape_mismatch": "Parameter shape or byte size differs: lm_head.weight",
+    "unexpected_dtype": "Only raw BF16 tensors are supported: lm_head.weight is F32",
+    "existing_bundle": "shards37"
+  }
+}

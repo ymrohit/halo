@@ -1,0 +1,58 @@
+{
+  "unsloth/gpt-oss-20b-BF16": {
+    "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+    "indexed_tensor_bytes": 41829514368,
+    "shard_count": 9,
+    "shard_total_bytes": 41829561328,
+    "tokenizer_git_blob": {
+      "tokenizer.json": "6ec3ef1795cbbda6b7cb7d1f114919cbe3fdd647",
+      "tokenizer_config.json": "c021cddb0a9dd35b1bf83a9f145be2d9b3757891",
+      "special_tokens_map.json": "6274cc1bd159aa75de771315558e5cac7dd8bea0",
+      "chat_template.jinja": "a3650f886e98b2834c25727759c8e0ab8495f316"
+    },
+    "cfg": {
+      "architectures": [
+        "GptOssForCausalLM"
+      ],
+      "dtype": null,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 201088,
+      "num_hidden_layers": 24,
+      "hidden_size": 2880,
+      "intermediate_size": 2880,
+      "num_attention_heads": 64,
+      "num_key_value_heads": 8,
+      "head_dim": 64,
+      "sliding_window": 128,
+      "quantization_config": null
+    }
+  },
+  "unsloth/gpt-oss-safeguard-20b-BF16": {
+    "revision": "14a933ebf082b8921d1852a1763e66f9f2ea4aa1",
+    "indexed_tensor_bytes": 41829514368,
+    "shard_count": 9,
+    "shard_total_bytes": 41829561328,
+    "tokenizer_git_blob": {
+      "tokenizer.json": "6ec3ef1795cbbda6b7cb7d1f114919cbe3fdd647",
+      "tokenizer_config.json": "321a299c6b0ee702718b1cc37fb5ad4c6254328e",
+      "special_tokens_map.json": "6fba18753f4d09dbb8fcdf1482daff36b963d639",
+      "chat_template.jinja": "7bc3953881d3a4420f2955917310713c0552adfd"
+    },
+    "cfg": {
+      "architectures": [
+        "GptOssForCausalLM"
+      ],
+      "dtype": null,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 201088,
+      "num_hidden_layers": 24,
+      "hidden_size": 2880,
+      "intermediate_size": 2880,
+      "num_attention_heads": 64,
+      "num_key_value_heads": 8,
+      "head_dim": 64,
+      "sliding_window": 128,
+      "quantization_config": null
+    }
+  }
+}

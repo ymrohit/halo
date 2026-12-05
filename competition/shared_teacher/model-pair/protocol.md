@@ -1,0 +1,9 @@
+# Can a GPT-OSS policy teacher share a checkpoint with its student?
+
+Compare the three original safetensors shards from the pinned 20B assistant and 20B Safeguard. Target a teacher-distillation workflow that can recover both original models exactly. Source identity, numerical fidelity and a practical decoding path matter separately.
+
+The primary screen selects a pseudorandom 64 KiB window in each tensor, including every one of the 24 transformer layers. For each of the two much larger embedding/output tables select eight disjoint windows. Tensors shorter than a window are read whole. Choose aligned start pages by a SHA-256 hash of the tensor name and fixed seed `halo-dec05-checkpoint-v1`. Weight per-tensor fractions by the tensor's actual byte size. Report the raw sample totals separately. This design covers every tensor, while its byte-weighted extrapolation is still a sample estimate. Identical small tensors supply exact totals for those tensors only.
+
+Record identical bytes and 4 KiB pages, ordinary Zstandard-3 compressed targets, XOR residuals with Zstandard and a bit-shuffled XOR comparator. Test lossless ordered BF16 or sign-magnitude MXFP4 nibble deltas. Charge one selector byte per encoded sample for the adaptive codec. Verify the target SHA-256 after decoding every chosen window. A negative control shifts the parent by one 4 KiB page inside the selected window before forming XOR residuals. A separately seeded pass on new pages of the largest tensors is required before reporting that the representation generalizes.
+
+Advance construction of a full-pair loader if the estimated marginal second-checkpoint size is below half a native checkpoint on each panel and all windows round-trip. Resident GPU capacity or end-to-end speed requires an additional measured GPU trial. Source shards stay on the Hub. Sampling downloads public byte ranges only. The raw bytes are held in memory and discarded after scoring.

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-05T23:49:33.078708+00:00",
+  "removed": "halo-dec05-gpt-pair.mM3dDmen",
+  "exclusive_allocated_regular_file_bytes_removed": 28041465856,
+  "extra_identical_adapter_copy_bytes_removed": 114688,
+  "external_hardlink_bytes_excluded": 0,
+  "filesystem_free_change_bytes": 28041842688,
+  "free_bytes_after": 629415813120,
+  "verified_upstream_shards": 6,
+  "unique_adapters_retained": [
+    "verified-last-v.safetensors",
+    "online-1.safetensors"
+  ],
+  "scope": "Only this study\u2019s private scratch, six reproducible public weight shards, regenerated patch, model caches and duplicate adapters. Source, upgrade code, per-arm receipts, hashes, logs and unique adapters retained."
+}

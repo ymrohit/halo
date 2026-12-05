@@ -253,6 +253,7 @@ class TeacherDistillScriptArguments(VisionTrainingArguments, ConversationRenderA
     PROJECT_NAME: ClassVar[str] = "llm_distillation"
 
     teacher_model: str | None = field(default=None, metadata={"help": "Name or path of the teacher model."})
+    teacher_xor_bundle: str | None = field(default=None, metadata={"help": "Local lossless GPT-OSS teacher delta over the pinned frozen BF16 LoRA base."})
     teacher_model_revision: str | None = field(
         default=None,
         metadata={

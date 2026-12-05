@@ -1,0 +1,117 @@
+{
+  "trainer": "scripts/training/distillation/teacher_distill.py",
+  "use_chunked_distillation_loss": true,
+  "dense_file_withheld_on_candidate": true,
+  "common_yaml_sha256": "0929587ee9fef1fdff9b4af553866607e952fc592771fa6ffcc44c2d608f8534",
+  "stock": {
+    "history": [
+      {
+        "step": 1,
+        "loss": 1.3204772472381592,
+        "sft_loss": 4.982417583465576,
+        "distillation_loss": 0.09983038902282715,
+        "grad_norm": 0.1884765625
+      },
+      {
+        "step": 2,
+        "loss": 1.3251852989196777,
+        "sft_loss": 4.978813648223877,
+        "distillation_loss": 0.1073092520236969,
+        "grad_norm": 0.1640625
+      },
+      {
+        "step": 3,
+        "loss": 1.3306562900543213,
+        "sft_loss": 5.013378143310547,
+        "distillation_loss": 0.10308235138654709,
+        "grad_norm": 0.1748046875
+      },
+      {
+        "step": 4,
+        "loss": 1.3153352737426758,
+        "sft_loss": 4.939815998077393,
+        "distillation_loss": 0.1071750596165657,
+        "grad_norm": 0.205078125
+      }
+    ],
+    "adapter_sha256": "d582080055cb5be8bc79a4083c38d1e0b44618471d4ba250a870cac9b936ce05",
+    "adapter_bytes": 13296
+  },
+  "candidate": {
+    "history": [
+      {
+        "step": 1,
+        "loss": 1.3204772472381592,
+        "sft_loss": 4.982417583465576,
+        "distillation_loss": 0.09983038902282715,
+        "grad_norm": 0.1884765625
+      },
+      {
+        "step": 2,
+        "loss": 1.3251852989196777,
+        "sft_loss": 4.978813648223877,
+        "distillation_loss": 0.1073092520236969,
+        "grad_norm": 0.1640625
+      },
+      {
+        "step": 3,
+        "loss": 1.3306562900543213,
+        "sft_loss": 5.013378143310547,
+        "distillation_loss": 0.10308235138654709,
+        "grad_norm": 0.1748046875
+      },
+      {
+        "step": 4,
+        "loss": 1.3153352737426758,
+        "sft_loss": 4.939815998077393,
+        "distillation_loss": 0.1071750596165657,
+        "grad_norm": 0.205078125
+      }
+    ],
+    "adapter_sha256": "d582080055cb5be8bc79a4083c38d1e0b44618471d4ba250a870cac9b936ce05",
+    "adapter_bytes": 13296
+  },
+  "teacher_head_sha256": "2f8a3add6cf1ca90f94bfd7815196e7a7ec0b98f27e46f4723dca11a8afdcb47",
+  "base_head_sha256": "745a78c3d53d2f14fb1bcfbbfbbe6009227f2e3c77f0e14554536fbc257404e2",
+  "teacher_head_single_allocation_all_steps": true,
+  "teacher_distinct_permanent_bytes": 28224,
+  "teacher_hidden_sha256": [
+    "faad3f3de6ff57fbd7b774fa16389a64c78ef2e955e890fb56e7aa930c552714",
+    "63260cefffbc6475e61c9acdc89dba64a45f6370e5bf6f437c1a4f9e746e3302",
+    "16938c25288ecb22628e83a47413322be0c449331810c4d794066908ae0db771",
+    "d2cba1ec62682fbd7e8111e7bd0888e1bae1c0945a6673af0046b85522bf5f95"
+  ],
+  "student_hidden_sha256": [
+    "609d48a44e80cb8c5f5966d827d528873549d340515a1da3eac489cbe0e4c09e",
+    "f8c457b170805e12399220dac3f9f8079b173314ffa07f0495143f2897248f3c",
+    "79adc587953d94307acf9d92311ba9592fb227b8c03fefdd32d8f9f702e825f4",
+    "97414efd1ca5773cfb840547556d9768fb9083bd285349e1bb9e23b31be0087e"
+  ],
+  "student_hidden_gradient_sha256": [
+    "db71dff171349ac3a977a2e11341983e95524f5a8d4f1594c968a70535163a52",
+    "50f54595fdafa12742a1caf59739dbd17c13954e481016f3e0838d66359d45c8",
+    "1e966821ebc90647a5961353654193f4cf1bc19dedabf7f5ef1540df7483df65",
+    "e91e29b6964242f1a91418ca2d03bf38e74031b878cf3fb217d0785fb08c442f"
+  ],
+  "projection_calls_by_update_including_backward_recompute": {
+    "teacher": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "student": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "equal_projected_logits_calls": 16,
+  "forced_tile_rows": null,
+  "all_projection_records_sha256": "d0ead6e967644202dda7dc7618fa05f712a2072d85c086d38fff6afe7869304a",
+  "probe_cuda_bytes_diagnostic": {
+    "stock": 20898304,
+    "candidate": 20288512
+  }
+}

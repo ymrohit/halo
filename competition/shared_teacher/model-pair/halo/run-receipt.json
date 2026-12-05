@@ -1,0 +1,41 @@
+{
+  "source": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "native_runtime": {
+    "pytorch": "2.10.0+cu130",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "world_size": 1
+  },
+  "common_command": "python -m torch.distributed.run --standalone --nproc-per-node=1 scripts/training/distillation/teacher_distill.py <same fixture>/train.yaml",
+  "common_env_both": {
+    "HALO_GPT_OSS_TEACHER_XOR": "<same fixture>/bundle"
+  },
+  "common_yaml_sha256": "a4fc97c3882d8f416385143b7ba4d50a4c630db6ebd343f172b102b3482cd8b3",
+  "common_stream_sha256": "9fbf0348418d8ae63695dc9fe30bedd4246ebdd9959fc6110636b11389efa74c",
+  "common_manifest_sha256": "448cea86b582cf07e37b289ad3863ff9236a9e48e8c9a6e4bd90b6ce7a482d3b",
+  "stock_teacher_weight_file_available": true,
+  "candidate_teacher_weight_file_available": false,
+  "source_patch_sha256": "28510c8d8800e36e0fd65eed6fdc98f43430bd06e76f024b4de5d6c89e554248",
+  "logs": {
+    "stock_initial": {
+      "raw_log_sha256": "d8beeec3a6d35b748226c445a36876b51e68a75e511e554280bbcc3fe46650e1",
+      "raw_log_bytes": 37495,
+      "success_line": true
+    },
+    "candidate_initial": {
+      "raw_log_sha256": "9298af82480dd96be0f6a83270a04652f8f6c54cb0d2b8b88c69d85dd4073b33",
+      "raw_log_bytes": 32995,
+      "success_line": true
+    },
+    "stock_common": {
+      "raw_log_sha256": "9974a8163dcad4008a800019f48835bc3815b1fcbb4c1ef4c1d20ea78872bfcd",
+      "raw_log_bytes": 36451,
+      "success_line": true
+    },
+    "candidate_common": {
+      "raw_log_sha256": "f5502da09dc6491107246b7aa243b9f27b1a6c3434cacbcb3aef1e45aad012bb",
+      "raw_log_bytes": 32994,
+      "success_line": true
+    }
+  }
+}

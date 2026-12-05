@@ -1,0 +1,192 @@
+{
+  "verified_inputs": {
+    "gpt-oss-20b/model-00000-of-00002.safetensors": {
+      "size": 4792272488,
+      "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427"
+    },
+    "gpt-oss-20b/model-00001-of-00002.safetensors": {
+      "size": 4798702184,
+      "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea"
+    },
+    "gpt-oss-20b/model-00002-of-00002.safetensors": {
+      "size": 4170342232,
+      "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303"
+    },
+    "gpt-oss-safeguard-20b/model-00000-of-00002.safetensors": {
+      "size": 4792272488,
+      "sha256": "ef82af3aff019605840ebd545957b8493a65a179a8c11339e50753d311195d12"
+    },
+    "gpt-oss-safeguard-20b/model-00001-of-00002.safetensors": {
+      "size": 4798702184,
+      "sha256": "19684279c3bf220c0bf6e63a86ee22a2724debb6972c7ad59b0d8aa42dff642d"
+    },
+    "gpt-oss-safeguard-20b/model-00002-of-00002.safetensors": {
+      "size": 4170342232,
+      "sha256": "e18569972d3995dd7327e4423a6a3de5b1356223d4f710808bfcbac09f2b4d5d"
+    }
+  },
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "device_total_bytes": 25756696576,
+  "torch": "2.10.0+cu130",
+  "transformers": "4.57.6",
+  "layers": 24,
+  "tensor_count": 459,
+  "base_tensor_bytes": 13761264768,
+  "gpu_patch_payload_bytes": 1763103147,
+  "changed_tensor_bytes": 454440039,
+  "peak_shared_allocated_bytes": 15629249536,
+  "peak_reload_allocated_bytes": 13850657792,
+  "reload_peak_includes_patch": false,
+  "online": true,
+  "reload_first": false,
+  "reload_method": "16 MiB pinned staging, file-offset order",
+  "input_ids": [
+    [
+      27874,
+      18304,
+      1511,
+      14821,
+      1261,
+      1617,
+      12088,
+      382,
+      77799
+    ],
+    [
+      3335,
+      261,
+      1918,
+      15657,
+      540,
+      7429,
+      326,
+      50316,
+      395,
+      1920,
+      5123,
+      11,
+      480,
+      39650,
+      540
+    ],
+    [
+      2219,
+      261,
+      100618,
+      11,
+      290,
+      23821,
+      328,
+      23557,
+      382
+    ]
+  ],
+  "adapter_weights_sha256": "2ae7ffc025e7ce591ed6e4309e60d8dea5fe63f2c1138d91a76bd6a6387aab08",
+  "shared": {
+    "wall_seconds": 2.729779748013243,
+    "steps": [
+      {
+        "teacher_sha256": "a61cb8b5a8df3132a0aa134261c8af36f283017a11dcac3492b5554deac21865",
+        "student_sha256": "9745c3a957c51ef4e231dc6b8687eaebf34363f17a9146d518dd0cbb02943bc7",
+        "target": null,
+        "online_action": 4465,
+        "kl": 0.012023765593767166,
+        "loss": 0.012023765593767166,
+        "teacher_top": 13,
+        "student_top": 13,
+        "grad_A": "7e36bec0af80ff78cd2cba3643b862a6c0e3ec56e52acabe92b246dcd6ad4816",
+        "grad_B": "50f989c3a3c3b63889bc44cf18840eab62f5f210f5360299a0a76271da3c3e8e"
+      },
+      {
+        "teacher_sha256": "21762b76d216ccf3dc7841a2638a014032781fc398b7b6b2a9a99827aa521e46",
+        "student_sha256": "42fd0674ca012f6d3405c08b8ee6de92ef2becb1c26f837bcd9ba23cda22a139",
+        "target": null,
+        "online_action": 220,
+        "kl": 0.006217577029019594,
+        "loss": 0.006217577029019594,
+        "teacher_top": 23,
+        "student_top": 23,
+        "grad_A": "d641c9380a18276382815108cf85c579aad118ac1f1715a6eae500798d88b9ee",
+        "grad_B": "181c7de365c40957309ab6ba2fa6f2ab2d0578cb01160bdb29d2e16f96b68bf0"
+      },
+      {
+        "teacher_sha256": "af8c4a35e98e145da3e50350bdabc2d26a61e75a14fe6d079cb093566f8314a9",
+        "student_sha256": "c9ff1f1e77116a1e2187dcb7d7ead9cbfbbe3f6ec067e4e87b034296e0e27440",
+        "target": null,
+        "online_action": 14078,
+        "kl": 0.006228407379239798,
+        "loss": 0.006228407379239798,
+        "teacher_top": 13,
+        "student_top": 13,
+        "grad_A": "548a6f91156f3618b612f53814a613c3135c3ffd53ecb8ad0fe7c5589b44350b",
+        "grad_B": "36b81136d203365448583c8d37c225df9bbc2bab934f2ae163373a1958165529"
+      }
+    ],
+    "adapter_A": "8771371d45d47dbdea205891a000e07d6e96f55500aec902853080397e3bc93a",
+    "adapter_B": "5e48b2508a1115997d35a2eefca906f200d92255a2f218480b5041b4dd7721ac",
+    "to_teacher_seconds": [
+      0.04080637893639505,
+      0.014472546987235546,
+      0.01446845498867333
+    ],
+    "to_student_seconds": [
+      0.014723249012604356,
+      0.014478209894150496,
+      0.014477604068815708
+    ]
+  },
+  "direct_reload": {
+    "wall_seconds": 13.869895811891183,
+    "steps": [
+      {
+        "teacher_sha256": "a61cb8b5a8df3132a0aa134261c8af36f283017a11dcac3492b5554deac21865",
+        "student_sha256": "9745c3a957c51ef4e231dc6b8687eaebf34363f17a9146d518dd0cbb02943bc7",
+        "target": null,
+        "online_action": 4465,
+        "kl": 0.012023765593767166,
+        "loss": 0.012023765593767166,
+        "teacher_top": 13,
+        "student_top": 13,
+        "grad_A": "7e36bec0af80ff78cd2cba3643b862a6c0e3ec56e52acabe92b246dcd6ad4816",
+        "grad_B": "50f989c3a3c3b63889bc44cf18840eab62f5f210f5360299a0a76271da3c3e8e"
+      },
+      {
+        "teacher_sha256": "21762b76d216ccf3dc7841a2638a014032781fc398b7b6b2a9a99827aa521e46",
+        "student_sha256": "42fd0674ca012f6d3405c08b8ee6de92ef2becb1c26f837bcd9ba23cda22a139",
+        "target": null,
+        "online_action": 220,
+        "kl": 0.006217577029019594,
+        "loss": 0.006217577029019594,
+        "teacher_top": 23,
+        "student_top": 23,
+        "grad_A": "d641c9380a18276382815108cf85c579aad118ac1f1715a6eae500798d88b9ee",
+        "grad_B": "181c7de365c40957309ab6ba2fa6f2ab2d0578cb01160bdb29d2e16f96b68bf0"
+      },
+      {
+        "teacher_sha256": "af8c4a35e98e145da3e50350bdabc2d26a61e75a14fe6d079cb093566f8314a9",
+        "student_sha256": "c9ff1f1e77116a1e2187dcb7d7ead9cbfbbe3f6ec067e4e87b034296e0e27440",
+        "target": null,
+        "online_action": 14078,
+        "kl": 0.006228407379239798,
+        "loss": 0.006228407379239798,
+        "teacher_top": 13,
+        "student_top": 13,
+        "grad_A": "548a6f91156f3618b612f53814a613c3135c3ffd53ecb8ad0fe7c5589b44350b",
+        "grad_B": "36b81136d203365448583c8d37c225df9bbc2bab934f2ae163373a1958165529"
+      }
+    ],
+    "adapter_A": "8771371d45d47dbdea205891a000e07d6e96f55500aec902853080397e3bc93a",
+    "adapter_B": "5e48b2508a1115997d35a2eefca906f200d92255a2f218480b5041b4dd7721ac",
+    "to_teacher_seconds": [
+      1.9346109160687774,
+      2.172417877940461,
+      2.046538481954485
+    ],
+    "to_student_seconds": [
+      2.3698909648228437,
+      1.7549879429861903,
+      1.8277788821142167
+    ]
+  },
+  "wall_seconds": 51.43343828106299
+}

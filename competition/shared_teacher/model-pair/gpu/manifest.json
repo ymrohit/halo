@@ -1,0 +1,298 @@
+{
+  "pins": {
+    "gpt-oss-20b": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "gpt-oss-safeguard-20b": "8a11e17b25c973a24099d4016bf2e17dd7ec1574"
+  },
+  "tensors": [
+    {
+      "slug": "q_projection",
+      "tensor": "model.layers.14.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        2880
+      ],
+      "selected_shape": [
+        4096,
+        2880
+      ],
+      "offset": 0,
+      "bytes": 23592960,
+      "total_tensor_bytes": 23592960,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "85064a1ec6ab31229b6bf1a3ccfe60a01b6ec6d64ef86c060190859a4152b94b",
+        "gpt-oss-safeguard-20b": "b0d8d3ba1f840381ef2ca1a4b934babff0cb7c049eb38f2e02bfdd8e97642259"
+      }
+    },
+    {
+      "slug": "o_projection",
+      "tensor": "model.layers.14.self_attn.o_proj.weight",
+      "shape": [
+        2880,
+        4096
+      ],
+      "selected_shape": [
+        2880,
+        4096
+      ],
+      "offset": 0,
+      "bytes": 23592960,
+      "total_tensor_bytes": 23592960,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "fc26804185fac86f9f4bfeef3e0034f4945243c2f3b8fff9bff4a1a1fb346a99",
+        "gpt-oss-safeguard-20b": "4cab1605b9f6a3d06dea9b69effb19d39596683269787dcaec1637a99c1d2e61"
+      }
+    },
+    {
+      "slug": "embeddings",
+      "tensor": "model.embed_tokens.weight",
+      "shape": [
+        201088,
+        2880
+      ],
+      "selected_shape": [
+        2048,
+        2880
+      ],
+      "offset": 374538240,
+      "bytes": 11796480,
+      "total_tensor_bytes": 1158266880,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "b508cfbd879aaaa319c5fe379a4eda4d996b8e28f7300c7afed6546ff31118e2",
+        "gpt-oss-safeguard-20b": "9716e524ba837cb3ade7757cdeb864293587096b2f45d7c157339168d2224c2a"
+      }
+    },
+    {
+      "slug": "output_rows",
+      "tensor": "lm_head.weight",
+      "shape": [
+        201088,
+        2880
+      ],
+      "selected_shape": [
+        2048,
+        2880
+      ],
+      "offset": 374538240,
+      "bytes": 11796480,
+      "total_tensor_bytes": 1158266880,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "a3b26a0ca4e4b91e420e7625eff151c79bae7c0ca7c948d0f27df3d8531715ed",
+        "gpt-oss-safeguard-20b": "bae9e1febc95399f39dd7630552ad9196816d533a9f41a769a5243a598ab7b1f"
+      }
+    },
+    {
+      "slug": "all_down_scales",
+      "tensor": "model.layers.14.mlp.experts.down_proj_scales",
+      "shape": [
+        32,
+        2880,
+        90
+      ],
+      "selected_shape": [
+        32,
+        2880,
+        90
+      ],
+      "offset": 0,
+      "bytes": 8294400,
+      "total_tensor_bytes": 8294400,
+      "dtype": "U8",
+      "source": {
+        "gpt-oss-20b": "2bf4234f06907e3a8d5e3fc5893d701d11a14c4aa07570dfe84cfa02eea5fc0a",
+        "gpt-oss-safeguard-20b": "30b0a10605bff69f47313e547558e685a76f9b0e10f2bf3f6eaed6b103e57971"
+      }
+    },
+    {
+      "slug": "router",
+      "tensor": "model.layers.14.mlp.router.weight",
+      "shape": [
+        32,
+        2880
+      ],
+      "selected_shape": [
+        32,
+        2880
+      ],
+      "offset": 0,
+      "bytes": 184320,
+      "total_tensor_bytes": 184320,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "47db65159ae89727d4ce9356d906a201f9b0b6171fea3a651674a2c024178bc6",
+        "gpt-oss-safeguard-20b": "c929eb81692fc407d78dafe742f35d7178e6a1c0e767157f8dec759406cc607a"
+      }
+    },
+    {
+      "slug": "norm",
+      "tensor": "model.layers.14.input_layernorm.weight",
+      "shape": [
+        2880
+      ],
+      "selected_shape": [
+        2880
+      ],
+      "offset": 0,
+      "bytes": 5760,
+      "total_tensor_bytes": 5760,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "93f9b18ef3afb6811f8750ec26b92f7a02944b5c20ac660845638b75a9ff771e",
+        "gpt-oss-safeguard-20b": "d0c643f8c9f025d6eb8c198dcb6ca34ffbcf6506ca246384395a723ea8bbb323"
+      }
+    },
+    {
+      "slug": "sinks",
+      "tensor": "model.layers.14.self_attn.sinks",
+      "shape": [
+        64
+      ],
+      "selected_shape": [
+        64
+      ],
+      "offset": 0,
+      "bytes": 128,
+      "total_tensor_bytes": 128,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "db981531b37d3c54ca441b71a76f5bcb854a7de5189d1571333eabe5b84688da",
+        "gpt-oss-safeguard-20b": "e11764618120dbabc9f7d45309a16566e62d053c616135fc8d8ebb40fc584bf4"
+      }
+    },
+    {
+      "slug": "gate_up_proj_blocks",
+      "tensor": "model.layers.14.mlp.experts.gate_up_proj_blocks",
+      "shape": [
+        32,
+        5760,
+        90,
+        16
+      ],
+      "selected_shape": [
+        1,
+        5760,
+        90,
+        16
+      ],
+      "offset": 58060800,
+      "bytes": 8294400,
+      "total_tensor_bytes": 265420800,
+      "dtype": "U8",
+      "source": {
+        "gpt-oss-20b": "e69408d2169db4a7302856e3e703aaaec884012873744ce048dc36f507de2a71",
+        "gpt-oss-safeguard-20b": "75b0ffd30f8348ea20d4cf636946b29a7b41123dbb2089773790105172cefca7"
+      }
+    },
+    {
+      "slug": "down_proj_blocks",
+      "tensor": "model.layers.14.mlp.experts.down_proj_blocks",
+      "shape": [
+        32,
+        2880,
+        90,
+        16
+      ],
+      "selected_shape": [
+        1,
+        2880,
+        90,
+        16
+      ],
+      "offset": 29030400,
+      "bytes": 4147200,
+      "total_tensor_bytes": 132710400,
+      "dtype": "U8",
+      "source": {
+        "gpt-oss-20b": "2e3be18e1dbc02e0d2a37cf9de8bc868b7f151addba621d7f1a784b2080bb40d",
+        "gpt-oss-safeguard-20b": "cee13b3ce7c917cdb90e12642cc886a0d3c2a3ae6fda4135687c5bb972d8fe0c"
+      }
+    },
+    {
+      "slug": "gate_up_proj_scales",
+      "tensor": "model.layers.14.mlp.experts.gate_up_proj_scales",
+      "shape": [
+        32,
+        5760,
+        90
+      ],
+      "selected_shape": [
+        1,
+        5760,
+        90
+      ],
+      "offset": 3628800,
+      "bytes": 518400,
+      "total_tensor_bytes": 16588800,
+      "dtype": "U8",
+      "source": {
+        "gpt-oss-20b": "947bfdfc15c621d60f9ee8b882a6a8797dedba6bdcdacf0fcc94dd7f457d2e45",
+        "gpt-oss-safeguard-20b": "2d56fc1b8a0c6d057bf0e1e14cf6f78c00ba41901bf3ffb3d45ff3ecb6585b4d"
+      }
+    },
+    {
+      "slug": "down_proj_scales",
+      "tensor": "model.layers.14.mlp.experts.down_proj_scales",
+      "shape": [
+        32,
+        2880,
+        90
+      ],
+      "selected_shape": [
+        1,
+        2880,
+        90
+      ],
+      "offset": 1814400,
+      "bytes": 259200,
+      "total_tensor_bytes": 8294400,
+      "dtype": "U8",
+      "source": {
+        "gpt-oss-20b": "51a5bac9bf24d5d12a43c197b65160c387a83afaf3c14410740533947d4de364",
+        "gpt-oss-safeguard-20b": "51a5bac9bf24d5d12a43c197b65160c387a83afaf3c14410740533947d4de364"
+      }
+    },
+    {
+      "slug": "gate_up_proj_bias",
+      "tensor": "model.layers.14.mlp.experts.gate_up_proj_bias",
+      "shape": [
+        32,
+        5760
+      ],
+      "selected_shape": [
+        1,
+        5760
+      ],
+      "offset": 80640,
+      "bytes": 11520,
+      "total_tensor_bytes": 368640,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "02e44bfbe0f9208a4669cdf3a52559323145bb63b0516a554858f97777c5ae5f",
+        "gpt-oss-safeguard-20b": "fd146fb1c97a13065d19c591650536027ef12cf2a8f18c785d15768d44774bec"
+      }
+    },
+    {
+      "slug": "down_proj_bias",
+      "tensor": "model.layers.14.mlp.experts.down_proj_bias",
+      "shape": [
+        32,
+        2880
+      ],
+      "selected_shape": [
+        1,
+        2880
+      ],
+      "offset": 40320,
+      "bytes": 5760,
+      "total_tensor_bytes": 184320,
+      "dtype": "BF16",
+      "source": {
+        "gpt-oss-20b": "e1bca3595fd2ab3d3cc74c173345d152d65d600d869a9f6008bb02846eeb689d",
+        "gpt-oss-safeguard-20b": "38b2bcefce66bdd859785e927f4b2e13420b122adfcd92666c3f119903adde8d"
+      }
+    }
+  ]
+}

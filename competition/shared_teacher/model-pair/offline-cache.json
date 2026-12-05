@@ -1,0 +1,17 @@
+{
+  "load_teacher_seconds": 3.631815302884206,
+  "build_targets_seconds": 1.2601216789335012,
+  "host_reload_student_seconds": 5.2508065949659795,
+  "train_from_cached_seconds": 0.819595362059772,
+  "wall_seconds": 11.146222677081823,
+  "logit_bytes": 2413056,
+  "losses": [
+    0.13816092908382416,
+    0.4806070029735565,
+    0.06008235365152359
+  ],
+  "adapter_A": "1187a23891e104ff9ef39003ddf81bc2424693bd3fbd078e2ab52e98dc959322",
+  "adapter_B": "aedf1edef1f26c64830c7ff2514c0835f772f2f0d9e5ef7bba7d57e78ff6f6be",
+  "status": "full finite teacher and student vectors, gradients, losses and final adapter matched fixed-prompt reference",
+  "hardware": "NVIDIA GeForce RTX 4090"
+}

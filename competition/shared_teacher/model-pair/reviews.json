@@ -1,0 +1,18 @@
+{
+  "question": "Independent skeptical competition review of a GPT-OSS engineering concept. No tools, no external messages. A 24 GB GPU can store a full GPT-OSS-20B and an exact reversible difference to GPT-OSS-Safeguard-20B, but cannot store both released checkpoints side by side. A model pair has different logits. In a full local experiment the switch reproduced independent loads' three adapter updates, with a small PEFT rank on the last value projection. The proposed contest category is Halo optimization, other. An H200 can host both. Give the one fair comparator most likely to defeat it, one genuinely useful dynamic application (no sensitive or high-risk domain), and the single strongest result needed before nomination. 90 words. No generic praise.",
+  "claude": {
+    "models": [
+      "claude-mythos-5-2"
+    ],
+    "working": true,
+    "response": "**Comparator:** keep the second checkpoint in pinned host RAM and overwrite GPU weights on demand. If Safeguard is a dense full fine-tune, applying your delta touches every tensor anyway, so a plain PCIe copy (seconds, trivially exact) may match it. On an H200, co-residency makes the switch moot.\n\n**Application:** a single-24 GB-GPU forum assistant that drafts replies with the base model, then switches to Safeguard to label them against a user-written off-topic/spam policy.\n\n**Required result:** bit-identical weight hashes after 1,000 round-trip switches, with switch latency and peak VRAM beating the pinned-RAM swap. One last-layer adapter proves little.",
+    "reported_list_value_usd": 0.1644004
+  },
+  "agy": {
+    "requested": "gemini-4-carbon-low",
+    "reported": null,
+    "status": "SUCCESS",
+    "response": "**Comparator:** Pinned host-RAM weight streaming (or standard SVD/LoRA delta application via S-LoRA/vLLM). Swapping dense weights over PCIe 4.0/5.0 or applying a truncated low-rank delta on-the-fly already fits 24 GB without custom reversible arithmetic, likely beating your switch latency unless your delta is tiny\u2014in which case standard LoRA wins on simplicity.\n\n**Application:** Single-GPU local IDE assistant dynamically toggling between unconstrained code generation and strict corporate license/style policy verification per turn.\n\n**Required Result:** End-to-end throughput, switch-latency, and peak-VRAM benchmarks beating PCIe host-RAM streaming and rank-matched LoRA on a 24 GB card.\n"
+  },
+  "evaluation": "The pinned-host transfer control and the H200 dual-resident comparator are direct responses to this review. A truncated low-rank delta would change weights and requires evaluating teacher quality as well as speed."
+}

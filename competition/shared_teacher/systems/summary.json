@@ -1,0 +1,107 @@
+{
+  "16": {
+    "identical_forward_dX_router_grad": true,
+    "stock": {
+      "resident_bytes": 118982656,
+      "peak_bytes": 120001024,
+      "median_ms": 2.626823902130127,
+      "per_launch_median_ms": [
+        2.5395278930664062,
+        2.626823902130127,
+        2.8638720512390137
+      ]
+    },
+    "byte": {
+      "resident_bytes": 68085760,
+      "peak_bytes": 102382080,
+      "median_ms": 3.52565598487854,
+      "per_launch_median_ms": [
+        3.132416009902954,
+        3.581511974334717,
+        3.52565598487854
+      ]
+    },
+    "packed": {
+      "resident_bytes": 44769280,
+      "peak_bytes": 79065600,
+      "median_ms": 3.560447931289673,
+      "per_launch_median_ms": [
+        3.138047933578491,
+        3.5627520084381104,
+        3.560447931289673
+      ]
+    },
+    "packed_peak_drop_pct": 34.11256223946889,
+    "packed_runtime_change_pct": 35.54193444038856
+  },
+  "64": {
+    "identical_forward_dX_router_grad": true,
+    "stock": {
+      "resident_bytes": 119535616,
+      "peak_bytes": 123596800,
+      "median_ms": 3.38918399810791,
+      "per_launch_median_ms": [
+        3.008255958557129,
+        3.494488000869751,
+        3.38918399810791
+      ]
+    },
+    "byte": {
+      "resident_bytes": 68638720,
+      "peak_bytes": 105148416,
+      "median_ms": 3.506432056427002,
+      "per_launch_median_ms": [
+        3.680191993713379,
+        3.506432056427002,
+        3.4841599464416504
+      ]
+    },
+    "packed": {
+      "resident_bytes": 45322240,
+      "peak_bytes": 81831936,
+      "median_ms": 3.517496109008789,
+      "per_launch_median_ms": [
+        3.004159927368164,
+        3.7860639095306396,
+        3.517496109008789
+      ]
+    },
+    "packed_peak_drop_pct": 33.79121789560895,
+    "packed_runtime_change_pct": 3.7859293261301774
+  },
+  "256": {
+    "identical_forward_dX_router_grad": true,
+    "stock": {
+      "resident_bytes": 121747456,
+      "peak_bytes": 139526144,
+      "median_ms": 3.033344030380249,
+      "per_launch_median_ms": [
+        2.6352639198303223,
+        3.033344030380249,
+        3.995903968811035
+      ]
+    },
+    "byte": {
+      "resident_bytes": 70850560,
+      "peak_bytes": 117104640,
+      "median_ms": 3.7854719161987305,
+      "per_launch_median_ms": [
+        3.7854719161987305,
+        3.2673280239105225,
+        3.8599679470062256
+      ]
+    },
+    "packed": {
+      "resident_bytes": 47534080,
+      "peak_bytes": 93784064,
+      "median_ms": 3.403559923171997,
+      "per_launch_median_ms": [
+        3.403559923171997,
+        3.4129199981689453,
+        3.205375909805298
+      ]
+    },
+    "packed_peak_drop_pct": 32.78387740723344,
+    "packed_runtime_change_pct": 12.204876502100536
+  }
+}

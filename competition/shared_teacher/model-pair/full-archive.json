@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "revisions": {
+    "gpt-oss-20b": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "gpt-oss-safeguard-20b": "8a11e17b25c973a24099d4016bf2e17dd7ec1574"
+  },
+  "block_bytes": 1048576,
+  "files": {
+    "model-00000-of-00002.safetensors": {
+      "changed_bytes": 69132842,
+      "xor_zstd_bytes": 117258282,
+      "standalone_target_zstd_bytes": 4349836659,
+      "block_code_counts": [
+        1,
+        4570,
+        0
+      ],
+      "patch_bytes": 87552295,
+      "file_bytes": 4792272488,
+      "sha256": [
+        "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+        "ef82af3aff019605840ebd545957b8493a65a179a8c11339e50753d311195d12"
+      ],
+      "patch_sha256": "042910dce8b29c0af7b0b6a3a4eedfd954b2bacabd2f2976433753b838884f4a"
+    },
+    "model-00001-of-00002.safetensors": {
+      "changed_bytes": 66135063,
+      "xor_zstd_bytes": 112002682,
+      "standalone_target_zstd_bytes": 4355838714,
+      "block_code_counts": [
+        0,
+        4577,
+        0
+      ],
+      "patch_bytes": 82917763,
+      "file_bytes": 4798702184,
+      "sha256": [
+        "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+        "19684279c3bf220c0bf6e63a86ee22a2724debb6972c7ad59b0d8aa42dff642d"
+      ],
+      "patch_sha256": "a9b75e93f1a5ffa69e6f02ec798978812e9b6eb25bf62ae5d53aa168d1451650"
+    },
+    "model-00002-of-00002.safetensors": {
+      "changed_bytes": 319172134,
+      "xor_zstd_bytes": 424941135,
+      "standalone_target_zstd_bytes": 3551573655,
+      "block_code_counts": [
+        0,
+        3978,
+        0
+      ],
+      "patch_bytes": 307640087,
+      "file_bytes": 4170342232,
+      "sha256": [
+        "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+        "e18569972d3995dd7327e4423a6a3de5b1356223d4f710808bfcbac09f2b4d5d"
+      ],
+      "patch_sha256": "5411f8456593f4071594772d1c33c88c4996498b681cba851f420af824391dc2"
+    }
+  },
+  "build_seconds_including_comparator": 23.727982376003638
+}

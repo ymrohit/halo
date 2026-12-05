@@ -1,0 +1,177 @@
+{
+  "base_halo_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "trainer": "scripts/training/distillation/teacher_distill.py",
+  "dense_teacher_file_present_during_candidate": false,
+  "fixture_sha256": {
+    "student": "9607b6bb2ab8fc78994fae6211c0ebcc07e0b7e80c209020a858936ac8e8f4f1",
+    "teacher": "3a77390f0500746a732d37833a05ce9b4acae5ab83af53076a30e4e326f030eb",
+    "chat": "67ad9e9d273b15b2c2a004894a330bc4f74a7a23276260e7f1faca76431fc61b"
+  },
+  "pack": {
+    "source_weight_bytes": 630000,
+    "changed_bytes": 13540,
+    "mode_counts": {
+      "dense": 24,
+      "unchanged": 6,
+      "sparse": 7
+    },
+    "xor_stream_bytes": 34926,
+    "json_manifest_bytes": 14879
+  },
+  "stock": {
+    "trajectory": [
+      {
+        "step": 1,
+        "loss": 1.3205034732818604,
+        "sft_loss": 4.982355117797852,
+        "distillation_loss": 0.09988629072904587,
+        "grad_norm": 0.1884765625
+      },
+      {
+        "step": 2,
+        "loss": 1.325191855430603,
+        "sft_loss": 4.978499889373779,
+        "distillation_loss": 0.10742251574993134,
+        "grad_norm": 0.1640625
+      },
+      {
+        "step": 3,
+        "loss": 1.3307417631149292,
+        "sft_loss": 5.013156414031982,
+        "distillation_loss": 0.10327024757862091,
+        "grad_norm": 0.1748046875
+      },
+      {
+        "step": 4,
+        "loss": 1.3154362440109253,
+        "sft_loss": 4.939940929412842,
+        "distillation_loss": 0.10726800560951233,
+        "grad_norm": 0.205078125
+      }
+    ],
+    "trace": {
+      "student_logits": [
+        "0e350e7486e9a493c3f37db2c38f176083e1d4040551de70f89793eba03e3758",
+        "9d087e59e6445bcbcbc08289f4a7963a1b7a75723fd1c62acf0c2a30515554fa",
+        "56dd781c213f6caa3e3ce29f7a3ef295f237d28059b3abbe21260ebbe585c15c",
+        "8b8f2df396bcb28aa3d6fbb309c829451f31e6364e9af12e1e2df532d9fbd218"
+      ],
+      "teacher_logits": [
+        "47914a1bf1af5e13d083266c23dafa5a30fbc9d5078069318b901bbf93073745",
+        "4930671fd581153830797b474f21ec281cfb57ecde62e33d80a99a94a479a8d7",
+        "a697f58612ee4c3b05fd6eb1af679725d123372d39c67bf883d99607315eb8e1",
+        "d70166386bc5ff689eeedb09d7f358e1efb6808771c3ea99be5e48419cdb709b"
+      ],
+      "student_logit_gradients": [
+        "f7ff9a6448d45da945c7629c1476306b7b3d16b05c921a4bdb5ee942d745c2ff",
+        "42c1800991a5686e389aef6781c1ad6f900b824438c17bca3e8e4a0e6ce5a227",
+        "71ffd43d7b85d9a7f01175adbc9e6e56326b42fbca747cff58bb8829ae9af90d",
+        "25d6a43aae144716c43446f9bdfe065e3cb98331d2c3dd691501a4ffaf7c2059"
+      ],
+      "base_unchanged_across_teacher": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "teacher_groups": [],
+      "device": "NVIDIA GeForce RTX 4090",
+      "cuda_alloc_peak_bytes": 21288448
+    },
+    "adapter_sha256": "1ac8995fc82dacc9585f7a757f4961aa03569a62095e757b7d6e6e173a9a7c6d",
+    "adapter_bytes": 13296
+  },
+  "candidate": {
+    "trajectory": [
+      {
+        "step": 1,
+        "loss": 1.3205034732818604,
+        "sft_loss": 4.982355117797852,
+        "distillation_loss": 0.09988629072904587,
+        "grad_norm": 0.1884765625
+      },
+      {
+        "step": 2,
+        "loss": 1.325191855430603,
+        "sft_loss": 4.978499889373779,
+        "distillation_loss": 0.10742251574993134,
+        "grad_norm": 0.1640625
+      },
+      {
+        "step": 3,
+        "loss": 1.3307417631149292,
+        "sft_loss": 5.013156414031982,
+        "distillation_loss": 0.10327024757862091,
+        "grad_norm": 0.1748046875
+      },
+      {
+        "step": 4,
+        "loss": 1.3154362440109253,
+        "sft_loss": 4.939940929412842,
+        "distillation_loss": 0.10726800560951233,
+        "grad_norm": 0.205078125
+      }
+    ],
+    "trace": {
+      "student_logits": [
+        "0e350e7486e9a493c3f37db2c38f176083e1d4040551de70f89793eba03e3758",
+        "9d087e59e6445bcbcbc08289f4a7963a1b7a75723fd1c62acf0c2a30515554fa",
+        "56dd781c213f6caa3e3ce29f7a3ef295f237d28059b3abbe21260ebbe585c15c",
+        "8b8f2df396bcb28aa3d6fbb309c829451f31e6364e9af12e1e2df532d9fbd218"
+      ],
+      "teacher_logits": [
+        "47914a1bf1af5e13d083266c23dafa5a30fbc9d5078069318b901bbf93073745",
+        "4930671fd581153830797b474f21ec281cfb57ecde62e33d80a99a94a479a8d7",
+        "a697f58612ee4c3b05fd6eb1af679725d123372d39c67bf883d99607315eb8e1",
+        "d70166386bc5ff689eeedb09d7f358e1efb6808771c3ea99be5e48419cdb709b"
+      ],
+      "student_logit_gradients": [
+        "f7ff9a6448d45da945c7629c1476306b7b3d16b05c921a4bdb5ee942d745c2ff",
+        "42c1800991a5686e389aef6781c1ad6f900b824438c17bca3e8e4a0e6ce5a227",
+        "71ffd43d7b85d9a7f01175adbc9e6e56326b42fbca747cff58bb8829ae9af90d",
+        "25d6a43aae144716c43446f9bdfe065e3cb98331d2c3dd691501a4ffaf7c2059"
+      ],
+      "base_unchanged_across_teacher": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "teacher_groups": [
+        {
+          "active_after_forward": 0,
+          "restores": 4,
+          "largest_reconstructed_group_bytes": 286680,
+          "idle_aliased_parameters": 37,
+          "parameter_count": 37
+        },
+        {
+          "active_after_forward": 0,
+          "restores": 8,
+          "largest_reconstructed_group_bytes": 286680,
+          "idle_aliased_parameters": 37,
+          "parameter_count": 37
+        },
+        {
+          "active_after_forward": 0,
+          "restores": 12,
+          "largest_reconstructed_group_bytes": 286680,
+          "idle_aliased_parameters": 37,
+          "parameter_count": 37
+        },
+        {
+          "active_after_forward": 0,
+          "restores": 16,
+          "largest_reconstructed_group_bytes": 286680,
+          "idle_aliased_parameters": 37,
+          "parameter_count": 37
+        }
+      ],
+      "device": "NVIDIA GeForce RTX 4090",
+      "cuda_alloc_peak_bytes": 20940288
+    },
+    "adapter_sha256": "1ac8995fc82dacc9585f7a757f4961aa03569a62095e757b7d6e6e173a9a7c6d",
+    "adapter_bytes": 13296
+  },
+  "equal_at_all_four_updates": true
+}

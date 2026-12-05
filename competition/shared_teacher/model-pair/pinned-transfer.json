@@ -1,0 +1,17 @@
+{
+  "bytes_per_pass": 13761264768,
+  "pinned_block_bytes": 67108864,
+  "seconds": [
+    0.6024625244140625,
+    0.602502197265625,
+    0.6005844116210938,
+    0.6016903686523437,
+    0.6014332885742187,
+    0.601707275390625,
+    0.6009712524414063
+  ],
+  "median_seconds": 0.6016903686523437,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "torch": "2.10.0+cu130",
+  "scope": "Repeated pinned host tile to the same device tile, total transfer equals one full native tensor bank. Excludes all filesystem work, host copy and model computation."
+}

@@ -1,0 +1,39 @@
+{
+  "source": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "trainer": "python -m torch.distributed.run --standalone --nproc-per-node=1 scripts/training/distillation/teacher_distill.py <same fixture>/train.yaml",
+  "common_env": {
+    "HALO_GPT_OSS_TEACHER_XOR": "<same fixture>/bundle"
+  },
+  "common_yaml_sha256": "0929587ee9fef1fdff9b4af553866607e952fc592771fa6ffcc44c2d608f8534",
+  "patch_sha256": "159a7a5b315c19c59e212acbf374b4f89a2ce4dafe89ac227851a0d0049dc671",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "pytorch": "2.10.0+cu130",
+  "transformers": "5.24.1",
+  "no_timing_comparison": true,
+  "normal_yaml_setting": {
+    "use_chunked_distillation_loss": true
+  },
+  "stock_teacher_weight_file_available": true,
+  "candidate_teacher_weight_file_available": false,
+  "diagnostic_three_row_only": {
+    "XOR_TEST_TILE_ROWS": 3
+  },
+  "logs": {
+    "stock_chunk.log.gz": {
+      "sha256_raw": "564a3e2af0f81dd45af7341baa19f918d2b889dbc28f5f88932194848ff53fab",
+      "bytes_raw": 36942
+    },
+    "stock_three-row.log.gz": {
+      "sha256_raw": "6db62f55b25684c2cc24faec1d4717db0ec1e44ddeaa21007f90d42d177d27cd",
+      "bytes_raw": 36943
+    },
+    "candidate_chunk.log.gz": {
+      "sha256_raw": "0aa5adb0cab67fcb64b6d40f5512cdd39ba1de6d67d974b8982feadbbf7766de",
+      "bytes_raw": 33486
+    },
+    "candidate_three-row.log.gz": {
+      "sha256_raw": "c814f07f90fb123156dfe6df79acf6fab0577f481c03a432ec378f344ee0fd2e",
+      "bytes_raw": 33488
+    }
+  }
+}

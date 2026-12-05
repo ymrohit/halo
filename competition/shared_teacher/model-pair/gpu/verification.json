@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-05T23:34:07.679400+00:00",
+  "reclaimed_allocated_bytes": 186728448,
+  "scope": "Only the GPU microbenchmark\u2019s private scratch; real downloaded range slices, duplicated deterministic intermediate timing and isolated Triton caches.",
+  "verified_sha256_files": 28,
+  "compiled_kernels_for_runtime_lengths": [
+    "_dense_xor.cubin",
+    "_sparse_xor.cubin"
+  ],
+  "independent_repetition_matched_fields": [
+    "all per-slice bytes and patch sizes",
+    "teacher and student activations and gradients",
+    "CUDA patch workspace"
+  ]
+}

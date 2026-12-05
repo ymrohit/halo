@@ -1,0 +1,37 @@
+{
+  "native_bytes_per_model": 13761264768,
+  "native_bytes_two_banks": 27522529536,
+  "archived_shard_bytes_per_model": 13761316904,
+  "archive_payload_with_framing_bytes": 478110145,
+  "changed_bytes": 454440039,
+  "device_delta_bytes": 1763103147,
+  "full_model_peak_allocated_bytes_fixed": 15628200960,
+  "full_model_peak_allocated_bytes_online": [
+    15629249536,
+    15629249536,
+    15629249536
+  ],
+  "online_paired_processes": 3,
+  "all_three_online_trajectories_and_adapters_equal": true,
+  "independent_control_restore_methods": [
+    "pageable source tensor copies",
+    "pageable source tensor copies",
+    "16 MiB pinned staging, file-offset order"
+  ],
+  "online_actions": [
+    4465,
+    220,
+    14078
+  ],
+  "median_warm_switch_ms": 14.546292601153255,
+  "warm_switch_ms_range": [
+    14.46845498867333,
+    14.810344902798533
+  ],
+  "warm_switch_count": 12,
+  "switch_timing_scope": "On-device role switch only. Excludes the first transition in each direction per run. Local RTX 4090 with other processes present during parts of the experiments.",
+  "pinned_host_transfer_seconds_per_bank": 0.6016903686523437,
+  "offline_cache_bytes_for_three_fixed_positions": 2413056,
+  "offline_cache_matches_fixed_model_updates": true,
+  "native_miniature_matches_stock": true
+}

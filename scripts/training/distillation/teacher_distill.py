@@ -192,14 +192,26 @@ def main():
     # Before any teacher weight loads (the trainer checks again).
     vocab_width = resolve_shared_vocab_width(student_model.config, teacher_config, tokenizer, teacher_tokenizer)
     reject_topk_covering_vocab(training_config.distill_topk, vocab_width, student_model)
-    teacher_model = _load_distill_teacher(
-        args=args,
-        model_config=model_config,
-        training_config=training_config,
-        requested_attn=attn_default,
-        is_vlm=_teacher_takes_image_class(args, model_config, image_run=is_vlm, multimodal_student=policy.is_vlm),
-        local_rank=context.local_rank,
-    )
+    xor_bundle = args.teacher_xor_bundle or os.environ.get("HALO_GPT_OSS_TEACHER_XOR")
+    if xor_bundle:
+        from halo.models.gpt_oss_xor_teacher import make_frozen_xor_teacher
+        if (not model_config.use_peft or is_vlm or int(os.environ.get("WORLD_SIZE","1")) != 1 or
+                model_config.attn_implementation != "eager" or
+                args.train_sinks or args.reset_sinks):
+            raise ValueError("Frozen teacher patches require one rank, ordinary eager BF16 GPT-OSS LoRA and fixed sinks")
+        teacher_model = make_frozen_xor_teacher(
+            student_model,teacher_config,xor_bundle,pin_output_head=training_config.use_chunked_distillation_loss
+        )
+    else:
+        teacher_model = _load_distill_teacher(
+            args=args,
+            model_config=model_config,
+            training_config=training_config,
+            requested_attn=attn_default,
+            is_vlm=_teacher_takes_image_class(args, model_config, image_run=is_vlm, multimodal_student=policy.is_vlm),
+            local_rank=context.local_rank,
+        )
+
 
     log_model_info(student_model, tokenizer)
     if is_global_main_process():

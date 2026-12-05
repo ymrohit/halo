@@ -1,0 +1,407 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.10.0+cu130",
+  "cuda": "13.0",
+  "triton": "3.6.0",
+  "nvidia_smi": "616.92, 2685 MHz, 10451 MHz, P2, 48",
+  "pins": {
+    "gpt-oss-20b": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "gpt-oss-safeguard-20b": "8a11e17b25c973a24099d4016bf2e17dd7ec1574"
+  },
+  "tensor_slices": [
+    {
+      "slug": "q_projection",
+      "bytes": 23592960,
+      "changed_bytes": 2818418,
+      "mode": "sparse32",
+      "groups": 705692,
+      "device_patch_bytes": 11286722,
+      "serialized_patch_bytes": 11286815,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "o_projection",
+      "bytes": 23592960,
+      "changed_bytes": 1256835,
+      "mode": "sparse32",
+      "groups": 577695,
+      "device_patch_bytes": 8189175,
+      "serialized_patch_bytes": 8189268,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "embeddings",
+      "bytes": 11796480,
+      "changed_bytes": 417112,
+      "mode": "sparse32",
+      "groups": 218529,
+      "device_patch_bytes": 3039460,
+      "serialized_patch_bytes": 3039553,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "output_rows",
+      "bytes": 11796480,
+      "changed_bytes": 2845900,
+      "mode": "sparse32",
+      "groups": 341428,
+      "device_patch_bytes": 6943036,
+      "serialized_patch_bytes": 6943129,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "all_down_scales",
+      "bytes": 8294400,
+      "changed_bytes": 74,
+      "mode": "sparse32",
+      "groups": 74,
+      "device_patch_bytes": 962,
+      "serialized_patch_bytes": 1055,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "router",
+      "bytes": 184320,
+      "changed_bytes": 89164,
+      "mode": "sparse32",
+      "groups": 5760,
+      "device_patch_bytes": 158284,
+      "serialized_patch_bytes": 158377,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "norm",
+      "bytes": 5760,
+      "changed_bytes": 17,
+      "mode": "sparse32",
+      "groups": 16,
+      "device_patch_bytes": 209,
+      "serialized_patch_bytes": 302,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "sinks",
+      "bytes": 128,
+      "changed_bytes": 1,
+      "mode": "sparse32",
+      "groups": 1,
+      "device_patch_bytes": 13,
+      "serialized_patch_bytes": 106,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "gate_up_proj_blocks",
+      "bytes": 8294400,
+      "changed_bytes": 38324,
+      "mode": "sparse32",
+      "groups": 29465,
+      "device_patch_bytes": 391904,
+      "serialized_patch_bytes": 391997,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "down_proj_blocks",
+      "bytes": 4147200,
+      "changed_bytes": 340,
+      "mode": "sparse32",
+      "groups": 326,
+      "device_patch_bytes": 4252,
+      "serialized_patch_bytes": 4345,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "gate_up_proj_scales",
+      "bytes": 518400,
+      "changed_bytes": 254,
+      "mode": "sparse32",
+      "groups": 249,
+      "device_patch_bytes": 3242,
+      "serialized_patch_bytes": 3335,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "down_proj_scales",
+      "bytes": 259200,
+      "changed_bytes": 0,
+      "mode": "sparse32",
+      "groups": 0,
+      "device_patch_bytes": 0,
+      "serialized_patch_bytes": 93,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "gate_up_proj_bias",
+      "bytes": 11520,
+      "changed_bytes": 376,
+      "mode": "sparse32",
+      "groups": 234,
+      "device_patch_bytes": 3184,
+      "serialized_patch_bytes": 3277,
+      "bit_exact_both_ways": true
+    },
+    {
+      "slug": "down_proj_bias",
+      "bytes": 5760,
+      "changed_bytes": 50,
+      "mode": "sparse32",
+      "groups": 45,
+      "device_patch_bytes": 590,
+      "serialized_patch_bytes": 683,
+      "bit_exact_both_ways": true
+    }
+  ],
+  "raw_bytes": 92499968,
+  "coalesced_nonzero": 7466865,
+  "per_tensor_device_patch_bytes": 30021033,
+  "coalesced_device_patch_bytes": 30021033,
+  "coalesced_serialized_bytes": 30021126,
+  "coalesced_cuda_temporary_allocated_bytes": 0,
+  "coalesced_both_exact": true,
+  "single_projection_distillation": {
+    "rows": 16,
+    "m": 4096,
+    "k": 2880,
+    "rank": 4,
+    "teacher": "Safeguard GPU projection",
+    "student": "regular frozen BF16 projection + rank4 FP32 trainable adapter",
+    "different_projection_output_elements": 27590,
+    "projection_elements": 65536,
+    "student_teacher_loss": 3.3285537028859835e-06,
+    "output_sha256": "feefd5384df6d7473724672dbabbbdd268170bdf04b8c1cb41cd1a2c7db858cf",
+    "teacher_output_sha256": "0519204dcfb2981547dce03a21f6475b9fdc8a213d0507b162065f2d73913d0c",
+    "input_grad_sha256": "7e260077c232724d9e766cb3e995d8230b715e8d021df2a60186c7364664299a",
+    "lora_A_grad_sha256": "d3ad7ad73606bc4acec0ef331b8c53d828e84384cd039833bfcee2abc91ea8d5",
+    "lora_B_grad_sha256": "c91d1d7ba988f93a5013e1db6b795ed69ede66ef5ed00715ec0054fbb0934bef",
+    "gradient_l2": [
+      1.2755393981933594e-05,
+      2.371372829657048e-05,
+      3.4306956422369694e-06
+    ],
+    "maximum_output_loss_or_gradient_difference": 0.0,
+    "schedule": "teacher forward under no_grad, restore regular original bytes, student forward + backward; immutable weight throughout student forward/backward"
+  },
+  "graph_round_trip": {
+    "coalesced_patch": {
+      "p50_ms": 0.4113066593805949,
+      "p10_ms": 0.4071658690770467,
+      "p90_ms": 0.4228138685226441,
+      "rounds_ms": [
+        0.4212053219477336,
+        0.4057706594467163,
+        0.4055039882659912,
+        0.4208639860153198,
+        0.4113066593805949,
+        0.41608532269795734,
+        0.4142933289210002,
+        0.4435733159383138,
+        0.4092586835225423,
+        0.40994131565093994,
+        0.40994131565093994,
+        0.40960001945495605,
+        0.4095253149668376,
+        0.423253337542216,
+        0.42215466499328613
+      ]
+    },
+    "separate_tensor_patch": {
+      "p50_ms": 0.44574932257334393,
+      "p10_ms": 0.4361557165781657,
+      "p90_ms": 0.4765952030817668,
+      "rounds_ms": [
+        0.4838293393452962,
+        0.4437333345413208,
+        0.4345173438390096,
+        0.4413439830144246,
+        0.4399786790211995,
+        0.4413439830144246,
+        0.44680531819661456,
+        0.4358826478322347,
+        0.4752639929453532,
+        0.44574932257334393,
+        0.44942935307820636,
+        0.4365653196970622,
+        0.4774826765060425,
+        0.46994133790334064,
+        0.4747626781463623
+      ]
+    },
+    "contiguous_D2D_copy": {
+      "p50_ms": 0.3993599812189738,
+      "p10_ms": 0.39256746768951417,
+      "p90_ms": 0.4929663976033528,
+      "rounds_ms": [
+        0.4336959918340047,
+        0.39313066005706787,
+        0.3983360131581624,
+        0.532480001449585,
+        0.392192006111145,
+        0.4285973310470581,
+        0.39321601390838623,
+        0.4115626811981201,
+        0.3993599812189738,
+        0.41978665192921955,
+        0.4326933224995931,
+        0.392192006111145,
+        0.5491946538289388,
+        0.3935573498408,
+        0.39628799756368
+      ]
+    },
+    "separate_tensor_D2D_copy": {
+      "p50_ms": 0.426581343015035,
+      "p10_ms": 0.41929386456807455,
+      "p90_ms": 0.45702186425526936,
+      "rounds_ms": [
+        0.4266666571299235,
+        0.4251306851704915,
+        0.4589759906133016,
+        0.4421653350194295,
+        0.4225706656773885,
+        0.454090674718221,
+        0.41437868277231854,
+        0.6782293319702148,
+        0.4317866563796997,
+        0.426581343015035,
+        0.4246186812718709,
+        0.44835201899210614,
+        0.4256426493326823,
+        0.4215466578801473,
+        0.41779200236002606
+      ]
+    },
+    "pinned_H2D_copy": {
+      "p50_ms": 9.676575978597006,
+      "p10_ms": 9.636249542236328,
+      "p90_ms": 9.790928904215495,
+      "rounds_ms": [
+        10.002933502197266,
+        9.692480087280273,
+        9.665845235188803,
+        9.759018580118815,
+        9.648223876953125,
+        9.62826665242513,
+        9.722944259643555,
+        9.804927825927734,
+        9.62392552693685,
+        9.671199798583984,
+        9.658709208170572,
+        9.724255879720053,
+        9.65443229675293,
+        9.676575978597006,
+        9.769930521647135
+      ]
+    }
+  },
+  "eager_round_trip": {
+    "coalesced_patch": {
+      "p50_ms": 0.4256426493326823,
+      "p10_ms": 0.40833706855773927,
+      "p90_ms": 0.44087892373402915,
+      "rounds_ms": [
+        0.4256426493326823,
+        0.4068693319956462,
+        0.4065279960632324,
+        0.43268267313639325,
+        0.4105386734008789,
+        0.4344000021616618,
+        0.4253013531366984,
+        0.4369066556294759,
+        0.4273386796315511,
+        0.42393600940704346,
+        0.42291200160980225,
+        0.4427093267440796,
+        0.4246186812718709,
+        0.44509867827097577,
+        0.43813331921895343
+      ]
+    },
+    "separate_tensor_patch": {
+      "p50_ms": 0.49664000670115155,
+      "p10_ms": 0.48325974146525064,
+      "p90_ms": 0.5645546674728393,
+      "rounds_ms": [
+        0.5122666756312052,
+        0.4962986707687378,
+        0.49664000670115155,
+        0.4809386730194092,
+        0.4925440152486165,
+        0.49322664737701416,
+        0.578655997912089,
+        0.4775253136952718,
+        0.5061973333358765,
+        0.49595733483632404,
+        0.49823999404907227,
+        0.4867413441340129,
+        0.49722667535146076,
+        0.5434026718139648,
+        0.6239573160807291
+      ]
+    },
+    "contiguous_D2D_copy": {
+      "p50_ms": 0.41437868277231854,
+      "p10_ms": 0.40192213853200276,
+      "p90_ms": 0.42739840348561603,
+      "rounds_ms": [
+        0.5249706506729126,
+        0.4156159957249959,
+        0.40960001945495605,
+        0.4092586835225423,
+        0.4006719986597697,
+        0.42457600434621173,
+        0.41437868277231854,
+        0.42928000291188556,
+        0.3975679874420166,
+        0.41228799025217694,
+        0.42353065808614093,
+        0.40379734834035236,
+        0.40447998046875,
+        0.42018131415049237,
+        0.4164160092671712
+      ]
+    },
+    "separate_tensor_D2D_copy": {
+      "p50_ms": 0.46275198459625244,
+      "p10_ms": 0.45723304748535154,
+      "p90_ms": 0.47028907140096027,
+      "rounds_ms": [
+        0.45670398076375324,
+        0.4661546548207601,
+        0.46275198459625244,
+        0.4720640182495117,
+        0.44942935307820636,
+        0.4666026830673218,
+        0.458026647567749,
+        0.46247466405232746,
+        0.4657919804255168,
+        0.4621653159459432,
+        0.4618133306503296,
+        0.474453330039978,
+        0.46114134788513184,
+        0.4631893237431844,
+        0.4676266511281331
+      ]
+    },
+    "pinned_H2D_copy": {
+      "p50_ms": 9.688629150390625,
+      "p10_ms": 9.642600377400717,
+      "p90_ms": 9.773109308878581,
+      "rounds_ms": [
+        9.636106491088867,
+        9.660928090413412,
+        9.665845235188803,
+        9.65234120686849,
+        9.688629150390625,
+        9.747541427612305,
+        9.658666610717773,
+        9.734485626220703,
+        9.696277618408203,
+        9.660277048746744,
+        9.789152145385742,
+        9.741984049479166,
+        9.623392105102539,
+        9.749045054117838,
+        9.831594467163086
+      ]
+    }
+  }
+}
