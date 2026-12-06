@@ -1,0 +1,238 @@
+{
+  "frames": 308,
+  "videos": 154,
+  "people": 16,
+  "paired_bootstrap_draws": 10000,
+  "per_person_videos": {
+    "P177": 17,
+    "P198": 6,
+    "P204": 17,
+    "P233": 20,
+    "P271": 3,
+    "P421": 2,
+    "P452": 25,
+    "P455": 4,
+    "P485": 12,
+    "P554": 21,
+    "P609": 3,
+    "P642": 3,
+    "P900": 4,
+    "P901": 10,
+    "P953": 6,
+    "P999": 1
+  },
+  "metrics": {
+    "base": {
+      "alerts": 61,
+      "supported_names": 44,
+      "strict_supported_names": 0,
+      "clear_interruptions": 17,
+      "missing_target_alerts": 44,
+      "selected_name_counts": {
+        "FRM": 61
+      },
+      "pair_wins": 126,
+      "pair_ties": 1,
+      "pair_losses": 27,
+      "equal_person_pair_credit": 0.7626750700280112
+    },
+    "adapter": {
+      "alerts": 61,
+      "supported_names": 17,
+      "strict_supported_names": 0,
+      "clear_interruptions": 1,
+      "missing_target_alerts": 60,
+      "selected_name_counts": {
+        "BLR": 40,
+        "DRK": 3,
+        "FRM": 18
+      },
+      "pair_wins": 146,
+      "pair_ties": 0,
+      "pair_losses": 8,
+      "equal_person_pair_credit": 0.9587044817927171
+    },
+    "sharpness_blur": {
+      "alerts": 61,
+      "supported_names": 0,
+      "strict_supported_names": 0,
+      "clear_interruptions": 9,
+      "missing_target_alerts": 52,
+      "selected_name_counts": {
+        "BLR": 61
+      },
+      "pair_wins": 124,
+      "pair_ties": 0,
+      "pair_losses": 30,
+      "equal_person_pair_credit": 0.7140738795518207
+    },
+    "base_constant_framing": {
+      "alerts": 61,
+      "supported_names": 44,
+      "strict_supported_names": 0,
+      "clear_interruptions": 17,
+      "missing_target_alerts": 44,
+      "selected_name_counts": {
+        "FRM": 61
+      },
+      "pair_wins": 126,
+      "pair_ties": 1,
+      "pair_losses": 27,
+      "equal_person_pair_credit": 0.7626750700280112
+    },
+    "adapter_constant_framing": {
+      "alerts": 61,
+      "supported_names": 60,
+      "strict_supported_names": 0,
+      "clear_interruptions": 1,
+      "missing_target_alerts": 60,
+      "selected_name_counts": {
+        "FRM": 61
+      },
+      "pair_wins": 146,
+      "pair_ties": 0,
+      "pair_losses": 8,
+      "equal_person_pair_credit": 0.9587044817927171
+    },
+    "sharpness_blur_constant_framing": {
+      "alerts": 61,
+      "supported_names": 52,
+      "strict_supported_names": 0,
+      "clear_interruptions": 9,
+      "missing_target_alerts": 52,
+      "selected_name_counts": {
+        "FRM": 61
+      },
+      "pair_wins": 124,
+      "pair_ties": 0,
+      "pair_losses": 30,
+      "equal_person_pair_credit": 0.7140738795518207
+    }
+  },
+  "adapter_minus_comparator": {
+    "base": {
+      "supported_names_per_100_alerts": {
+        "estimate": -44.26229508196721,
+        "paired_95": [
+          -61.29032258064515,
+          -18.86792452830189
+        ]
+      },
+      "clear_interruptions_per_100_alerts": {
+        "estimate": -26.229508196721312,
+        "paired_95": [
+          -38.18181818181818,
+          -13.951873385012943
+        ]
+      },
+      "strict_supported_names_per_100_alerts": {
+        "estimate": 0.0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "sharpness_blur": {
+      "supported_names_per_100_alerts": {
+        "estimate": 27.868852459016395,
+        "paired_95": [
+          11.11111111111111,
+          47.36842105263158
+        ]
+      },
+      "clear_interruptions_per_100_alerts": {
+        "estimate": -13.114754098360656,
+        "paired_95": [
+          -22.916666666666668,
+          -2.5641025641025643
+        ]
+      },
+      "strict_supported_names_per_100_alerts": {
+        "estimate": 0.0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "sharpness_blur_constant_framing": {
+      "supported_names_per_100_alerts": {
+        "estimate": -57.37704918032787,
+        "paired_95": [
+          -73.4375,
+          -31.707317073170728
+        ]
+      },
+      "clear_interruptions_per_100_alerts": {
+        "estimate": -13.114754098360656,
+        "paired_95": [
+          -22.916666666666668,
+          -2.5641025641025643
+        ]
+      },
+      "strict_supported_names_per_100_alerts": {
+        "estimate": 0.0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "prespecified_transfer_gate": false,
+  "hardware_and_cost": {
+    "job": "6b15f3515f905d98006358a0",
+    "stage": "COMPLETED",
+    "durations": {
+      "scheduling_secs": 6,
+      "running_secs": 89,
+      "total_secs": 96
+    },
+    "hardware": {
+      "frames": 308,
+      "gpu": "NVIDIA H200",
+      "torch": "2.11.0+cu130",
+      "seconds": 82.69036649900227,
+      "max_allocated_gib": 48.364949226379395
+    },
+    "checked": "2026-12-06T23:46:14.439800+00:00",
+    "billing": {
+      "jobId": "6b15f3515f905d98006358a0",
+      "hardwareFlavor": "h200",
+      "totalMinutes": 2,
+      "totalCostMicroUsd": 166666,
+      "startedAt": "2026-12-06T23:44:24.000Z",
+      "completedAt": "2026-12-06T23:45:50.000Z"
+    }
+  },
+  "replay_sha256": "f808e9ddfa5a94b03d6e7808ad5d7f63f77d05d4da8e9551da488b4821e6139f",
+  "original_code_and_input_sha256": {
+    "scorer.py": "0c03fdc2f1e9a07344e2c368f1213cbda0f9c3120a9b1d188ac3447023133738",
+    "worker.py": "639ed5f16c400713d64b7c93ad4fa7518a5e806e88cc2910c64902a40246ac96",
+    "frames.py": "6ca6b863c4b3b34c0f9b7fe83eeb7ff2a2a8609e23b2bdccc5bcebf4e0f8d210",
+    "inputs.json": "2a585cd699a5fce70e5fde2db55c6d04dfe896f190ea1137cf5a6daf1431e69f",
+    "cohort.json": "f28da533414928f414375c669e35c54ee217a5c0b6b0b042b814dd356d871211",
+    "protocol.md": "687184742c20af5b563472ceeb5d3aa3c46c220c6a838af325d112590f40e640",
+    "sharpness.json": "e5184976ee9419f0db09120c47a12aa73a4be91d46465e5f4f3a68f6affe8762",
+    "analyze.py": "c3ec04f84fd06b75bdc92fa1d296e73dd46a60f5602ff11aab01888dc06bcdb3"
+  },
+  "identity_checks": {
+    "frames": 308,
+    "earlier_validation_frames": 122,
+    "earlier_validation_overlap_sha256": 0,
+    "prior_vizwiz_unique_jpeg_hashes_checked": 23713,
+    "exact_matches_to_prior_vizwiz": 0,
+    "repeated_cohort_jpeg_sha256": 0,
+    "payload_jpeg_bytes": 5593785,
+    "local_scratch_allocated_bytes_removed": 6246400,
+    "cohort_sha256": "f28da533414928f414375c669e35c54ee217a5c0b6b0b042b814dd356d871211",
+    "image_input_sha256": "2a585cd699a5fce70e5fde2db55c6d04dfe896f190ea1137cf5a6daf1431e69f"
+  },
+  "label_coverage": {
+    "target_absent_frames": 154,
+    "target_absent_with_all_six_other_issue_flags_null": 154,
+    "clear_frames_with_all_seven_flags_explicitly_false": 154,
+    "interpretation": "A request to put the subject in frame is supported when the target is absent. Other named defects in those frames are unverified."
+  }
+}

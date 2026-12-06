@@ -12,6 +12,8 @@ On a second set of **4,267 previously unused photos** from the same publisher, b
 
 Starting again from Google’s original weights also reproduced the gain on both cohorts. The independent retrain correctly named **227** flaws on the reserve and **496** on the larger set. [Two-stage retrain](photo_check/evidence/full-retrain.json)
 
+On **308 ORBIT test frames from 16 different photographers**, the tuned model selected 60 missing-target frames at 61 alerts, compared with 44 for the base. It gave a supported framing instruction on only 17 of those alerts versus 44 for the base. ORBIT leaves other defects unlabelled when the target is absent. The joint transfer criterion failed. The study used recorded videos and did not measure the outcome of following a retake instruction. [Independent transfer test](photo_check/evidence/orbit-transfer/README.md)
+
 ## Reproduction
 
 In the official Halo Hopper image from the repository root, score either model with the same entry point. The experiment used one H200. The selected adapter is a complete LoRA over the pinned Google base.
