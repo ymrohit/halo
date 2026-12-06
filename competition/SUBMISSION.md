@@ -1,45 +1,31 @@
-# Submission
+# Faster offline reinforcement learning on Nemotron 3.5 Lightning
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**NVIDIA optimization · `opt-nemotron` · `async-rl` (offline GRPO)**
 
-## Track
+Team lead: @ymrohit. The intended public-fork branch is `halo-nemotron-offline-grpo`. This local working entry uses `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` and the `nemotron-3.5-lightning-offline-grpo-ep8` reference row. Hugging Face Jobs provided compute.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What changed
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Lightning’s Mamba layers share state coefficients across groups of heads. Halo copies a group matrix once for every head before applying the causal decay. The opt-in Triton kernel computes those weights directly and preserves the order of the FP32 scan and its backward reductions. The model keeps its ordinary projections, adapter handling, packed-document boundaries and optimizer.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+**5.00 → 5.51 trained completions/s/GPU**, a **10.20% throughput increase**. The complete row has one point, an eight-GPU H200 node at eight-way expert parallelism, batch eight per rank, a 512-token prompt cap and a 6,144-token completion cap. Stock and candidate trained 100 optimizer steps per launch, seed 42, with three interleaved measured repeats per side. The judge verified that batch digests and loss checks passed on every repeat. [Organizer report](nemotron-grpo/report.txt) · [Machine-readable result](nemotron-grpo/result.json)
 
-## How to reproduce
+## Reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+HALO_NEMOTRON_FUSED_SCAN=1 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-offline-grpo-ep8 --point 6144x8
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Run from the checkout root in the organizer’s Hopper image on eight H200s. The candidate’s cold run took 5 minutes rounded up. The baseline is `b33183caa566f75af85d7d9d71b53f28ac91bd47`. [Cold replay](nemotron-grpo/cold-replay.json)
 
-## What it builds on
+## Scope and prior work
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The result measures training on fixed rated UltraFeedback completions. The timed window covers offline optimizer updates. Online rollout generation and downstream task scores require separate measurements. A separate supervised stress test found divergent gradient norms and final adapters. The implementation builds on Halo, PyTorch, Triton and Mamba-2 state-space duality. [Checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) · [Dataset](https://huggingface.co/datasets/openbmb/UltraFeedback) · [Mamba-2](https://arxiv.org/abs/2405.21060) · [Triton](https://github.com/triton-lang/triton)
 
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+[Technical writeup with platform details](nemotron-grpo/writeup.md)
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by @ymrohit on 2026-12-03.

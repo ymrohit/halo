@@ -4,8 +4,10 @@ here: documents equal themselves alone, each GC mode equals no GC, the grouped b
 stays under its per-token memory bar."""
 
 import functools
+import os
 import statistics
 import time
+from unittest.mock import patch
 
 import torch
 from torch.utils.checkpoint import checkpoint
@@ -156,6 +158,36 @@ def test_the_grouped_body_equals_upstreams(device: torch.device, stock_scan) -> 
         assert fro_rel_err(grads[key], upstream_grad) <= _FP32_SCAN, key
 
 
+def test_fused_scan_keeps_initial_state_and_every_gradient(device: torch.device) -> None:
+    """An irregular last chunk and a nonzero initial state exercise both sides of the scan's chunk boundary."""
+    generator = torch.Generator(device=device).manual_seed(20261206)
+    batch, length, heads, width, groups, state = 2, 129, 64, 64, 8, 128
+
+    def samples(*shape):
+        return 0.125 * torch.randn(*shape, device=device, generator=generator)
+
+    hidden = samples(batch, length, heads, width)
+    dt = samples(batch, length, heads)
+    decay = -0.1 - samples(heads).abs()
+    b = samples(batch, length, groups, state)
+    c = samples(batch, length, groups, state)
+    initial = samples(batch, heads, width, state)
+    leaves = tuple(v.requires_grad_() for v in (hidden, dt, decay, b, c, samples(heads), samples(heads), initial))
+    cotangents = (samples(*hidden.shape), samples(*initial.shape))
+    results = []
+    for enabled in ("0", "1"):
+        with patch.dict(os.environ, {"HALO_NEMOTRON_FUSED_SCAN": enabled}), torch.autocast("cuda", torch.bfloat16):
+            output = nemotron_h._document_chunk_scan(
+                *leaves[:5], 128, *leaves[5:], True, (0.0, float("inf")), return_final_states=True
+            )
+        assert ("_ExactWeightsBackward" in _graph_names(output[0])) == (enabled == "1")
+        gradients = torch.autograd.grad(output, leaves, cotangents)
+        results.append((*output, *gradients))
+    names = ("output", "state", "hidden", "dt", "decay", "B", "C", "D", "bias", "initial")
+    for name, stock, candidate in zip(names, *results, strict=True):
+        assert torch.equal(stock, candidate), name
+
+
 def _checkpointed(block, use_reentrant: bool | None):
     """The layer's own checkpoint path, as a trainer enables it."""
     block.gradient_checkpointing = use_reentrant is not None
@@ -239,6 +271,11 @@ def run(ctx):
     )
     record_check(
         checks, "the_grouped_body_equals_upstreams", lambda: test_the_grouped_body_equals_upstreams(device, stock_scan)
+    )
+    record_check(
+        checks,
+        "fused_scan_keeps_initial_state_and_every_gradient",
+        lambda: test_fused_scan_keeps_initial_state_and_every_gradient(device),
     )
     for use_reentrant in (True, False):
         for name, lengths in (("whole_row", None), ("documents", _DOCUMENTS["even"])):

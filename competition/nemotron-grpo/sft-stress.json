@@ -1,0 +1,401 @@
+{
+  "scope": "Engineering diagnostic on custom single-rank training. The official row requires EP8 and the full sweep.",
+  "kit_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "judging_py_sha256": "37f3181cfbd2abbc6168be30afe6be374cdb2a24ab9167dcf576d33b9b0ddabc",
+  "stock_repeatability": [
+    {
+      "comparable_stock_runs": [
+        "6b15496adccc34da94589506/1/stock",
+        "6b154a24dccc34da94589767/1/stock",
+        "6b154b75dccc34da94589c93/1/stock",
+        "6b154b75dccc34da94589c93/2/stock",
+        "6b154b75dccc34da94589c93/3/stock"
+      ],
+      "verified_prefix_steps": 12,
+      "setup_sha256": "21a1ab58eb2644c3161b7b937a0bc88756ed9d2d001c3d8fb1c12403e4f324fb",
+      "prefix_digests_sha256": "6f7b0813aaea30a0ec29b418c079f5c69dab8bb000fd70f80542bc440c35fd96",
+      "loss": {
+        "repeats": 5,
+        "estimable": true,
+        "relative_range_denominator": "absolute per-step median",
+        "maximum_relative_range": 0.0030093569302586773,
+        "maximum_relative_range_step": 3,
+        "median_relative_range": 0.0015721102563846076,
+        "maximum_absolute_range": 0.0034918785095214844,
+        "maximum_absolute_range_step": 3
+      },
+      "gradient_norm": {
+        "repeats": 5,
+        "estimable": true,
+        "relative_range_denominator": "absolute per-step median",
+        "maximum_relative_range": 0.4050146889869468,
+        "maximum_relative_range_step": 5,
+        "median_relative_range": 0.013096227433205224,
+        "maximum_absolute_range": 0.10721519589424133,
+        "maximum_absolute_range_step": 5
+      },
+      "same_device": [
+        {
+          "device": "NVIDIA H200, GPU-f6c57484-b061-d092-328c-b7e35e702abd, 143771 MiB, 595.112.07",
+          "runs": [
+            "6b15496adccc34da94589506/1/stock"
+          ],
+          "loss": {
+            "repeats": 1,
+            "estimable": false
+          },
+          "gradient_norm": {
+            "repeats": 1,
+            "estimable": false
+          }
+        },
+        {
+          "device": "NVIDIA H200, GPU-08f05905-9422-c62e-c746-61b7bee12a8c, 143771 MiB, 595.112.07",
+          "runs": [
+            "6b154a24dccc34da94589767/1/stock"
+          ],
+          "loss": {
+            "repeats": 1,
+            "estimable": false
+          },
+          "gradient_norm": {
+            "repeats": 1,
+            "estimable": false
+          }
+        },
+        {
+          "device": "NVIDIA H200, GPU-0dcd4a46-375b-fb32-dde9-0d7586848af9, 143771 MiB, 580.196.07",
+          "runs": [
+            "6b154b75dccc34da94589c93/1/stock",
+            "6b154b75dccc34da94589c93/2/stock",
+            "6b154b75dccc34da94589c93/3/stock"
+          ],
+          "loss": {
+            "repeats": 3,
+            "estimable": true,
+            "relative_range_denominator": "absolute per-step median",
+            "maximum_relative_range": 0.0030082906691536516,
+            "maximum_relative_range_step": 3,
+            "median_relative_range": 0.0011471743689000112,
+            "maximum_absolute_range": 0.0034918785095214844,
+            "maximum_absolute_range_step": 3
+          },
+          "gradient_norm": {
+            "repeats": 3,
+            "estimable": true,
+            "relative_range_denominator": "absolute per-step median",
+            "maximum_relative_range": 0.09001283887697932,
+            "maximum_relative_range_step": 6,
+            "median_relative_range": 0.009263888412662813,
+            "maximum_absolute_range": 0.023336827754974365,
+            "maximum_absolute_range_step": 6
+          }
+        }
+      ]
+    },
+    {
+      "comparable_stock_runs": [
+        "6b154a24dccc34da94589767/1/stock",
+        "6b154b75dccc34da94589c93/1/stock",
+        "6b154b75dccc34da94589c93/2/stock",
+        "6b154b75dccc34da94589c93/3/stock"
+      ],
+      "verified_prefix_steps": 25,
+      "setup_sha256": "21a1ab58eb2644c3161b7b937a0bc88756ed9d2d001c3d8fb1c12403e4f324fb",
+      "prefix_digests_sha256": "d8c0c2498b541d4b40cc3d4addadd14450eaa55e030289033806a7672098e03c",
+      "loss": {
+        "repeats": 4,
+        "estimable": true,
+        "relative_range_denominator": "absolute per-step median",
+        "maximum_relative_range": 0.0030088237052412824,
+        "maximum_relative_range_step": 3,
+        "median_relative_range": 0.0010696917010064933,
+        "maximum_absolute_range": 0.0034918785095214844,
+        "maximum_absolute_range_step": 3
+      },
+      "gradient_norm": {
+        "repeats": 4,
+        "estimable": true,
+        "relative_range_denominator": "absolute per-step median",
+        "maximum_relative_range": 0.4047674540209332,
+        "maximum_relative_range_step": 5,
+        "median_relative_range": 0.008854111934728542,
+        "maximum_absolute_range": 0.10721519589424133,
+        "maximum_absolute_range_step": 5
+      },
+      "same_device": [
+        {
+          "device": "NVIDIA H200, GPU-08f05905-9422-c62e-c746-61b7bee12a8c, 143771 MiB, 595.112.07",
+          "runs": [
+            "6b154a24dccc34da94589767/1/stock"
+          ],
+          "loss": {
+            "repeats": 1,
+            "estimable": false
+          },
+          "gradient_norm": {
+            "repeats": 1,
+            "estimable": false
+          }
+        },
+        {
+          "device": "NVIDIA H200, GPU-0dcd4a46-375b-fb32-dde9-0d7586848af9, 143771 MiB, 580.196.07",
+          "runs": [
+            "6b154b75dccc34da94589c93/1/stock",
+            "6b154b75dccc34da94589c93/2/stock",
+            "6b154b75dccc34da94589c93/3/stock"
+          ],
+          "loss": {
+            "repeats": 3,
+            "estimable": true,
+            "relative_range_denominator": "absolute per-step median",
+            "maximum_relative_range": 0.0030082906691536516,
+            "maximum_relative_range_step": 3,
+            "median_relative_range": 0.0009415602774202656,
+            "maximum_absolute_range": 0.0034918785095214844,
+            "maximum_absolute_range_step": 3
+          },
+          "gradient_norm": {
+            "repeats": 3,
+            "estimable": true,
+            "relative_range_denominator": "absolute per-step median",
+            "maximum_relative_range": 0.09001283887697932,
+            "maximum_relative_range_step": 6,
+            "median_relative_range": 0.005938554945532161,
+            "maximum_absolute_range": 0.023336827754974365,
+            "maximum_absolute_range_step": 6
+          }
+        }
+      ]
+    },
+    {
+      "comparable_stock_runs": [
+        "6b154b75dccc34da94589c93/1/stock",
+        "6b154b75dccc34da94589c93/2/stock",
+        "6b154b75dccc34da94589c93/3/stock"
+      ],
+      "verified_prefix_steps": 200,
+      "setup_sha256": "21a1ab58eb2644c3161b7b937a0bc88756ed9d2d001c3d8fb1c12403e4f324fb",
+      "prefix_digests_sha256": "5b05ca1800025e4ed7a47df11029870c4e339ada7d5da9e64bfa906a50df60ce",
+      "loss": {
+        "repeats": 3,
+        "estimable": true,
+        "relative_range_denominator": "absolute per-step median",
+        "maximum_relative_range": 0.0030082906691536516,
+        "maximum_relative_range_step": 3,
+        "median_relative_range": 0.0007621223347198123,
+        "maximum_absolute_range": 0.0034918785095214844,
+        "maximum_absolute_range_step": 3
+      },
+      "gradient_norm": {
+        "repeats": 3,
+        "estimable": true,
+        "relative_range_denominator": "absolute per-step median",
+        "maximum_relative_range": 0.11343009867102728,
+        "maximum_relative_range_step": 183,
+        "median_relative_range": 0.004650312846341174,
+        "maximum_absolute_range": 0.023336827754974365,
+        "maximum_absolute_range_step": 6
+      },
+      "same_device": [
+        {
+          "device": "NVIDIA H200, GPU-0dcd4a46-375b-fb32-dde9-0d7586848af9, 143771 MiB, 580.196.07",
+          "runs": [
+            "6b154b75dccc34da94589c93/1/stock",
+            "6b154b75dccc34da94589c93/2/stock",
+            "6b154b75dccc34da94589c93/3/stock"
+          ],
+          "loss": {
+            "repeats": 3,
+            "estimable": true,
+            "relative_range_denominator": "absolute per-step median",
+            "maximum_relative_range": 0.0030082906691536516,
+            "maximum_relative_range_step": 3,
+            "median_relative_range": 0.0007621223347198123,
+            "maximum_absolute_range": 0.0034918785095214844,
+            "maximum_absolute_range_step": 3
+          },
+          "gradient_norm": {
+            "repeats": 3,
+            "estimable": true,
+            "relative_range_denominator": "absolute per-step median",
+            "maximum_relative_range": 0.11343009867102728,
+            "maximum_relative_range_step": 183,
+            "median_relative_range": 0.004650312846341174,
+            "maximum_absolute_range": 0.023336827754974365,
+            "maximum_absolute_range_step": 6
+          }
+        }
+      ]
+    }
+  ],
+  "candidate_loss_analysis": [
+    {
+      "candidate_files_sha256": "41d188f49be9991d73d3e5ca23760d24595af5798340a24f24f4a0e6e790f94f",
+      "canonical_sha256": "555e5c62210cfed3828ff7d7714d14db506c7cd9b29d7a4a0a4140177b8038c7",
+      "setup_sha256": "21a1ab58eb2644c3161b7b937a0bc88756ed9d2d001c3d8fb1c12403e4f324fb",
+      "steps": 12,
+      "stock_runs": [
+        "6b15496adccc34da94589506/1/stock"
+      ],
+      "candidate_runs": [
+        "6b15496adccc34da94589506/1/candidate"
+      ],
+      "candidate_loss_vs_observed_stock_range": {
+        "stock_repeats": 1,
+        "head_observations_outside_unwidened_stock_range": 12,
+        "total_head_observations": 12,
+        "max_distance_relative_to_stock_median": 0.002154605485379547,
+        "at_step": 9,
+        "distance_in_original_units": 0.0021861791610717773,
+        "candidate_value": 1.0168402194976807,
+        "stock_range": [
+          1.0146540403366089,
+          1.0146540403366089
+        ],
+        "candidate_run": "6b15496adccc34da94589506/1/candidate"
+      },
+      "candidate_gradient_vs_observed_stock_range": {
+        "stock_repeats": 1,
+        "head_observations_outside_unwidened_stock_range": 12,
+        "total_head_observations": 12,
+        "max_distance_relative_to_stock_median": 0.11879778079318053,
+        "at_step": 8,
+        "distance_in_original_units": 0.031080305576324463,
+        "candidate_value": 0.230543315410614,
+        "stock_range": [
+          0.2616236209869385,
+          0.2616236209869385
+        ],
+        "candidate_run": "6b15496adccc34da94589506/1/candidate"
+      },
+      "status": "insufficient equal repeats for three-repeat loss checks"
+    },
+    {
+      "candidate_files_sha256": "4cb43441ecb66b8495a8dfb9b33bd35b3199c38cb42d67c3c8881830035f71ba",
+      "canonical_sha256": "67e4bcfbeb393f80e1e170dcb218a2d068c59f727869afd66caddcf70d9a6e04",
+      "setup_sha256": "21a1ab58eb2644c3161b7b937a0bc88756ed9d2d001c3d8fb1c12403e4f324fb",
+      "steps": 25,
+      "stock_runs": [
+        "6b154a24dccc34da94589767/1/stock"
+      ],
+      "candidate_runs": [
+        "6b154a24dccc34da94589767/1/candidate"
+      ],
+      "candidate_loss_vs_observed_stock_range": {
+        "stock_repeats": 1,
+        "head_observations_outside_unwidened_stock_range": 24,
+        "total_head_observations": 25,
+        "max_distance_relative_to_stock_median": 0.009284406519894463,
+        "at_step": 5,
+        "distance_in_original_units": 0.008600115776062012,
+        "candidate_value": 0.9348968863487244,
+        "stock_range": [
+          0.9262967705726624,
+          0.9262967705726624
+        ],
+        "candidate_run": "6b154a24dccc34da94589767/1/candidate"
+      },
+      "candidate_gradient_vs_observed_stock_range": {
+        "stock_repeats": 1,
+        "head_observations_outside_unwidened_stock_range": 25,
+        "total_head_observations": 25,
+        "max_distance_relative_to_stock_median": 8.604287708790228,
+        "at_step": 3,
+        "distance_in_original_units": 4.148861855268478,
+        "candidate_value": 4.631047248840332,
+        "stock_range": [
+          0.48218539357185364,
+          0.48218539357185364
+        ],
+        "candidate_run": "6b154a24dccc34da94589767/1/candidate"
+      },
+      "status": "insufficient equal repeats for three-repeat loss checks"
+    },
+    {
+      "candidate_files_sha256": "064540360831f728c0a9f10a0585a79b1e2b37de6bd6550e69227a4b0da188ae",
+      "canonical_sha256": "2ad655c64047f30407fab54d103197a32221c25dd5d5f3b90b85ae2c5d1f11af",
+      "setup_sha256": "21a1ab58eb2644c3161b7b937a0bc88756ed9d2d001c3d8fb1c12403e4f324fb",
+      "steps": 200,
+      "stock_runs": [
+        "6b154b75dccc34da94589c93/1/stock",
+        "6b154b75dccc34da94589c93/2/stock",
+        "6b154b75dccc34da94589c93/3/stock"
+      ],
+      "candidate_runs": [
+        "6b154b75dccc34da94589c93/1/candidate",
+        "6b154b75dccc34da94589c93/2/candidate",
+        "6b154b75dccc34da94589c93/3/candidate"
+      ],
+      "candidate_loss_vs_observed_stock_range": {
+        "stock_repeats": 3,
+        "head_observations_outside_unwidened_stock_range": 340,
+        "total_head_observations": 600,
+        "max_distance_relative_to_stock_median": 0.005532007742262772,
+        "at_step": 5,
+        "distance_in_original_units": 0.005124449729919434,
+        "candidate_value": 0.9317307472229004,
+        "stock_range": [
+          0.9261678457260132,
+          0.926606297492981
+        ],
+        "candidate_run": "6b154b75dccc34da94589c93/3/candidate"
+      },
+      "candidate_gradient_vs_observed_stock_range": {
+        "stock_repeats": 3,
+        "head_observations_outside_unwidened_stock_range": 373,
+        "total_head_observations": 600,
+        "max_distance_relative_to_stock_median": 4.0366752402716095,
+        "at_step": 3,
+        "distance_in_original_units": 1.9482087194919586,
+        "candidate_value": 2.430983304977417,
+        "stock_range": [
+          0.48170462250709534,
+          0.4827745854854584
+        ],
+        "candidate_run": "6b154b75dccc34da94589c93/3/candidate"
+      },
+      "status": "scored engineering data using reference loss functions",
+      "checks": {
+        "finite_loss": {
+          "pass": true,
+          "problems": []
+        },
+        "step1_loss": {
+          "head": [
+            1.2746270895004272,
+            1.2746270895004272,
+            1.2746270895004272
+          ],
+          "band": [
+            1.261880818605423,
+            1.2873733603954316
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "loss_band_per_candidate": [
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          },
+          {
+            "pass": true,
+            "outside": []
+          }
+        ],
+        "loss_mean": {
+          "pass": true,
+          "base_mean": 0.8980979958371301,
+          "head_mean": 0.8981350534525349,
+          "allowed": 0.00449048997918565,
+          "outside": []
+        }
+      }
+    }
+  ]
+}
