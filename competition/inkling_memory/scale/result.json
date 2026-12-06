@@ -1,0 +1,157 @@
+{
+  "pairs_verified": 3,
+  "checks_all_passed": true,
+  "pairs": [
+    {
+      "pair": 1,
+      "quality": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "losses": true,
+        "grad_norms": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "adapter": true
+      },
+      "values": {
+        "stock": {
+          "allocated_gib": 53.632142543792725,
+          "reserved_gib": 54.162109375,
+          "warm_tokens_per_second": 941.8756226786376,
+          "complete_seconds": 270.3460424799996
+        },
+        "candidate": {
+          "allocated_gib": 22.66390037536621,
+          "reserved_gib": 23.14453125,
+          "warm_tokens_per_second": 934.726018686626,
+          "complete_seconds": 251.4177464530003
+        }
+      },
+      "change_pct": {
+        "allocated_gib": -57.74194484797944,
+        "reserved_gib": -57.268039378313084,
+        "warm_tokens_per_second": -0.7590815411145813,
+        "complete_seconds": -7.001506607369567
+      },
+      "stock_final_adapter": "023664d40a2eb76e629f62de840952e9d1be94fd2d2dcf2292019d9a648dddeb",
+      "candidate_final_adapter": "023664d40a2eb76e629f62de840952e9d1be94fd2d2dcf2292019d9a648dddeb"
+    },
+    {
+      "pair": 2,
+      "quality": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "losses": true,
+        "grad_norms": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "adapter": true
+      },
+      "values": {
+        "stock": {
+          "allocated_gib": 53.632142543792725,
+          "reserved_gib": 54.375,
+          "warm_tokens_per_second": 960.273773752693,
+          "complete_seconds": 257.33791969199956
+        },
+        "candidate": {
+          "allocated_gib": 22.66390037536621,
+          "reserved_gib": 23.14453125,
+          "warm_tokens_per_second": 930.9406861375099,
+          "complete_seconds": 253.45772269599547
+        }
+      },
+      "change_pct": {
+        "allocated_gib": -57.74194484797944,
+        "reserved_gib": -57.435344827586206,
+        "warm_tokens_per_second": -3.054658829278567,
+        "complete_seconds": -1.5078217002174377
+      },
+      "stock_final_adapter": "023664d40a2eb76e629f62de840952e9d1be94fd2d2dcf2292019d9a648dddeb",
+      "candidate_final_adapter": "023664d40a2eb76e629f62de840952e9d1be94fd2d2dcf2292019d9a648dddeb"
+    },
+    {
+      "pair": 3,
+      "quality": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "losses": true,
+        "grad_norms": true,
+        "parameter_steps": true,
+        "stepped_parameters": true,
+        "adapter": true
+      },
+      "values": {
+        "stock": {
+          "allocated_gib": 53.632142543792725,
+          "reserved_gib": 54.140625,
+          "warm_tokens_per_second": 964.9798295030562,
+          "complete_seconds": 256.473140615999
+        },
+        "candidate": {
+          "allocated_gib": 22.66390037536621,
+          "reserved_gib": 23.14453125,
+          "warm_tokens_per_second": 927.6163586505728,
+          "complete_seconds": 253.90729614700103
+        }
+      },
+      "change_pct": {
+        "allocated_gib": -57.74194484797944,
+        "reserved_gib": -57.25108225108225,
+        "warm_tokens_per_second": -3.8719431961313333,
+        "complete_seconds": -1.0004339880719249
+      },
+      "stock_final_adapter": "023664d40a2eb76e629f62de840952e9d1be94fd2d2dcf2292019d9a648dddeb",
+      "candidate_final_adapter": "023664d40a2eb76e629f62de840952e9d1be94fd2d2dcf2292019d9a648dddeb"
+    }
+  ],
+  "medians": {
+    "stock": {
+      "allocated_gib": 53.632142543792725,
+      "reserved_gib": 54.162109375,
+      "warm_tokens_per_second": 960.273773752693,
+      "complete_seconds": 257.33791969199956
+    },
+    "candidate": {
+      "allocated_gib": 22.66390037536621,
+      "reserved_gib": 23.14453125,
+      "warm_tokens_per_second": 930.9406861375099,
+      "complete_seconds": 253.45772269599547
+    }
+  },
+  "median_paired_change_pct": {
+    "allocated_gib": -57.74194484797944,
+    "reserved_gib": -57.268039378313084,
+    "warm_tokens_per_second": -3.054658829278567,
+    "complete_seconds": -1.5078217002174377
+  },
+  "model": {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+  },
+  "data": {
+    "sha256": "f436abb62125c868da844ac1ca72582248acf47f2631d4fd51c1240e12ed98fe",
+    "rows": 200,
+    "attended": 204800,
+    "labels": 115646,
+    "min_labels": 465,
+    "max_labels": 688,
+    "dataset": {
+      "id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "file": "main/train-00000-of-00001.parquet"
+    }
+  },
+  "stock": "2e91de0e3aab1387d608845ecc3ec119c7924775",
+  "candidate": "196b40721fd00b02c3c65fc097f06b8eebddc6d7",
+  "records_sha256": "767c23e34d342c6d62cd563b679a1c3f22dccab32f588321293ab0634939e6c1",
+  "environment": {
+    "device": "one NVIDIA H200, 143771 MiB",
+    "driver": "595.112.13",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1",
+    "ngc_pytorch": "26.03"
+  }
+}
