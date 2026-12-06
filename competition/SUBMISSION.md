@@ -4,6 +4,8 @@
 
 Team lead: @ymrohit
 
+We are also entering Best Use of Modal. The selected checkpoint trained on a Modal H200. [Platform usage and itemized runs](photo_check/writeup.md#platforms-used)
+
 A photographer asks a question about a picture. An imperfect picture can still contain the answer. We trained Gemma to identify the occasions when a specific visible flaw warrants interrupting the photographer. Each of six outputs learns a joint target from two human judgments: people could not answer this question, and a majority saw this flaw. Answerable pictures with a visible defect receive extra weight as negative examples. [Training recipe](photo_check/joint-recipe.yaml) · [Original VizWiz questions](https://vizwiz.org/tasks-and-datasets/vqa/) · [Quality annotations](https://vizwiz.org/tasks-and-datasets/image-quality-issues/)
 
 On **1,935 held-out photos with 385 alerts per model**, the original Gemma named a supported flaw **121** times. The selected seed-113 adapter did so **225** times. Alerts on questions people could answer fell from **171 to 94**. Both runs used the same photos, questions, prompt and inference settings. The data came from a reserved part of the publisher’s training split with fitting-linked images excluded. The outcome measures agreement with crowd judgments. An improvement in a photographer’s eventual answer remains unverified. [Matched comparison](photo_check/evidence/reserve-comparison.json) · [Per-defect results](photo_check/evidence/defects.json)
