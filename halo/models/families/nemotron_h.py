@@ -15,6 +15,7 @@ import transformers.models.nemotron_h_omni.modeling_nemotron_h_omni as omni_mode
 import transformers.models.radio.modeling_radio as radio_modeling
 from torch import nn
 
+from halo.env import env_flag
 from halo.models.attention.tensor_memo import TensorMemo
 from halo.models.gradient_checkpointing import patch_layer_forward
 from halo.models.row_documents import row_documents
@@ -100,12 +101,23 @@ def _grouped_chunk_scan(hidden_states, dt, A, B, C, chunk_size, D, dt_bias, init
     A = A.permute(0, 3, 1, 2)
     A_cumsum = torch.cumsum(A, dim=-1)
 
-    L = torch.exp(nemotron_modeling.segment_sum(A))
-    G = torch.einsum("bclgn,bcsgn->bclsg", C, B)
-    M = G.repeat_interleave(heads_per_group, dim=-1) * L.permute(0, 2, 3, 4, 1)
-    del G, L
-    y_diag = torch.einsum("bclsh,bcshp->bclhp", M, x)
-    del M
+    if (
+        hidden_states.is_cuda
+        and not torch.is_autocast_enabled()
+        and (chunk_size, heads, head_dim, groups, state_size) == (128, 64, 64, 8, 128)
+        and env_flag("HALO_NEMOTRON_FUSED_SCAN")
+    ):
+        # Load Triton only after CUDA dispatch. The stock fallback also runs in CPU-only environments.
+        from halo.kernels.nemotron_chunk_scan import diagonal  # noqa: PLC0415
+
+        y_diag = diagonal(A, B, C, x)
+    else:
+        L = torch.exp(nemotron_modeling.segment_sum(A))
+        G = torch.einsum("bclgn,bcsgn->bclsg", C, B)
+        M = G.repeat_interleave(heads_per_group, dim=-1) * L.permute(0, 2, 3, 4, 1)
+        del G, L
+        y_diag = torch.einsum("bclsh,bcshp->bclhp", M, x)
+        del M
 
     decay = torch.exp(A_cumsum[:, :, :, -1:] - A_cumsum).permute(0, 2, 3, 1)[..., None]
     x_decay = (x * decay).reshape(batch, chunks, chunk_size, groups, heads_per_group, head_dim)
