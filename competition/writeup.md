@@ -1,8 +1,8 @@
-# Our first Qwen run earned zero. Here’s the one we can defend.
+# Our Qwen patch scored zero, then gained 45.85% on the repeat
 
 Team lead: @ymrohit
 
-We wanted to know how much of Qwen’s data preparation time Halo was spending calling Hugging Face’s tokenizer once per document. We changed that call and ran the official 100,000-document test. The first three cold launches per version gave a 28.81% raw throughput increase. The kit put the noise at 76.11% and awarded zero. [First comparison](evidence/first/result.json)
+We wanted to know how much of Qwen’s data preparation time Halo was spending calling Hugging Face’s tokenizer once per document. We changed that call and ran the official 100,000-document test. The first comparison of the submitted patch used three cold launches per version and gave a 28.81% raw throughput increase. The kit put the noise at 76.11% and awarded zero. [First comparison](evidence/first/result.json)
 
 Before trying again, we wrote down a limit. We’d do one fresh run with six launches per side, keep every launch, and report a speed gain only if the noise stayed at or below 10% and the gain cleared it. We kept the code, tokenizer, dataset and benchmark fixed. On the fresh host the code processed **5.66 million tokens/s** versus **3.88 million** for stock. Halo credited **45.85%**, with a 2.86% noise margin. Median process start to exit fell from 42.25 to 33.60 seconds. All fourteen launches in that job produced the same 103,997,880 token IDs. [Decision made before the repeat](evidence/repeat-protocol.md) · [Six-repeat result](evidence/repeat/result.json) · [Output checks](evidence/all-launch-digests.json)
 
