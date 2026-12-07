@@ -20,7 +20,7 @@ Team lead: @ymrohit
 
 On 1,935 held-out VizWiz photos, we allowed both models 385 warnings. The adapter correctly named a visible flaw on 225 unanswerable questions. Base Gemma did so on 121. The adapter interrupted 94 answerable questions, down from 171. On a second set of 4,267 photos, the corresponding counts were 518 versus 253 correct names and 203 versus 362 interruptions, with 848 warnings each. Both sets came from the VizWiz training partition and were withheld from fitting. Most of the gain came from recognising blur.
 
-On 750 ORBIT frames from 25 other photographers with explicit quality labels, the adapter correctly named 52 defects across 150 warnings, compared with 33 for base and 43 for a simple sharpness rule. We could distinguish the gain over base. The interval against the sharpness rule included zero. These studies measured agreement with annotations. We haven't tested whether someone gets a better answer after following a warning. [Full writeup and evidence]({{WRITEUP_URL}})
+On 750 ORBIT frames from 25 other photographers with explicit quality labels, the adapter correctly named 52 defects across 150 warnings, compared with 33 for base and 43 for a simple sharpness rule. We could distinguish the gain over base. The interval against the sharpness rule included zero. These studies measured agreement with annotations. We haven't tested whether someone gets a better answer after following a warning. [Full writeup and evidence](https://ymrohit-halo-competition-entries.static.hf.space/ft-gemma.html)
 
 ## Use the adapter
 
