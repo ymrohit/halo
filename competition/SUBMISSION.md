@@ -4,11 +4,11 @@ White Circle Halo Competition | NVIDIA optimization (`opt-nemotron`, offline GRP
 
 Team lead: @ymrohit | Public submission branch: `halo-nemotron-offline-grpo`
 
-We found Halo copying a matrix once per head inside the Mamba scan of `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`. Several heads already shared the underlying coefficients. We wrote two Triton kernels so each head can apply its own decay directly to those shared values. The backward pass keeps the stock order of FP32 reductions. [Kernel and integration](nemotron-grpo/writeup.md#where-the-copies-came-from)
+I found Halo copying a matrix once per head inside the Mamba scan of `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`. Several heads already shared the underlying coefficients. I wrote two Triton kernels so each head can apply its own decay directly to those shared values. The backward pass keeps the stock order of FP32 reductions. [Kernel and integration](nemotron-grpo/writeup.md#where-the-copies-came-from)
 
-On the organizer's complete offline GRPO benchmark, stock Halo trained **5.00 rated completions per second per GPU**. Our kernel trained **5.51**, a **10.20% gain**. Both versions used the same batches from UltraFeedback, the same seed and the same eight H200s. All three interleaved repeats passed the kit's batch and loss checks. These are updates on previously generated responses. [Organizer report](nemotron-grpo/report.txt) · [Pinned checkpoint and data](nemotron-grpo/writeup.md#platforms-used)
+On the organizer's complete offline GRPO benchmark, stock Halo trained **5.00 rated completions per second per GPU**. My kernel trained **5.51**, a **10.20% gain**. Both versions used the same batches from UltraFeedback, the same seed and the same eight H200s. Batches matched on every repeat. The mean-loss comparison across the three launches passed. These are updates on previously generated responses. [Organizer report](nemotron-grpo/report.txt) · [Pinned checkpoint and data](nemotron-grpo/writeup.md#platforms-used)
 
-Two candidate runs had unusually large gradient norms at one update. We reran the offline task with a fresh seed and two stock controls. The speed gain held, and that spike did not recur. A separate supervised fine-tuning stress test did produce different final adapters. We limit our claim to offline training throughput. [Three-way check](nemotron-grpo/stability/README.md) · [Supervised stress test](nemotron-grpo/sft-stress.json)
+Two candidate runs had unusually large gradient norms at one update. I reran the offline task with a fresh seed and two stock controls. The speed gain held, and that spike did not recur. A separate supervised fine-tuning stress test did produce different final adapters. The speed gain applies to offline GRPO training. [Three-way check](nemotron-grpo/stability/README.md) · [Supervised stress test](nemotron-grpo/sft-stress.json)
 
 ## Reproduce
 
