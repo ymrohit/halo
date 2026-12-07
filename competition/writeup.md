@@ -8,7 +8,7 @@ On the short training job, that brought peak allocation down from **51.06 to 20.
 
 ## Why the tile width mattered
 
-Keeping frozen weights packed solved the memory problem and exposed a speed problem. Mini's 24 down projections are 1,152 columns wide. The fused decoder used 256-column tiles. That width divides the 2,304-column gate and up projections exactly, but leaves half a tile on a down projection. We added a 128-column path that covers the down projection exactly. Both paths follow the stock loader's scaling and rounding order. [Packed decoder](../halo/kernels/lowp/dequant_triton.py)
+Keeping frozen weights packed solved the memory problem and exposed a speed problem. Mini's 24 down projections are 1,152 columns wide. The fused decoder used 256-column tiles. That width divides the 2,304-column gate and up projections exactly. It does not divide 1,152, so the old dispatcher fell back to eager unpacking for the down projections. We added a 128-column path that covers each down projection exactly. Both paths follow the stock loader's scaling and rounding order. [Packed decoder](../halo/kernels/lowp/dequant_triton.py)
 
 We isolated that change on an H200 by running both packed implementations with the same training workload. Across two pairs, warm throughput went from **51.61 to 156.94 attended tokens/s**. Those are two packed paths. The comparison with ordinary stock Halo is below. On a physical RTX 4090 we also decoded four full-width rows from each of the 24 down projections. All 110,592 sampled BF16 values matched the stock converter. That check exercised the decoder only. [Tile comparison](inkling_memory/ab-result.json) · [4090 decoder check](inkling_memory/ada-release-result.json)
 
