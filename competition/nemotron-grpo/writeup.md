@@ -19,7 +19,7 @@ We trained the model on the organizer's complete offline GRPO row. It has one op
 | Stock Halo | 5.002 | 4.999 | 5.009 |
 | Fused scan | 5.512 | 5.523 | 5.513 |
 
-The kit credited a **10.20% gain** against a 1% noise margin. Every repeat passed its batch and loss checks. Mean losses differed by 0.00146 against a permitted band of 0.00337. In two independent cold launches with empty caches, stock took 5.48 minutes to finish and the candidate took 4.84. Those wall times include setup, while the table counts the steady training window. [Verdict](result.json) · [Cold replay](cold-replay.json)
+The kit credited a **10.20% gain** against a 1% noise margin. The kit verified matching batches on every repeat. Its comparison of mean loss across the three launches found a difference of 0.00146 against a permitted band of 0.00337. In two independent cold launches with empty caches, stock took 5.48 minutes to finish and the candidate took 4.84. Those wall times include setup, while the table counts the steady training window. [Verdict](result.json) · [Cold replay](cold-replay.json)
 
 ## Why we went back to update 82
 
