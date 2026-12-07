@@ -1,20 +1,20 @@
-# Our Qwen patch scored zero, then gained 45.85% on the repeat
+# Getting Qwen3-4B past 5 million tokens a second on CPU
 
-Team lead: @ymrohit
+Rohit YM
 
-We wanted to know how much of Qwen’s data preparation time Halo was spending calling Hugging Face’s tokenizer once per document. We changed that call and ran the official 100,000-document test. The first comparison of the submitted patch used three cold launches per version and gave a 28.81% raw throughput increase. The kit put the noise at 76.11% and awarded zero. [First comparison](evidence/first/result.json)
+Halo was calling Qwen’s tokenizer once for every document. I batched those calls and timed 100,000 documents. My first comparison of this patch looked 28.81% faster, but with three cold launches per version the noise margin was 76.11%. That run couldn’t tell me how much time I’d saved. [First comparison](evidence/first/result.json)
 
-Before trying again, we wrote down a limit. We’d do one fresh run with six launches per side, keep every launch, and report a speed gain only if the noise stayed at or below 10% and the gain cleared it. We kept the code, tokenizer, dataset and benchmark fixed. On the fresh host the code processed **5.66 million tokens/s** versus **3.88 million** for stock. Halo credited **45.85%**, with a 2.86% noise margin. Median process start to exit fell from 42.25 to 33.60 seconds. All fourteen launches in that job produced the same 103,997,880 token IDs. [Decision made before the repeat](evidence/repeat-protocol.md) · [Six-repeat result](evidence/repeat/result.json) · [Output checks](evidence/all-launch-digests.json)
+I repeated the test on a fresh host with the same code, tokenizer and documents. Before the run I set six measured launches per version and a 10% ceiling on timing noise. Stock processed **3.88 million tokens/s**. Batching reached **5.66 million**, a **45.85% gain** at a 2.86% noise margin. Median time from process start to exit fell from 42.25 to 33.60 seconds. All fourteen launches, including warm-ups, returned the same 103,997,880 token IDs. [Decision made before the repeat](evidence/repeat-protocol.md) · [Six-repeat result](evidence/repeat/result.json) · [Output checks](evidence/all-launch-digests.json)
 
 ## Where the time went
 
-Hugging Face Datasets gives Halo batches of documents. Halo still called the tokenizer on one document at a time and made a second pass over the dataset to remove empty outputs. We let the existing Rust tokenizer accept up to 64 compatible documents at once. Halo writes the IDs and attention masks together as Arrow columns. Custom hooks, formatted data and pre-existing output columns still go through the stock path.
+Hugging Face Datasets gives Halo batches of documents. Halo still called the tokenizer on one document at a time and made a second pass over the dataset to remove empty outputs. I let the existing Rust tokenizer accept up to 64 compatible documents at once. Halo writes the IDs and attention masks together as Arrow columns. Custom hooks, formatted data and pre-existing output columns still go through the stock path.
 
-We also measured this batching approach in the Mistral, Meta and Gemma entries. For the Hugging Face track, the change is in how Halo uses Datasets and Tokenizers, and the result belongs to the pinned Qwen3-4B tokenizer. Each map worker must have enough memory for its largest batch. [Qwen tokenizer revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)
+I used the same batching technique for Mistral, Meta and Gemma. Here I measured the pinned Qwen3-4B tokenizer on CPU. Each worker needs enough memory for its largest batch. [Qwen tokenizer revision](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)
 
-## How far does the result travel?
+## Does it help with packing or short documents?
 
-We ran Qwen’s full packed-preparation benchmark too. It scored zero. The raw gain of 33.50% sat inside the 77.14% noise margin. On a smaller corpus of 1,047 technical paragraphs, stock and our code produced the same IDs and masks in 1.141 and 1.082 seconds respectively, measured on one CPU. We’d claim a gain for the official raw-text tokenizer job. Faster packed preparation or faster Qwen training still needs its own evidence. [Packed comparison](evidence/packed/result.json) · [Short-text timing and replay](diagnostics/README.md)
+Packing the examples into training sequences changed the result. Throughput rose 33.50%, inside the 77.14% noise margin. I also timed 1,047 technical paragraphs on one CPU. Stock took 1.141 seconds and the patch took 1.082. Both produced identical IDs and masks. The gain I could reproduce was on the 100,000-document raw-text job. [Packed comparison](evidence/packed/result.json) · [Short-text timing and replay](diagnostics/README.md)
 
 ## Reproduce it
 
@@ -27,4 +27,6 @@ python scripts/benchmarks/reference/compare.py report /tmp/halo-qwen-reference/r
 
 ## Platforms used
 
-We used two Hugging Face Jobs workers with one RTX PRO 6000 each. The first job included the initial tokenizer comparison and the packed workload and ran for 1,302 seconds in total. The repeat ran for 610 seconds. Both tokenizer rows run on the host CPUs. The Hub supplied the pinned Qwen tokenizer and FineWeb-Edu. The patch uses Halo, Hugging Face Datasets and Tokenizers, PyArrow and NumPy. [Hardware and job timings](evidence/hardware.json) · [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9)
+I used two Hugging Face Jobs workers with one RTX PRO 6000 each. The first job included the initial tokenizer comparison and the packed workload and ran for 1,302 seconds in total. The repeat ran for 610 seconds. Both tokenizer rows run on the host CPUs. The Hub supplied the pinned Qwen tokenizer and FineWeb-Edu. The patch uses Halo, Hugging Face Datasets and Tokenizers, PyArrow and NumPy. [Hardware and job timings](evidence/hardware.json) · [FineWeb-Edu sample](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9)
+
+Team lead: @ymrohit
