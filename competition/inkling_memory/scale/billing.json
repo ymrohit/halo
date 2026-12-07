@@ -1,0 +1,24 @@
+{
+  "source": "Hugging Face Jobs owner usage API",
+  "unit": "micro-USD",
+  "jobs": [
+    {
+      "jobId": "6b15ec49dccc34da945ba9a3",
+      "startedAt": "2026-12-06T23:14:21.000Z",
+      "completedAt": "2026-12-06T23:15:42.000Z",
+      "hardwareFlavor": "h200",
+      "totalMinutes": 2,
+      "totalCostMicroUsd": 166666,
+      "experiment": "Inkling setup"
+    },
+    {
+      "jobId": "6b15ed015f905d9800633395",
+      "startedAt": "2026-12-06T23:17:26.000Z",
+      "completedAt": "2026-12-06T23:44:06.000Z",
+      "hardwareFlavor": "h200",
+      "totalMinutes": 28,
+      "totalCostMicroUsd": 2333324,
+      "experiment": "Inkling six training runs"
+    }
+  ]
+}

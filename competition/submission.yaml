@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Keep Inkling-2-Mini experts packed during single-GPU LoRA"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Keep the released NVFP4 and MXFP8 expert banks packed at expert-parallel size one. Decode a projection when needed, preserving the BF16 loader’s arithmetic. Enable the fused decoder at the Mini down-projection width of 1,152 columns."
+description: "Inkling Mini ships with packed experts. We keep them packed during single-GPU attention LoRA and decode one projection at a time. A 128-column tile covers the model's 1,152-column down projections exactly."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -178,10 +178,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/inkling_memory/tile128-finalist.json", "competition/inkling_memory/ab-result.json", "competition/inkling_memory/ada-release-result.json", "competition/inkling_memory/h200-final.json", "competition/inkling_memory/h200-gsm8k-16x3.json", "competition/inkling_memory/h200-native-2x2.json", "competition/inkling_memory/h200-native-three-pairs.json", "competition/inkling_memory/judge-dry.json"]  # paths with logs, traces or profiles
+artifacts: ["competition/inkling_memory/tile128-finalist.json", "competition/inkling_memory/ab-result.json", "competition/inkling_memory/ada-release-result.json", "competition/inkling_memory/h200-final.json", "competition/inkling_memory/h200-gsm8k-16x3.json", "competition/inkling_memory/h200-native-2x2.json", "competition/inkling_memory/h200-native-three-pairs.json", "competition/inkling_memory/judge-dry.json", "competition/inkling_memory/scale/result.json", "competition/inkling_memory/scale/records.json.gz", "competition/inkling_memory/scale/README.md", "competition/inkling_memory/scale/billing.json", "competition/writeup.md"]  # paths with logs, traces or profiles
 agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "AGY", "model": "gemini-4-carbon-low"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}]  # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "HF Jobs supplied the H200s. The six native launches compare stock BF16 to the final packed implementation. The four packed-versus-packed launches separately isolate the 128-column tile. Older dated measurements describe the predecessor. Public writeup and final review are pending."  # free form: anything else the judges should know
-limitations: "This custom memory benchmark uses single-GPU short-context attention LoRA. Median warm throughput was 9.37% higher on this workload and individual launch rates varied. Larger batch sizes, context lengths and other adapter targets were not measured on this source. Earlier L4 trials used an older implementation."  # free form: where it does not help, what it costs, what you did not test
+notes: "Hugging Face Jobs hosted the H200 comparisons. The primary result is three 16-update stock/packed pairs. A separate two-pair test isolates the smaller tile. Three 200-update pairs at exactly 1,024 attended tokens per step also matched on every final adapter byte."  # free form: anything else the judges should know
+limitations: "The long H200 test reduced peak allocation from 53.63 to 22.66 GiB and warm throughput by 3.05%. Both benchmarks use batch one and attention LoRA at a fixed seed. We tested the decoder on a physical RTX 4090. Full training on a 24 GiB card, larger batches and other adapter targets remain unmeasured."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
