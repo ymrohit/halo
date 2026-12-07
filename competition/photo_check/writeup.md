@@ -27,7 +27,7 @@ We'd already used VizWiz's public validation split during development, so we too
 | Correct flaw named, 848 alerts on 4,267 new photos | 253 | 518 | 496 |
 | Answerable question interrupted, same 848 alerts | 362 | 203 | 218 |
 
-On the larger test that's **31.25 extra correct warnings per 100 alerts**, with a paired 95% interval of 27.59 to 35.03. The adapter missed 270 of the 845 unanswerable photos that had a majority-supported flaw. Blur explains a good share of the improvement. If we had simply said “blur” on every picture the adapter flagged, we'd have been right 405 times. The adapter reached 518. [Counts, misses and paired analysis](evidence/prospective.json)
+On the larger test that's **31.25 extra correct warnings per 100 alerts**, with a paired 95% interval of 27.59 to 35.03. The adapter gave no warning on 270 of the 845 unanswerable photos with a majority-supported flaw. Blur explains a good share of the improvement. If we had simply said “blur” on every picture the adapter flagged, we'd have been right 405 times. The adapter reached 518. [Counts, misses and paired analysis](evidence/prospective.json)
 
 One comparison kept us from overstating the result. A specialist trained on the same pool combined frozen image features, basic quality measures and the question text. On the primary test it correctly named 212 flaws and interrupted 122 answerable questions. Our adapter got 225 and 94. The uncertainty interval on those 13 extra correct names included zero. [Specialist controls](evidence/trained-controls.json) · [SigLIP](https://huggingface.co/google/siglip-base-patch16-224) · [DINOv2](https://huggingface.co/facebook/dinov2-base)
 
@@ -45,13 +45,13 @@ That gap led to a follow-up. This time we chose videos with explicit blur, frami
 
 The benchmark decides who gets an alert after ranking a group of pictures. A camera taking one photo at a time needs a cutoff it can use immediately. We fixed that cutoff on an earlier set. It issued 375 warnings on the primary 1,935 photos, with 224 supported names and 88 interruptions on answerable questions. [Fixed-cutoff test](evidence/cutoff.json)
 
-The outcome I'd most want to measure is whether someone who gets a warning takes another shot and actually gets their question answered. Our data ends with the original image. In a small simulation with 12 fictional sequences of three photos, both the original reader and the system with our warning got 11 sequences right. Both picked the same wrong surname when a collection name appeared in place of an artist's. We can show the model got better at deciding when to speak up. The benefit of acting on that advice is still an open question. [Sequence outcomes](evidence/sequence-outcomes.json)
+We still want to know whether someone who follows a warning gets their question answered on the next shot. Our data ends with the original image. In a small simulation with 12 fictional sequences of three photos, both the original reader and the system with our warning got 11 sequences right. Both picked the same wrong surname when a collection name appeared in place of an artist's. We can show the model got better at deciding when to speak up. The benefit of acting on that advice is still an open question. [Sequence outcomes](evidence/sequence-outcomes.json)
 
 One other check was too small to support a broad claim. On 24 general prompts, base Gemma got 17 right and the adapter got 23. All six additional successes used the same JSON tool-choice template. [Base answers](evidence/retention-base.json) · [Adapter answers](evidence/retention-trained.json)
 
 ## Reproduce it
 
-From the root of the submitted branch, in the official Halo Hopper image, score the base and adapter on one H200. For a quick CPU check of the archived predictions and exclusions, run the third command.
+The GPU replay needs read access to the [adapter we scored](https://huggingface.co/YMRohit/halo-retake-seed113-private/tree/de76d306da03d96634c8b92c35f9f1e8a613a3c4) and the [held-out evaluation data](https://huggingface.co/datasets/YMRohit/halo-vizwiz-posttraining/tree/c2a466d0ed90695bd78dfef37853787c759e1a2f). The adapter kept its original repository name from our private training runs. Run the first two commands from the submitted branch on one H200 in the official Halo Hopper image. The third command lets you check the archived predictions and exclusions locally on CPU.
 
 ```bash
 python competition/photo_check/retake_eval.py --model google/gemma-4-26B-A4B-it
