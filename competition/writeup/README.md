@@ -1,5 +1,5 @@
 ---
-title: How much sooner can Mistral start training?
+title: How much training time does a faster tokenizer buy?
 emoji: ⏱️
 colorFrom: gray
 colorTo: green
@@ -7,6 +7,6 @@ sdk: static
 app_file: index.html
 pinned: false
 ---
-We timed Mistral Small 4’s tokenizer, then ran a real optimizer update with Ministral 3B to find out how much sooner training could start. This is our writeup for the White Circle Halo Competition.
+I timed Mistral Small 4’s tokenizer on 100,000 documents, then used Ministral 3B to measure how much of that saving reached the first optimizer update.
 
 Team lead: @ymrohit
