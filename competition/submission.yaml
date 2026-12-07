@@ -118,7 +118,7 @@ optimization:
   dataset: "openai/gsm8k"
   subset: "main train, first 96 worked examples at revision 740312add88f781978c0658806c59bc2815b9866"
   dataset_reason: "Worked examples exercise supervised LoRA updates and support checking the input batch and adapter trajectories."
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
+  post: "https://x.com/YMRohit/status/2129966713106202677"          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
 # ------------------------------------------------------------------------------------------------------------
