@@ -1,0 +1,661 @@
+{
+  "contributors": 25,
+  "frames": 750,
+  "videos": 375,
+  "metrics": {
+    "base": {
+      "alerts": 150,
+      "supported_names": 33,
+      "clear_interruptions": 66,
+      "forced_top_issue_correct_on_positives": 125,
+      "eligible_positive_frames": 375,
+      "pair_wins": 197,
+      "pair_ties": 5,
+      "pair_losses": 173,
+      "chosen_names": {
+        "FRM": 150
+      },
+      "per_true_defect": {
+        "BLR": {
+          "available": 125,
+          "alerted": 26,
+          "named_at_alert": 0,
+          "forced_top_issue_correct": 1
+        },
+        "FRM": {
+          "available": 125,
+          "alerted": 33,
+          "named_at_alert": 33,
+          "forced_top_issue_correct": 124
+        },
+        "OBS": {
+          "available": 125,
+          "alerted": 25,
+          "named_at_alert": 0,
+          "forced_top_issue_correct": 0
+        }
+      },
+      "per_contributor": {
+        "P100": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P141": {
+          "named": 0,
+          "clear_interruptions": 4
+        },
+        "P159": {
+          "named": 0,
+          "clear_interruptions": 5
+        },
+        "P174": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P193": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P241": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P284": {
+          "named": 3,
+          "clear_interruptions": 0
+        },
+        "P398": {
+          "named": 0,
+          "clear_interruptions": 2
+        },
+        "P400": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P407": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P447": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P463": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P470": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P538": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P544": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P573": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P587": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P613": {
+          "named": 0,
+          "clear_interruptions": 4
+        },
+        "P638": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P653": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P697": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P744": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P767": {
+          "named": 3,
+          "clear_interruptions": 1
+        },
+        "P865": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P954": {
+          "named": 2,
+          "clear_interruptions": 1
+        }
+      }
+    },
+    "adapter": {
+      "alerts": 150,
+      "supported_names": 52,
+      "clear_interruptions": 48,
+      "forced_top_issue_correct_on_positives": 171,
+      "eligible_positive_frames": 375,
+      "pair_wins": 271,
+      "pair_ties": 8,
+      "pair_losses": 96,
+      "chosen_names": {
+        "FRM": 48,
+        "BLR": 98,
+        "DRK": 3,
+        "OBS": 1
+      },
+      "per_true_defect": {
+        "BLR": {
+          "available": 125,
+          "alerted": 33,
+          "named_at_alert": 30,
+          "forced_top_issue_correct": 114
+        },
+        "FRM": {
+          "available": 125,
+          "alerted": 32,
+          "named_at_alert": 22,
+          "forced_top_issue_correct": 57
+        },
+        "OBS": {
+          "available": 125,
+          "alerted": 37,
+          "named_at_alert": 0,
+          "forced_top_issue_correct": 0
+        }
+      },
+      "per_contributor": {
+        "P100": {
+          "named": 4,
+          "clear_interruptions": 2
+        },
+        "P141": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P159": {
+          "named": 3,
+          "clear_interruptions": 1
+        },
+        "P174": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P193": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P241": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P284": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P398": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P400": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P407": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P447": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P463": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P470": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P538": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P544": {
+          "named": 2,
+          "clear_interruptions": 0
+        },
+        "P573": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P587": {
+          "named": 0,
+          "clear_interruptions": 6
+        },
+        "P613": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P638": {
+          "named": 4,
+          "clear_interruptions": 0
+        },
+        "P653": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P697": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P744": {
+          "named": 1,
+          "clear_interruptions": 4
+        },
+        "P767": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P865": {
+          "named": 3,
+          "clear_interruptions": 1
+        },
+        "P954": {
+          "named": 2,
+          "clear_interruptions": 1
+        }
+      }
+    },
+    "negative_laplacian": {
+      "alerts": 150,
+      "supported_names": 43,
+      "clear_interruptions": 48,
+      "forced_top_issue_correct_on_positives": 125,
+      "eligible_positive_frames": 375,
+      "pair_wins": 253,
+      "pair_ties": 0,
+      "pair_losses": 122,
+      "chosen_names": {
+        "BLR": 150
+      },
+      "per_true_defect": {
+        "BLR": {
+          "available": 125,
+          "alerted": 43,
+          "named_at_alert": 43,
+          "forced_top_issue_correct": 125
+        },
+        "FRM": {
+          "available": 125,
+          "alerted": 33,
+          "named_at_alert": 0,
+          "forced_top_issue_correct": 0
+        },
+        "OBS": {
+          "available": 125,
+          "alerted": 26,
+          "named_at_alert": 0,
+          "forced_top_issue_correct": 0
+        }
+      },
+      "per_contributor": {
+        "P100": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P141": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P159": {
+          "named": 0,
+          "clear_interruptions": 2
+        },
+        "P174": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P193": {
+          "named": 1,
+          "clear_interruptions": 1
+        },
+        "P241": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P284": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P398": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P400": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P407": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P447": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P463": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P470": {
+          "named": 1,
+          "clear_interruptions": 1
+        },
+        "P538": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P544": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P573": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P587": {
+          "named": 4,
+          "clear_interruptions": 1
+        },
+        "P613": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P638": {
+          "named": 4,
+          "clear_interruptions": 1
+        },
+        "P653": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P697": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P744": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P767": {
+          "named": 0,
+          "clear_interruptions": 1
+        },
+        "P865": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P954": {
+          "named": 3,
+          "clear_interruptions": 1
+        }
+      }
+    },
+    "image_statistics_classifier": {
+      "alerts": 150,
+      "supported_names": 29,
+      "clear_interruptions": 66,
+      "forced_top_issue_correct_on_positives": 129,
+      "eligible_positive_frames": 375,
+      "pair_wins": 239,
+      "pair_ties": 0,
+      "pair_losses": 136,
+      "chosen_names": {
+        "BLR": 33,
+        "FRM": 75,
+        "OBS": 42
+      },
+      "per_true_defect": {
+        "BLR": {
+          "available": 125,
+          "alerted": 27,
+          "named_at_alert": 4,
+          "forced_top_issue_correct": 39
+        },
+        "FRM": {
+          "available": 125,
+          "alerted": 28,
+          "named_at_alert": 16,
+          "forced_top_issue_correct": 50
+        },
+        "OBS": {
+          "available": 125,
+          "alerted": 29,
+          "named_at_alert": 9,
+          "forced_top_issue_correct": 40
+        }
+      },
+      "per_contributor": {
+        "P100": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P141": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P159": {
+          "named": 0,
+          "clear_interruptions": 4
+        },
+        "P174": {
+          "named": 0,
+          "clear_interruptions": 2
+        },
+        "P193": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P241": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P284": {
+          "named": 2,
+          "clear_interruptions": 2
+        },
+        "P398": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P400": {
+          "named": 0,
+          "clear_interruptions": 4
+        },
+        "P407": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P447": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P463": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P470": {
+          "named": 1,
+          "clear_interruptions": 4
+        },
+        "P538": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P544": {
+          "named": 3,
+          "clear_interruptions": 2
+        },
+        "P573": {
+          "named": 0,
+          "clear_interruptions": 3
+        },
+        "P587": {
+          "named": 0,
+          "clear_interruptions": 2
+        },
+        "P613": {
+          "named": 1,
+          "clear_interruptions": 4
+        },
+        "P638": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P653": {
+          "named": 2,
+          "clear_interruptions": 1
+        },
+        "P697": {
+          "named": 2,
+          "clear_interruptions": 3
+        },
+        "P744": {
+          "named": 1,
+          "clear_interruptions": 2
+        },
+        "P767": {
+          "named": 2,
+          "clear_interruptions": 4
+        },
+        "P865": {
+          "named": 1,
+          "clear_interruptions": 3
+        },
+        "P954": {
+          "named": 2,
+          "clear_interruptions": 3
+        }
+      }
+    }
+  },
+  "adapter_minus_comparator": {
+    "base": {
+      "supported_names": {
+        "per_100_alerts": 12.666666666666666,
+        "paired_95": [
+          5.333333333333333,
+          20.0
+        ]
+      },
+      "clear_interruptions": {
+        "per_100_alerts": -12.0,
+        "paired_95": [
+          -22.0,
+          -1.3333333333333333
+        ]
+      }
+    },
+    "negative_laplacian": {
+      "supported_names": {
+        "per_100_alerts": 6.0,
+        "paired_95": [
+          -3.3333333333333335,
+          14.666666666666666
+        ]
+      },
+      "clear_interruptions": {
+        "per_100_alerts": 0.0,
+        "paired_95": [
+          -8.0,
+          9.333333333333334
+        ]
+      }
+    },
+    "image_statistics_classifier": {
+      "supported_names": {
+        "per_100_alerts": 15.333333333333334,
+        "paired_95": [
+          7.333333333333333,
+          23.333333333333332
+        ]
+      },
+      "clear_interruptions": {
+        "per_100_alerts": -12.0,
+        "paired_95": [
+          -21.333333333333332,
+          -1.3333333333333333
+        ]
+      }
+    }
+  },
+  "bootstrap_draws": 10000,
+  "prespecified_joint_gate": true,
+  "audit": {
+    "source_annotation_sha256": "d41069ced49064cf795c32d55faacad726549d557f7ba0997742daf7c29411fc",
+    "frames": {
+      "train": 750,
+      "validation": 150
+    },
+    "contributors": {
+      "train": 25,
+      "validation": 5
+    },
+    "eval_overlap_prior_contributors": 0,
+    "eval_overlap_previously_seen_jpegs": 0,
+    "eval_overlap_control_training_jpegs": 0,
+    "distinct_prior_vizwiz_and_orbit_fingerprints": 24143,
+    "reclaimed_allocated_scratch_jpeg_bytes": 19734528,
+    "helper_data_note": "Validation is the independent training split of the cheap logistic control only.",
+    "image_control_validation_ids_sha256": "66eb0d2c7545fde35e4ef048f090d120bfd29774273ccc783cde012b3891a854"
+  },
+  "worker_and_billing": {
+    "job": "6b15fddddccc34da945bf406",
+    "stage": "COMPLETED",
+    "durations": {
+      "scheduling_secs": 8,
+      "running_secs": 126,
+      "total_secs": 134
+    },
+    "hardware": {
+      "frames": 750,
+      "gpu": "NVIDIA H200",
+      "torch": "2.11.0+cu130",
+      "seconds": 119.61532323500433,
+      "max_allocated_gib": 48.364949226379395
+    },
+    "checked": "2026-12-07T00:31:42.699186+00:00",
+    "billing": {
+      "jobId": "6b15fddddccc34da945bf406",
+      "hardwareFlavor": "h200",
+      "totalMinutes": 3,
+      "totalCostMicroUsd": 249999,
+      "startedAt": "2026-12-07T00:29:25.000Z",
+      "completedAt": "2026-12-07T00:31:28.000Z"
+    }
+  },
+  "frozen_source_sha256": {
+    "scorer.py": "0c03fdc2f1e9a07344e2c368f1213cbda0f9c3120a9b1d188ac3447023133738",
+    "common_worker.py": "639ed5f16c400713d64b7c93ad4fa7518a5e806e88cc2910c64902a40246ac96",
+    "worker.py": "6f4766c9180607fa626f162de6689a799e64fa339317016e5bb00902e9ee5873",
+    "frames.py": "6ca6b863c4b3b34c0f9b7fe83eeb7ff2a2a8609e23b2bdccc5bcebf4e0f8d210",
+    "inputs.json": "724638e633561105da2830b81e8b19605e1a42f454dcdd3cd71078f8b359e33b",
+    "cohort.json": "fb302bbdb56e17b08f54f2f9cb9ce5feca6643ac21084cda3d99154a985a39bd",
+    "controls.json": "3ea7a3167459d72962179a296f3b742895b87907d51097e87c7ea47bde984fb2",
+    "identity-audit.json": "b09a1fb3f8ccc03fbd884619e891b6a5096731626c2a05de63fc1031ee49715c",
+    "analyze.py": "002231d024636e3ab15e4d0fecbc4868ffe3de561eb38486cbac9d4950ad30a1",
+    "protocol.md": "5056a5e97e72740ab6050a091e54cb37aca3e50f5c33043cbfcfcdaa55db44ba",
+    "prepare.py": "d68d012e30aa5c8d809f47679dd5412acf228aeb513d06d1e189fd52a0fb716d"
+  },
+  "replay_sha256": "8844b3f83c2505bad7f04918c25f830c244092efa209821d9204dc082341c2f7"
+}
