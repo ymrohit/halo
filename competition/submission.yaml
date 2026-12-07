@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Batched Gemma 4 raw-text tokenization for Halo"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "On compatible raw text, Halo encodes 64 documents at a time using the native Rust tokenizer and builds typed Arrow token columns. Both measurements use the official 16-CPU Gemma reference row on the full pinned FineWeb-Edu sample."
+description: "We give the existing Rust tokenizer batches of up to 64 compatible documents and write the token and mask columns into Arrow in one pass."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -85,6 +85,7 @@ result:
   - label: whole sample
     baseline: 3579402.8
     value: 4910846.8
+  seed: null
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -162,8 +163,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/first/result.json", "competition/evidence/first/launches.json", "competition/evidence/repeat/result.json", "competition/evidence/repeat/launches.json", "competition/evidence/protocol.md", "competition/evidence/hardware.json", "competition/evidence/verify_output.py"]
 agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}, {"name": "AGY", "model": "gemini-4-carbon-low"}]
-notes: "The original three-repeat run earned zero. Its raw gain was 41.12% against a 79.88% noise margin. A preregistered six-repeat follow-up on a fresh host earned 37.20% on the same source revision and dataset. Identical token content was verified in all 22 scored and warm-up processes. This optimization also appears in other model tracks."
-limitations: "Applies to compatible raw-text Hugging Face tokenizers. The CPU tokenization row measures no GPU training or inference, packing throughput, or output quality. A batch of up to 64 documents must fit in memory per map worker."
+notes: "The first run showed a 41.12% raw gain at 79.88% noise and earned zero. We set one six-repeat follow-up on a fresh host using the same code and data. It earned 37.20% at 3.24% noise. Each of the 22 timed and warm-up launches produced the same 103,527,061 IDs from 100,000 documents. Our other tokenizer entries share the batching technique."
+limitations: "The clock covers CPU preparation with the Gemma tokenizer. Each worker needs memory for its largest batch. We did not measure Gemma training, generation or packing."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
