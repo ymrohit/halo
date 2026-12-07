@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Faster offline reinforcement learning on Nemotron 3.5 Lightning"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Fuse the grouped within-chunk state-space calculation in Halo’s Nemotron trainer. Its FP32 forward and backward preserve the stock scan’s accumulation order while avoiding a repeated group matrix."
+description: "Several heads in each Nemotron Mamba layer use the same matrix of coefficients. Our opt-in Triton kernels read it directly, apply each head's decay and keep the stock order of FP32 reductions."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -164,10 +164,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/nemotron-grpo/report.txt", "competition/nemotron-grpo/result.json", "competition/nemotron-grpo/reference-records.zip", "competition/nemotron-grpo/cold-replay.json", "competition/nemotron-grpo/cold-records.zip", "competition/nemotron-grpo/sft-stress.json", "competition/nemotron-grpo/writeup.md"]
+artifacts: ["competition/nemotron-grpo/report.txt", "competition/nemotron-grpo/result.json", "competition/nemotron-grpo/reference-records.zip", "competition/nemotron-grpo/cold-replay.json", "competition/nemotron-grpo/cold-records.zip", "competition/nemotron-grpo/sft-stress.json", "competition/nemotron-grpo/writeup.md", "competition/nemotron-grpo/stability/README.md", "competition/nemotron-grpo/stability/records.json.gz", "competition/nemotron-grpo/stability/receipt.json"]
 agents: [{"name": "OpenAI Codex", "model": "GPT-6"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}, {"name": "AGY", "model": "gemini-4-carbon-high / gemini-4-carbon-low"}]
-notes: "Working local entry for the complete Nemotron offline GRPO reference row. The organizer’s manifest calls this category async-rl. The reference caps prompts at 512 tokens and completions at 6,144 tokens. Hugging Face Jobs provided compute."
-limitations: "This measures offline updates to one released checkpoint on eight H200s. A separate 200-step single-H200 SFT stress test exceeded our gradient-norm tolerance in all three pairs and produced different final adapter weights. Online rollout generation and final downstream model quality were outside the offline benchmark."
+notes: "We measured the complete offline GRPO reference row. The manifest calls this category async-rl. A separate 120-update run at a fresh seed repeated the throughput gain against two stock controls. Hugging Face Jobs hosted both tests."
+limitations: "Two candidate runs had unusually high gradient norms at update 82. The spike did not recur at the fresh seed. In a separate 200-step single-H200 supervised test, all three pairs exceeded our gradient-norm tolerance and produced different final adapters. The offline RL benchmark measures neither online generation speed nor downstream quality."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

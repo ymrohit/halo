@@ -1,32 +1,22 @@
-# Faster offline reinforcement learning on Nemotron 3.5 Lightning
+# Training Nemotron Lightning on 10.2% more rated completions per second
 
-**NVIDIA optimization · `opt-nemotron` · `async-rl` (offline GRPO)**
+White Circle Halo Competition | NVIDIA optimization (`opt-nemotron`, offline GRPO)
 
-Team lead: @ymrohit. The intended public-fork branch is `halo-nemotron-offline-grpo`. This local working entry uses `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` and the `nemotron-3.5-lightning-offline-grpo-ep8` reference row. Hugging Face Jobs provided compute.
+Team lead: @ymrohit | Public submission branch: `halo-nemotron-offline-grpo`
 
-## What changed
+We found Halo copying a matrix once per head inside the Mamba scan of `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`. Several heads already shared the underlying coefficients. We wrote two Triton kernels so each head can apply its own decay directly to those shared values. The backward pass keeps the stock order of FP32 reductions. [Kernel and integration](nemotron-grpo/writeup.md#where-the-copies-came-from)
 
-Lightning’s Mamba layers share state coefficients across groups of heads. Halo copies a group matrix once for every head before applying the causal decay. The opt-in Triton kernel computes those weights directly and preserves the order of the FP32 scan and its backward reductions. The model keeps its ordinary projections, adapter handling, packed-document boundaries and optimizer.
+On the organizer's complete offline GRPO benchmark, stock Halo trained **5.00 rated completions per second per GPU**. Our kernel trained **5.51**, a **10.20% gain**. Both versions used the same batches from UltraFeedback, the same seed and the same eight H200s. All three interleaved repeats passed the kit's batch and loss checks. These are updates on previously generated responses. [Organizer report](nemotron-grpo/report.txt) · [Pinned checkpoint and data](nemotron-grpo/writeup.md#platforms-used)
 
-## Result
-
-**5.00 → 5.51 trained completions/s/GPU**, a **10.20% throughput increase**. The complete row has one point, an eight-GPU H200 node at eight-way expert parallelism, batch eight per rank, a 512-token prompt cap and a 6,144-token completion cap. Stock and candidate trained 100 optimizer steps per launch, seed 42, with three interleaved measured repeats per side. The judge verified that batch digests and loss checks passed on every repeat. [Organizer report](nemotron-grpo/report.txt) · [Machine-readable result](nemotron-grpo/result.json)
-
-At seed 137, a separate 120-update stability test measured **10.05% and 10.36% higher throughput** against two stock runs on the same batches. At update 82 the relative distance between sampled signed weight updates was 1.035 against first stock and 0.945 against second stock. The two stock runs differed by 1.018 on that measure. [Fresh-seed results, scope and replay](nemotron-grpo/stability/README.md)
+Two candidate runs had unusually large gradient norms at one update. We reran the offline task with a fresh seed and two stock controls. The speed gain held, and that spike did not recur. A separate supervised fine-tuning stress test did produce different final adapters. We limit our claim to offline training throughput. [Three-way check](nemotron-grpo/stability/README.md) · [Supervised stress test](nemotron-grpo/sft-stress.json)
 
 ## Reproduce
+
+Run this from each checkout on one eight-H200 node in the organizer's Hopper 1.3.0 image. Stock ignores the feature switch. Hugging Face Jobs hosted the comparisons. [Manifest](submission.yaml) · [Full writeup, timings and prior work](nemotron-grpo/writeup.md)
 
 ```bash
 HALO_NEMOTRON_FUSED_SCAN=1 python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-offline-grpo-ep8 --point 6144x8
 ```
-
-Run from the checkout root in the organizer’s Hopper image on eight H200s. The candidate’s cold run took 5 minutes rounded up. The baseline is `b33183caa566f75af85d7d9d71b53f28ac91bd47`. [Cold replay](nemotron-grpo/cold-replay.json)
-
-## Scope and prior work
-
-The result measures training on fixed rated UltraFeedback completions. The timed window covers offline optimizer updates. Online rollout generation and downstream task scores require separate measurements. A separate supervised stress test found divergent gradient norms and final adapters. The implementation builds on Halo, PyTorch, Triton and Mamba-2 state-space duality. [Checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) · [Dataset](https://huggingface.co/datasets/openbmb/UltraFeedback) · [Mamba-2](https://arxiv.org/abs/2405.21060) · [Triton](https://github.com/triton-lang/triton)
-
-[Technical writeup with platform details](nemotron-grpo/writeup.md)
 
 ## Acknowledgment
 
