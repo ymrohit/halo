@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Batched raw-text preparation for Muse Spark Open"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Batch raw-text encoding for the Muse Spark tokenizer, drop empty rows in the same pass, and construct masks in Arrow. The reference run verified every token ID."
+description: "We batch compatible documents with the Muse Spark tokenizer, remove empty outputs and build Arrow masks as we write the token IDs."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -163,8 +163,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/spark/result.json", "competition/evidence/glimmer/result.json", "competition/evidence/all-launch-digests.json", "competition/evidence/hardware.json", "competition/evidence/local-replay.json", "competition/evidence/off-workload.json"]
 agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}, {"name": "AGY", "model": "gemini-4-carbon-low"}]
-notes: "The same preprocessing implementation was measured across sponsor families. Select the Spark row for opt-meta. The complete Glimmer report shows zero credited gain. The 2-minute whole-minute cold allowance includes download and sample preparation."
-limitations: "Measures cold CPU tokenization only. Raw-text batches hold up to 64 documents in memory. End-to-end Meta training time remains unmeasured."
+notes: "We tested two Meta tokenizers. Spark produced the same 100,954,325 IDs from 100,000 documents on every launch and earned 53.30%. Glimmer earned zero. The other tokenizer entries use the same batching approach."
+limitations: "The measurement covers cold CPU tokenization. We did not time training a Meta model. Each worker needs room for up to 64 documents at once."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
