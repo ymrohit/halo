@@ -34,7 +34,7 @@ partner_tracks: []
 title: "One GPU weight bank for a GPT-OSS student and a distinct Safeguard teacher"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Reconstruct the frozen teacher from reversible changes to the student base. Program-level checks compare logits, gradients and learned adapter bytes against independently loaded weights."
+description: "Store one immutable GPT-OSS base and compact device patches for a separate frozen Safeguard teacher. Exact chunked distillation reconstructs teacher layers on demand while the student trains attention adapters."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,31 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "HALO_GPT_OSS_TEACHER_XOR=/scratch/gpt-oss-pair/bundle REF_OUT=/scratch/arm.json REF_SIGNALS=distillation_loss,sft_loss torchrun --standalone --nproc-per-node=1 scripts/benchmarks/reference/recording.py scripts/training/distillation/teacher_distill.py /scratch/gpt-oss-pair/train.yaml"
-  config: "/scratch/gpt-oss-pair/train.yaml"
+  command: |-
+    python - <<'PYTHON'
+    import hashlib, os, subprocess, sys, tempfile, urllib.request
+    from pathlib import Path
+    path = Path(os.environ.get("HALO_PAIR_KIT", "competition/shared_teacher/h200/replay.pyz"))
+    if path.is_file():
+        data = path.read_bytes()
+    else:
+        obj = subprocess.run(["git", "cat-file", "blob", "65ce919ece283ade1e03ee0b91684ce5e8632c1e"], capture_output=True)
+        if obj.returncode == 0:
+            data = obj.stdout
+        else:
+            with urllib.request.urlopen("https://raw.githubusercontent.com/ymrohit/halo/halo-gpt-oss-shared-teacher/competition/shared_teacher/h200/replay.pyz", timeout=30) as response:
+                data = response.read()
+    if hashlib.sha256(data).hexdigest() != "591f4d9ce08e6a1bcb2f9f8e871c85db97d8a436a129921dd8aaed34b8caef14":
+        raise ValueError("Replay kit checksum differs from the measured entry")
+    with tempfile.TemporaryDirectory(prefix="halo-replay-") as directory:
+        kit = Path(directory) / "replay.pyz"
+        kit.write_bytes(data)
+        subprocess.run([sys.executable, str(kit)], check=True)
+    PYTHON
+  config: "competition/shared_teacher/h200/train.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"
+  minutes: 5
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,16 +90,16 @@ run:
 result:
   metric: "Peak allocated device memory during matched native distillation"
   unit: "bytes"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: "Proposed same-command single-GPU BF16 comparison with live sinks, full-distribution chunked KL and a frozen student base. Eligible measurements pending."
+  baseline: 87796510208
+  value: 48123037184
+  repeats: 3
+  seed: 42
+  conditions: "Median lifetime CUDA allocated bytes on one H200. Same node and data for three alternating fresh-process pairs, each with 16 BF16 LoRA updates, batch 1, length cap 1024, 768–1000-token input selection, chunked full-vocabulary teacher KL, and frozen live sinks."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"label": "Device-resident patches, primary result, three paired runs; peak allocated bytes", "baseline": 87796510208, "value": 48123037184}, {"label": "Disk-decompressed patches, exploratory one-pair pilot, stopped after observing slowdown; peak allocated bytes", "baseline": 87796510208, "value": 47121718272}]
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -92,9 +112,9 @@ optimization:
   category: "other"
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: "Locally authored distillation inputs"
-  subset: "Three short full-model probes and a separately seeded native trainer fixture."
-  dataset_reason: "Isolate teacher and student switching with deterministic per-update comparisons. An official workload still needs independent eligible-hardware measurements."
+  dataset: "HuggingFaceH4/ultrachat_200k"
+  subset: "train_sft; first 32 examples of 768 to 1,000 tokens in the pinned first parquet shard"
+  dataset_reason: "Teacher distillation uses supervised chat completions. The measured prompts fix the student and teacher token positions for a paired full-distribution loss comparison."
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
@@ -149,17 +169,17 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["OpenAI GPT-OSS-20B and GPT-OSS-Safeguard-20B (Apache-2.0).", "White Circle Halo competition distillation trainer and Hugging Face Transformers.", "Prior lossless delta storage: ZipLLM / BitX. Prior LLM delta serving: DeltaZip. See the writeup for distinctions."]
+builds_on: ["OpenAI GPT-OSS-20B and GPT-OSS-Safeguard-20B (Apache-2.0).", "White Circle Halo competition distillation trainer and Hugging Face Transformers.", "Prior lossless delta storage: ZipLLM / BitX. Prior LLM delta serving: DeltaZip. See the writeup for distinctions.", "Unsloth BF16 mirrors of the OpenAI model pair.", "HuggingFaceH4/ultrachat_200k supervised chat corpus."]
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/shared_teacher/model-pair/full-device.json", "competition/shared_teacher/model-pair/full-archive.json", "competition/shared_teacher/model-pair/halo/common-command-result.json"]
+artifacts: ["competition/shared_teacher/h200/results/log-6b14b1295f905d98005dba91.txt.gz", "competition/shared_teacher/h200/results/log-6b14b40b5f905d98005dc4ae.txt.gz", "competition/shared_teacher/h200/results/result-6b14b1295f905d98005dba91.json", "competition/shared_teacher/h200/results/result-6b14b40b5f905d98005dc4ae.json", "competition/shared_teacher/h200/results/summary.json", "competition/shared_teacher/h200/source.json", "competition/shared_teacher/h200/replay.pyz", "competition/shared_teacher/model-pair/full-device.json", "competition/shared_teacher/model-pair/full-archive.json", "competition/shared_teacher/model-pair/halo/common-command-result.json", "competition/shared_teacher/h200/cache-control/README.md", "competition/shared_teacher/h200/cache-control/evidence.json", "competition/shared_teacher/h200/cache-control/replay.json"]
 agents: [{"name": "OpenAI Codex", "model": "GPT-6"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}, {"name": "AGY", "model": "gemini-4-carbon-low"}]
-notes: "Working candidate, local measurements only. No eligible GPU headline entered. Local native trainer and full-checkpoint diagnostic use different runtimes."
-limitations: "Full-model measurement inside the native Halo trainer on an eligible GPU, the dual-resident stock comparison and the fixed-prefix teacher cache control are open."
+notes: "Private working draft. The three-pair H200 result measures memory. Steady paired throughput was 5.3% slower and median 16-update process time was 2.56 times stock. The disk pilot was stopped after one pair. Supplemental cached and online controls have separate time and cost receipts."
+limitations: "Single H200, fixed cohort, frozen teacher, LoRA student and sequential teacher/student execution. Exact fixed-input hidden and dense-logit caches matched all 16 training updates. One new student-generated prefix tested online supervision. The 48 GiB limit in that supplemental run was a PyTorch allocator cap. The RTX 4090 packed-weight prototype used a different workload."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {"model": "openai/gpt-oss-20b", "teacher": "openai/gpt-oss-safeguard-20b", "local_device": "RTX 4090", "full_model_peak_allocated_bytes": "15628200960", "archive_payload_bytes": "478110145", "native_updates": "4"}
+extra: {"model": "openai/gpt-oss-20b", "teacher": "openai/gpt-oss-safeguard-20b", "model_mirror": "unsloth/gpt-oss-20b-BF16", "teacher_mirror": "unsloth/gpt-oss-safeguard-20b-BF16", "measured_source_sha256": "057cb6e1e4ad6f66c92c45f1b31387fe30cedeece396b19802a34293a3b870e9", "cohort_sha256": "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629", "final_trainable_sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777", "h200_tokens_per_16_updates": "14627", "device_stock_steady_tokens_per_second": "2821.79669363313", "device_stock_process_wall_seconds": "53.8499817990014", "device_candidate_steady_tokens_per_second": "2661.8381604002034", "device_candidate_process_wall_seconds": "137.78955342900008", "device_preparation_seconds": "139.54998579099993", "device_billed_usd": "1.083329", "disk_pilot_stock_steady_tokens_per_second": "2829.265217847906", "disk_pilot_stock_process_wall_seconds": "57.39818809204735", "disk_pilot_candidate_steady_tokens_per_second": "144.38569252190518", "disk_pilot_candidate_process_wall_seconds": "224.08341034897603", "disk_pilot_preparation_seconds": "514.5745336209657", "disk_pilot_billed_usd": "1.249995", "primary_updates_per_process": "16", "supplemental_fixed_updates_per_process": "16", "supplemental_billed_minutes": "15", "supplemental_billed_usd": "1.249995", "primary_and_pilot_billed_minutes": "28", "primary_and_pilot_billed_usd": "2.333324", "total_hf_billed_minutes": "43", "total_hf_billed_usd": "3.583319", "supplemental_source_sha256": "ced2fcf1f855ca640a0c89470a711f5ee3d4fb980c7484955dc2da7baac76ef9"}

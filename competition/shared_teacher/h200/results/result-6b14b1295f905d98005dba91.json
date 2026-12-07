@@ -1,0 +1,762 @@
+{
+  "job_id": "6b14b1295f905d98005dba91",
+  "stage": {
+    "stage": "CANCELED"
+  },
+  "durations": null,
+  "source": [
+    {
+      "stock": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+      "candidate": "bf280c0f618c8ddc1635e78e24311a5a02277589",
+      "archive_sha256": "b564657b455e7b80bc770d4936dac7c202ba6aedaa715f035888bef5e83997d7"
+    }
+  ],
+  "hardware": [
+    {
+      "nvidia_smi": "NVIDIA H200, GPU-cd38a9ae-963c-abf8-edd4-1098edf0933e, 143771 MiB, 595.112.07",
+      "disk_free_bytes": 26861667803136
+    }
+  ],
+  "protocol": [
+    {
+      "prep_s": 514.5745336209657,
+      "inputs": {
+        "source": [
+          "HuggingFaceH4/ultrachat_200k",
+          "8049631c405ae6576f93f445c6b8166f76f5505a"
+        ],
+        "ordinals_and_lengths": [
+          [
+            11,
+            865
+          ],
+          [
+            12,
+            912
+          ],
+          [
+            13,
+            995
+          ],
+          [
+            15,
+            892
+          ],
+          [
+            19,
+            890
+          ],
+          [
+            26,
+            961
+          ],
+          [
+            40,
+            986
+          ],
+          [
+            41,
+            911
+          ],
+          [
+            44,
+            944
+          ],
+          [
+            48,
+            925
+          ],
+          [
+            52,
+            984
+          ],
+          [
+            55,
+            926
+          ],
+          [
+            59,
+            961
+          ],
+          [
+            60,
+            966
+          ],
+          [
+            67,
+            891
+          ],
+          [
+            68,
+            856
+          ],
+          [
+            69,
+            852
+          ],
+          [
+            70,
+            978
+          ],
+          [
+            77,
+            804
+          ],
+          [
+            95,
+            873
+          ],
+          [
+            96,
+            994
+          ],
+          [
+            102,
+            895
+          ],
+          [
+            103,
+            858
+          ],
+          [
+            107,
+            952
+          ],
+          [
+            109,
+            974
+          ],
+          [
+            114,
+            931
+          ],
+          [
+            115,
+            861
+          ],
+          [
+            116,
+            901
+          ],
+          [
+            117,
+            885
+          ],
+          [
+            125,
+            829
+          ],
+          [
+            126,
+            890
+          ],
+          [
+            127,
+            869
+          ]
+        ],
+        "sha256": "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629",
+        "student": [
+          "unsloth/gpt-oss-20b-BF16",
+          "cc89b3e7fd423253264883a80a4fa5abc619649f"
+        ],
+        "teacher": [
+          "unsloth/gpt-oss-safeguard-20b-BF16",
+          "14a933ebf082b8921d1852a1763e66f9f2ea4aa1"
+        ]
+      },
+      "config": {
+        "assistant_message_template": "<|start|>assistant<|channel|>final<|message|>",
+        "attn_implementation": "eager",
+        "bf16": true,
+        "chat_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
+        "conversation_field": "messages",
+        "data_seed": 42,
+        "dataloader_num_workers": 0,
+        "dataset": [
+          "/tmp/halo-paired-experiment/scratch/inputs/ultrachat-32.jsonl"
+        ],
+        "distill_alpha": 0.75,
+        "distill_loss": "kl_divergence",
+        "distill_temperature": 1.0,
+        "enable_efficiency_metrics": false,
+        "eval_strategy": "no",
+        "force_chat_template": true,
+        "gradient_accumulation_steps": 1,
+        "gradient_checkpointing": true,
+        "learning_rate": 0.0005,
+        "logging_first_step": true,
+        "logging_steps": 1,
+        "lora_alpha": 8,
+        "lora_dropout": 0.0,
+        "lora_r": 4,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "lr_scheduler_type": "constant",
+        "max_length": 1024,
+        "max_steps": 16,
+        "model_name_or_path": "/tmp/halo-paired-experiment/scratch/inputs/models/gpt-oss-20b-BF16",
+        "moe_balancing": "none",
+        "output_dir": "/tmp/halo-paired-experiment/scratch/training",
+        "per_device_eval_batch_size": 1,
+        "per_device_train_batch_size": 1,
+        "report_to": "none",
+        "reset_sinks": false,
+        "save_strategy": "no",
+        "seed": 42,
+        "teacher_model": "/tmp/halo-paired-experiment/scratch/inputs/models/gpt-oss-safeguard-20b-BF16",
+        "test_size": 0.1,
+        "train_on_completions_only": true,
+        "train_sampling_strategy": "sequential",
+        "train_sinks": false,
+        "use_chunked_distillation_loss": true,
+        "use_grouped_gemm": false,
+        "use_liger_kernel": false,
+        "use_peft": true
+      },
+      "sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+      "command": [
+        "torchrun",
+        "--standalone",
+        "--nproc-per-node=1",
+        "observe.py",
+        "scripts/training/distillation/teacher_distill.py",
+        "/tmp/halo-paired-experiment/scratch/receipts/train.yaml"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": 1,
+      "checks": {
+        "num_steps": true,
+        "batch_digests": true,
+        "layout_digests": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "stepped_parameters": true,
+        "parameter_steps": true,
+        "losses": true,
+        "grad_norms": true,
+        "signals": true,
+        "final_trainable": true,
+        "config_sha256": true,
+        "gpu_name": true,
+        "versions": true,
+        "complete": true,
+        "observed_gradients": true
+      },
+      "memory_fraction_saved": 0.46328483717219227,
+      "throughput_ratio": 0.05103292954335785
+    }
+  ],
+  "arms": [
+    {
+      "pair": 1,
+      "side": "stock",
+      "result": {
+        "num_steps": 16,
+        "measured_from_step": 6,
+        "step_times_s": [
+          1.8326357509940863,
+          0.3607414090074599,
+          0.3533068929100409,
+          0.3241515971021727,
+          0.3346699080429971,
+          0.3466755299596116,
+          0.32840461703017354,
+          0.34993850404862314,
+          0.3317491679918021,
+          0.3433643120806664,
+          0.3371493590530008,
+          0.3187207829905674,
+          0.3080591979669407,
+          0.30804315698333085,
+          0.32601393200457096,
+          0.32755779405124485
+        ],
+        "losses": [
+          0.29367050528526306,
+          0.24636755883693695,
+          0.2844530940055847,
+          0.19483965635299683,
+          0.321155309677124,
+          0.3679456114768982,
+          0.11697997152805328,
+          0.20812422037124634,
+          0.32624316215515137,
+          0.27665531635284424,
+          0.33420079946517944,
+          0.18508979678153992,
+          0.2769889235496521,
+          0.8001255393028259,
+          0.17599040269851685,
+          0.35389161109924316
+        ],
+        "grad_norms": [
+          0.203125,
+          0.1533203125,
+          0.435546875,
+          0.216796875,
+          0.34375,
+          0.232421875,
+          0.302734375,
+          0.166015625,
+          0.30078125,
+          0.1650390625,
+          1.328125,
+          0.369140625,
+          0.193359375,
+          18.25,
+          0.23828125,
+          0.3203125
+        ],
+        "tokens_per_step_list": [
+          861,
+          804,
+          961,
+          858,
+          885,
+          984,
+          974,
+          952,
+          994,
+          925,
+          986,
+          852,
+          892,
+          865,
+          856,
+          978
+        ],
+        "samples_per_step_list": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "steady_wall_s": 3.6256763541605324,
+        "steady_tokens": 10258,
+        "steady_samples": 11,
+        "cluster_tokens_per_second": 2829.265217847906,
+        "tokens_per_second_per_gpu": 2829.265217847906,
+        "cluster_samples_per_second": 3.0339166890550757,
+        "samples_per_second_per_gpu": 3.0339166890550757,
+        "peak_mem_allocated_gib": 81.7668719291687,
+        "peak_mem_reserved_gib": 82.33203125,
+        "time_to_first_step_s": 47.61310076713562,
+        "time_to_window_s": 48.98907017707825,
+        "world_size": 1,
+        "data_parallel_size": 1,
+        "batch_digests": {
+          "0": [
+            "4657acfa349ced0d",
+            "ec2e7266f9f2eb70",
+            "b7eacb97f19f1d28",
+            "c3a203a910c6e54a",
+            "28bdcbdc93811a32",
+            "281aad1017005df1",
+            "d4d2dd81a1fef55e",
+            "6acc7b1d8bee7af5",
+            "e0280626d85c53cf",
+            "59818befed30b53c",
+            "585d4256d41c5b8f",
+            "61177668b30cb818",
+            "90ba68c7b36288f5",
+            "8d01307f55594715",
+            "e2fc5f02f8d9b5b0",
+            "1065a8b30820a3f9"
+          ]
+        },
+        "layout_digests": {
+          "0": [
+            "afd12e5bd7092990",
+            "f827563a2b306ead",
+            "b8d95dffcd877c4b",
+            "9a774c66e8e20a6b",
+            "0470b73806c7917c",
+            "f2fe5fe6887c0e06",
+            "2909e388932a20e6",
+            "a258ac5eb78fc9e7",
+            "1c9702abb606c2da",
+            "d0f969ce5761fc6f",
+            "e6addddd0ef0e2df",
+            "f74d85008774a881",
+            "ee106362accf3f56",
+            "b36bdc920eae74fa",
+            "ec2cc5e0f77e8dc4",
+            "4c9486642c2fc29b"
+          ]
+        },
+        "stepped_parameters": {
+          "0": [
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192
+          ]
+        },
+        "parameter_steps": {
+          "0": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "signals": {
+          "distillation_loss": [
+            0.00716759217903018,
+            0.013026082888245583,
+            0.045205745846033096,
+            0.010527783073484898,
+            0.009214697405695915,
+            0.010259800590574741,
+            0.012068236246705055,
+            0.017344532534480095,
+            0.03819375857710838,
+            0.01641136407852173,
+            0.21634739637374878,
+            0.01184885110706091,
+            0.010483231395483017,
+            0.5444081425666809,
+            0.012841224670410156,
+            0.021591300144791603
+          ],
+          "sft_loss": [
+            1.1531792879104614,
+            0.9463919997215271,
+            1.002195119857788,
+            0.7477752566337585,
+            1.2569772005081177,
+            1.4410030841827393,
+            0.4317151606082916,
+            0.7804632782936096,
+            1.1903914213180542,
+            1.057387113571167,
+            0.6877609491348267,
+            0.7048126459121704,
+            1.0765060186386108,
+            1.5672776699066162,
+            0.6654379367828369,
+            1.3507925271987915
+          ]
+        },
+        "halo_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "gpu_name": "NVIDIA H200",
+        "script": "scripts/training/distillation/teacher_distill.py",
+        "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+        "final_trainable": {
+          "tensor_count": 192,
+          "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+        },
+        "lifetime_peak_allocated_bytes": 87796510208,
+        "lifetime_peak_reserved_bytes": 88403345408,
+        "wall_seconds": 57.39818809204735
+      }
+    },
+    {
+      "pair": 1,
+      "side": "candidate",
+      "result": {
+        "num_steps": 16,
+        "measured_from_step": 6,
+        "step_times_s": [
+          7.87098067405168,
+          6.558178639039397,
+          6.5464604230364785,
+          6.499270374071784,
+          6.670382065931335,
+          6.58586220711004,
+          6.506199087947607,
+          6.512862064992078,
+          6.529316859901883,
+          6.612336675985716,
+          6.40916489996016,
+          6.343259437941015,
+          6.366455593961291,
+          6.352139085996896,
+          6.379448723979294,
+          6.448775905999355
+        ],
+        "losses": [
+          0.29367050528526306,
+          0.24636755883693695,
+          0.2844530940055847,
+          0.19483965635299683,
+          0.321155309677124,
+          0.3679456114768982,
+          0.11697997152805328,
+          0.20812422037124634,
+          0.32624316215515137,
+          0.27665531635284424,
+          0.33420079946517944,
+          0.18508979678153992,
+          0.2769889235496521,
+          0.8001255393028259,
+          0.17599040269851685,
+          0.35389161109924316
+        ],
+        "grad_norms": [
+          0.203125,
+          0.1533203125,
+          0.435546875,
+          0.216796875,
+          0.34375,
+          0.232421875,
+          0.302734375,
+          0.166015625,
+          0.30078125,
+          0.1650390625,
+          1.328125,
+          0.369140625,
+          0.193359375,
+          18.25,
+          0.23828125,
+          0.3203125
+        ],
+        "tokens_per_step_list": [
+          861,
+          804,
+          961,
+          858,
+          885,
+          984,
+          974,
+          952,
+          994,
+          925,
+          986,
+          852,
+          892,
+          865,
+          856,
+          978
+        ],
+        "samples_per_step_list": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "steady_wall_s": 71.04582054377533,
+        "steady_tokens": 10258,
+        "steady_samples": 11,
+        "cluster_tokens_per_second": 144.38569252190518,
+        "tokens_per_second_per_gpu": 144.38569252190518,
+        "cluster_samples_per_second": 0.1548296566329652,
+        "samples_per_second_per_gpu": 0.1548296566329652,
+        "peak_mem_allocated_gib": 43.88551998138428,
+        "peak_mem_reserved_gib": 44.544921875,
+        "time_to_first_step_s": 121.94882869720459,
+        "time_to_window_s": 148.2262578010559,
+        "world_size": 1,
+        "data_parallel_size": 1,
+        "batch_digests": {
+          "0": [
+            "4657acfa349ced0d",
+            "ec2e7266f9f2eb70",
+            "b7eacb97f19f1d28",
+            "c3a203a910c6e54a",
+            "28bdcbdc93811a32",
+            "281aad1017005df1",
+            "d4d2dd81a1fef55e",
+            "6acc7b1d8bee7af5",
+            "e0280626d85c53cf",
+            "59818befed30b53c",
+            "585d4256d41c5b8f",
+            "61177668b30cb818",
+            "90ba68c7b36288f5",
+            "8d01307f55594715",
+            "e2fc5f02f8d9b5b0",
+            "1065a8b30820a3f9"
+          ]
+        },
+        "layout_digests": {
+          "0": [
+            "afd12e5bd7092990",
+            "f827563a2b306ead",
+            "b8d95dffcd877c4b",
+            "9a774c66e8e20a6b",
+            "0470b73806c7917c",
+            "f2fe5fe6887c0e06",
+            "2909e388932a20e6",
+            "a258ac5eb78fc9e7",
+            "1c9702abb606c2da",
+            "d0f969ce5761fc6f",
+            "e6addddd0ef0e2df",
+            "f74d85008774a881",
+            "ee106362accf3f56",
+            "b36bdc920eae74fa",
+            "ec2cc5e0f77e8dc4",
+            "4c9486642c2fc29b"
+          ]
+        },
+        "stepped_parameters": {
+          "0": [
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192
+          ]
+        },
+        "parameter_steps": {
+          "0": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "signals": {
+          "distillation_loss": [
+            0.00716759217903018,
+            0.013026082888245583,
+            0.045205745846033096,
+            0.010527783073484898,
+            0.009214697405695915,
+            0.010259800590574741,
+            0.012068236246705055,
+            0.017344532534480095,
+            0.03819375857710838,
+            0.01641136407852173,
+            0.21634739637374878,
+            0.01184885110706091,
+            0.010483231395483017,
+            0.5444081425666809,
+            0.012841224670410156,
+            0.021591300144791603
+          ],
+          "sft_loss": [
+            1.1531792879104614,
+            0.9463919997215271,
+            1.002195119857788,
+            0.7477752566337585,
+            1.2569772005081177,
+            1.4410030841827393,
+            0.4317151606082916,
+            0.7804632782936096,
+            1.1903914213180542,
+            1.057387113571167,
+            0.6877609491348267,
+            0.7048126459121704,
+            1.0765060186386108,
+            1.5672776699066162,
+            0.6654379367828369,
+            1.3507925271987915
+          ]
+        },
+        "halo_commit": "bf280c0f618c8ddc1635e78e24311a5a02277589",
+        "versions": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "transformers": "5.24.1",
+          "ngc_pytorch": "26.03"
+        },
+        "gpu_name": "NVIDIA H200",
+        "script": "scripts/training/distillation/teacher_distill.py",
+        "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+        "final_trainable": {
+          "tensor_count": 192,
+          "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+        },
+        "lifetime_peak_allocated_bytes": 47121718272,
+        "lifetime_peak_reserved_bytes": 47829745664,
+        "wall_seconds": 224.08341034897603
+      }
+    }
+  ],
+  "last_heartbeat": {
+    "stage": "1-candidate",
+    "elapsed_s": 210,
+    "last": " 88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 14/16 [01:32<00:12,  6.41s/it]\u001b[A"
+  },
+  "malformed": [],
+  "billing": {
+    "total_minutes": 15,
+    "cost_usd": 1.249995,
+    "completed_at": "2026-12-06T01:03:30.000Z"
+  }
+}

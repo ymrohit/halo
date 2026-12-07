@@ -1,6 +1,7 @@
 """Pack exact BF16 XOR patches from two safetensors files or differently sharded indexed directories."""
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
@@ -8,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 import zlib
 
 import numpy as np
@@ -165,7 +167,82 @@ def lock_destination(path):
             lock.unlink()
 
 
-def pack(base, teacher, directory, *, stripe_bytes=1 << 20):
+def encode_to_file(name, left, right, stripe_bytes, staging, filename):
+    fragment = staging / filename
+    with fragment.open("xb") as stream:
+        record = encode(left[name], right[name], stream, stripe_bytes, staging)
+    return record, fragment
+
+
+def encode_all(left, right, stripe_bytes, staging, workers):
+    # Start large tensors first to reduce the tail on large expert checkpoints.
+    names = sorted(left, key=lambda name: (-left[name].size, name))
+    queue = iter(enumerate(names))
+    records = {}
+    completed_bytes = 0
+    total_bytes = sum(tensor.size for tensor in left.values())
+    started = time.monotonic()
+    next_report = started + 30
+
+    def report():
+        print(
+            "PACK_PROGRESS "
+            + json.dumps(
+                {
+                    "finished": len(records),
+                    "tensors": len(names),
+                    "workers": workers,
+                    "finished_input_bytes_per_checkpoint": completed_bytes,
+                    "total_input_bytes_per_checkpoint": total_bytes,
+                    "wall_seconds": round(time.monotonic() - started, 1),
+                }
+            ),
+            flush=True,
+        )
+
+    report()
+    pending = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        try:
+            while len(records) < len(names):
+                while len(pending) < workers:
+                    item = next(queue, None)
+                    if item is None:
+                        break
+                    i, name = item
+                    task = pool.submit(
+                        encode_to_file,
+                        name,
+                        left,
+                        right,
+                        stripe_bytes,
+                        staging,
+                        f"{i:06}.part",
+                    )
+                    pending[task] = name
+                done, _ = wait(
+                    pending,
+                    timeout=max(0, next_report - time.monotonic()),
+                    return_when=FIRST_COMPLETED,
+                )
+                for task in done:
+                    name = pending.pop(task)
+                    records[name] = task.result()
+                    completed_bytes += left[name].size
+                if time.monotonic() >= next_report:
+                    report()
+                    next_report = time.monotonic() + 30
+        except BaseException:
+            for task in pending:
+                task.cancel()
+            raise
+    report()
+    return records
+
+
+def pack(base, teacher, directory, *, stripe_bytes=1 << 20, workers=6):
+    if not 1 <= workers <= 6:
+        raise ValueError("workers must be between one and six")
     directory = Path(directory)
     if not 1 <= stripe_bytes <= 16 << 20:
         raise ValueError("stripe_bytes must be between 1 byte and 16 MiB")
@@ -186,11 +263,22 @@ def pack(base, teacher, directory, *, stripe_bytes=1 << 20):
             raise FileExistsError(directory)
         dest = Path(parent) / "bundle"
         dest.mkdir()
-        with (dest / "patches.bin").open("wb") as out:
-            tensors = {
-                k: encode(left[k], right[k], out, stripe_bytes, dest)
-                for k in sorted(left)
-            }
+        parts = encode_all(left, right, stripe_bytes, Path(parent), workers)
+        tensors = {}
+        with (dest / "patches.bin").open("xb") as out:
+            for name in sorted(parts):
+                rec, fragment = parts[name]
+                if rec["changed_bytes"]:
+                    if fragment.stat().st_size != rec["length"]:
+                        raise ValueError(
+                            f"Encoded fragment has unexpected length: {name}"
+                        )
+                    rec["offset"] = out.tell()
+                    with fragment.open("rb") as source:
+                        while block := source.read(stripe_bytes):
+                            out.write(block)
+                fragment.unlink()
+                tensors[name] = rec
         (dest / "manifest.json").write_text(
             json.dumps(
                 {"format": "halo-gptoss-xor-v1", "tensors": tensors}, sort_keys=True
@@ -205,5 +293,6 @@ if __name__ == "__main__":
     for name in ("base", "teacher", "bundle"):
         p.add_argument(name, type=Path)
     p.add_argument("--stripe-bytes", type=int, default=1 << 20)
+    p.add_argument("--workers", type=int, choices=range(1, 7), default=6)
     a = p.parse_args()
-    pack(a.base, a.teacher, a.bundle, stripe_bytes=a.stripe_bytes)
+    pack(a.base, a.teacher, a.bundle, stripe_bytes=a.stripe_bytes, workers=a.workers)

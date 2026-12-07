@@ -1,0 +1,94 @@
+{
+  "disk_pilot": {
+    "job": "6b14b1295f905d98005dba91",
+    "pairs": 1,
+    "updates_per_arm": 16,
+    "all_paired_workload_and_numerical_checks": true,
+    "arms": {
+      "stock": {
+        "peak_allocated_gib_median": 81.7668719291687,
+        "peak_reserved_gib_median": 82.33203125,
+        "steady_tokens_per_second_median": 2829.265217847906,
+        "process_wall_seconds_median": 57.39818809204735,
+        "first_update_seconds_median": 47.61310076713562
+      },
+      "candidate": {
+        "peak_allocated_gib_median": 43.88551998138428,
+        "peak_reserved_gib_median": 44.544921875,
+        "steady_tokens_per_second_median": 144.38569252190518,
+        "process_wall_seconds_median": 224.08341034897603,
+        "first_update_seconds_median": 121.94882869720459
+      }
+    },
+    "paired_steady_throughput_ratio_median": 0.05103292954335785,
+    "paired_steady_throughput_ratio_range": [
+      0.05103292954335785,
+      0.05103292954335785
+    ],
+    "memory_reduction_fraction_median": 0.46328483717219227,
+    "wall_ratio_of_medians": 3.9040154018385,
+    "one_time_preparation_seconds": 514.5745336209657,
+    "data_sha256": "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629",
+    "model_revisions": [
+      [
+        "unsloth/gpt-oss-20b-BF16",
+        "cc89b3e7fd423253264883a80a4fa5abc619649f"
+      ],
+      [
+        "unsloth/gpt-oss-safeguard-20b-BF16",
+        "14a933ebf082b8921d1852a1763e66f9f2ea4aa1"
+      ]
+    ],
+    "tokens_per_16_updates": 14627,
+    "billed_minutes": 15,
+    "charge_usd": 1.249995,
+    "common_final_adapter_sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+  },
+  "device": {
+    "job": "6b14b40b5f905d98005dc4ae",
+    "pairs": 3,
+    "updates_per_arm": 48,
+    "all_paired_workload_and_numerical_checks": true,
+    "arms": {
+      "stock": {
+        "peak_allocated_gib_median": 81.7668719291687,
+        "peak_reserved_gib_median": 82.33203125,
+        "steady_tokens_per_second_median": 2821.79669363313,
+        "process_wall_seconds_median": 53.8499817990014,
+        "first_update_seconds_median": 42.78079319000244
+      },
+      "candidate": {
+        "peak_allocated_gib_median": 44.81807088851929,
+        "peak_reserved_gib_median": 45.40625,
+        "steady_tokens_per_second_median": 2661.8381604002034,
+        "process_wall_seconds_median": 137.78955342900008,
+        "first_update_seconds_median": 127.72456526756287
+      }
+    },
+    "paired_steady_throughput_ratio_median": 0.9467685919392403,
+    "paired_steady_throughput_ratio_range": [
+      0.937009236532798,
+      1.0846894462952243
+    ],
+    "memory_reduction_fraction_median": 0.4518798404402292,
+    "wall_ratio_of_medians": 2.55876694523888,
+    "one_time_preparation_seconds": 139.54998579099993,
+    "data_sha256": "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629",
+    "model_revisions": [
+      [
+        "unsloth/gpt-oss-20b-BF16",
+        "cc89b3e7fd423253264883a80a4fa5abc619649f"
+      ],
+      [
+        "unsloth/gpt-oss-safeguard-20b-BF16",
+        "14a933ebf082b8921d1852a1763e66f9f2ea4aa1"
+      ]
+    ],
+    "tokens_per_16_updates": 14627,
+    "billed_minutes": 13,
+    "charge_usd": 1.083329,
+    "common_final_adapter_sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+  },
+  "total_compute_minutes": 28,
+  "total_compute_usd": 2.333324
+}

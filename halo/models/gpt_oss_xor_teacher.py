@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import zlib
 
@@ -49,6 +50,10 @@ class FrozenXorGroups:
         self.model = model
         self.entries = manifest["tensors"]
         self.stream = path / "patches.bin"
+        self.patch_storage = os.environ.get("HALO_GPT_OSS_TEACHER_PATCH_STORAGE", "disk")
+        if self.patch_storage not in ("disk", "device"):
+            raise ValueError("Teacher patch storage must be disk or device")
+        self.device_patches = {}
         self.pinned_names = set()
         self.pinned_bytes = 0
         self.slots = {}
@@ -80,6 +85,10 @@ class FrozenXorGroups:
         if self.active or set(actual)!=set(self.entries) or set(actual)!=set(self.slots):
             raise ValueError("Student and teacher must have matching canonical parameter names")
         self.pinned_bytes = 0
+        self.device_patches.clear()
+        if train_prepared and self.patch_storage == "device":
+            from halo.models.device_restore import DeviceXor, warm_sparse
+            warm_sparse(next(iter(actual.values())).device)
         for k,p in actual.items():
             r=self.entries[k]
             if train_prepared and p.requires_grad:
@@ -98,6 +107,8 @@ class FrozenXorGroups:
                     raise ValueError(f"Reconstructed teacher output projection differs for {k}")
                 shell._parameters[leaf] = recovered
                 self.pinned_bytes += recovered.numel() * recovered.element_size()
+            elif train_prepared and self.patch_storage == "device" and r["changed_bytes"]:
+                self.device_patches[k] = DeviceXor.load(self.stream, r, alias)
 
     def before(self, group, names):
         def load(module,args):
@@ -107,7 +118,10 @@ class FrozenXorGroups:
             total=0
             for k in names:
                 shell,leaf=self.slots[k]
-                recovered=_restore(self.aliases[k],self.entries[k],self.stream)
+                if self.patch_storage == "device":
+                    recovered = self.device_patches[k].materialize(self.aliases[k])
+                else:
+                    recovered = _restore(self.aliases[k], self.entries[k], self.stream)
                 shell._parameters[leaf]=recovered
                 total+=recovered.numel()*recovered.element_size()
             self.restored_calls+=1

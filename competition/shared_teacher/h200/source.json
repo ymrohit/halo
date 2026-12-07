@@ -1,0 +1,18 @@
+{
+  "stock": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "payload_sha256": "057cb6e1e4ad6f66c92c45f1b31387fe30cedeece396b19802a34293a3b870e9",
+  "source_hashes": {
+    "candidate/halo/configs/distillation.py": "8f7f02e9df77f1a22865f607ee7fac6d448401247a4f784a4d2d18dc67b9487c",
+    "candidate/halo/models/gpt_oss_xor_teacher.py": "4d9361dc3a17735be9c38bc5201580e0e8061bbba0ff45062a73870853e57fb8",
+    "candidate/halo/trainers/distillation/teacher_distillation.py": "31143f32861713ef64eb47609efc5de24afb9096a9991f1a8cffdae022ec05b4",
+    "candidate/scripts/training/distillation/teacher_distill.py": "54fa84b030d9e70a16f68d42adbafa2701aa2a6d5258cb5816f0b53b64e9d91e",
+    "candidate/competition/shared_teacher/model-pair/eligible_prepare.py": "066035220d138f96d9f059e1e08e3aa9f49f31c1cbcb0a4a96bbf02d075a0bba",
+    "candidate/competition/shared_teacher/model-pair/halo/pack.py": "2a71a6af9254a0e12c98f45cd2ba68911b195be7750f63e4ac090220a2b003a4",
+    "harness/observe.py": "8f51327389523724e04058cf0dd49102c338be20636c4ca01a3508cd1ef0c0f8",
+    "harness/worker.py": "3f56db43d02e6070c7e1ed6702aaa35353690e9d8802d825e166afeee2e90435",
+    "candidate/halo/models/device_restore.py": "874f5c3b1ff78ee2920d0f3342e1f7a6b63eb97ce12fa7abe2717514113d9699"
+  },
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "patch_storage": "device",
+  "job_id": "6b14b40b5f905d98005dc4ae"
+}

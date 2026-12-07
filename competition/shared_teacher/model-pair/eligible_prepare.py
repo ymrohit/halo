@@ -6,8 +6,8 @@ import sys
 import hashlib
 import json
 
-from datasets import load_dataset
-from huggingface_hub import snapshot_download
+import pyarrow.parquet as pq
+from huggingface_hub import HfFileSystem, snapshot_download
 from transformers import AutoTokenizer
 import yaml
 
@@ -20,6 +20,18 @@ PEER = (
     "14a933ebf082b8921d1852a1763e66f9f2ea4aa1",
 )
 DATA = ("HuggingFaceH4/ultrachat_200k", "8049631c405ae6576f93f445c6b8166f76f5505a")
+
+
+DATA_FILE = "data/train_sft-00000-of-00003-a3ecf92756993583.parquet"
+DATA_SHA256 = "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629"
+
+
+def messages_from_first_shard():
+    source = f"datasets/{DATA[0]}@{DATA[1]}/{DATA_FILE}"
+    with HfFileSystem().open(source, "rb", block_size=4 << 20) as handle:
+        with pq.ParquetFile(handle, pre_buffer=False) as parquet:
+            for batch in parquet.iter_batches(batch_size=32, columns=["messages"], use_threads=False):
+                yield from batch.column(0).to_pylist()
 
 
 def main(repo, root):
@@ -40,7 +52,7 @@ def main(repo, root):
                 repo_id=name,
                 revision=sha,
                 allow_patterns=assets,
-                cache_dir=root / "hub",
+                local_dir=root / "models" / name.split("/")[-1],
             )
         )
         for name, sha in (BASE, PEER)
@@ -50,22 +62,14 @@ def main(repo, root):
     ]
     if tokenizers[0].get_vocab() != tokenizers[1].get_vocab():
         raise ValueError("Teacher and student token mappings differ")
-    dataset = load_dataset(
-        DATA[0],
-        revision=DATA[1],
-        split="train_sft",
-        streaming=True,
-        cache_dir=str(root / "data-cache"),
-    )
     template = (repo / "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja").read_text()
     data = root / "ultrachat-32.jsonl"
     rows = []
     with data.open("w") as f:
-        for i, row in enumerate(dataset):
-            messages = row["messages"]
+        for i, messages in enumerate(messages_from_first_shard()):
             n = len(
                 tokenizers[0].apply_chat_template(
-                    messages, chat_template=template, tokenize=True
+                    messages, chat_template=template, tokenize=True, return_dict=False
                 )
             )
             if 768 <= n <= 1000:
@@ -91,6 +95,8 @@ def main(repo, root):
         "student": BASE,
         "teacher": PEER,
     }
+    if provenance["sha256"] != DATA_SHA256:
+        raise ValueError("Selected rows do not match the pinned benchmark examples")
     (root / "inputs.json").write_text(json.dumps(provenance, indent=2) + "\n")
     cfg = dict(
         model_name_or_path=str(paths[0]),
