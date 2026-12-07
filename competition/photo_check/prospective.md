@@ -1,6 +1,6 @@
 # Replaying the prospective photographic warning test
 
-The base and tuned models saw the original VizWiz images and questions. The experiment used 4,863 candidates in two previously unused ranges. Before either model scored them, we fixed the 4,267 eligible cases, the alert budget by panel and the measurement. A separate check retrieved all candidate annotations again and verified every ground-truth bit. [Frozen protocol](evidence/prospective-protocol.md) · [Input and result checksums](evidence/prospective-provenance.json)
+The base and tuned models saw the original VizWiz images and questions. The experiment used 4,863 candidates in two previously unused ranges. Before either model scored them, I fixed the 4,267 eligible cases, the alert budget by panel and the measurement. A separate check retrieved all candidate annotations again and verified every ground-truth bit. [Frozen protocol](evidence/prospective-protocol.md) · [Input and result checksums](evidence/prospective-provenance.json)
 
 ## Recalculate the outcome on CPU
 
