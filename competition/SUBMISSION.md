@@ -12,6 +12,8 @@ Lightning’s Mamba layers share state coefficients across groups of heads. Halo
 
 **5.00 → 5.51 trained completions/s/GPU**, a **10.20% throughput increase**. The complete row has one point, an eight-GPU H200 node at eight-way expert parallelism, batch eight per rank, a 512-token prompt cap and a 6,144-token completion cap. Stock and candidate trained 100 optimizer steps per launch, seed 42, with three interleaved measured repeats per side. The judge verified that batch digests and loss checks passed on every repeat. [Organizer report](nemotron-grpo/report.txt) · [Machine-readable result](nemotron-grpo/result.json)
 
+At seed 137, a separate 120-update stability test measured **10.05% and 10.36% higher throughput** against two stock runs on the same batches. At update 82 the relative distance between sampled signed weight updates was 1.035 against first stock and 0.945 against second stock. The two stock runs differed by 1.018 on that measure. [Fresh-seed results, scope and replay](nemotron-grpo/stability/README.md)
+
 ## Reproduce
 
 ```bash

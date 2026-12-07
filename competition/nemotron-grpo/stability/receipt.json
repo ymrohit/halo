@@ -1,0 +1,44 @@
+{
+  "stock": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "candidate": "e61da052ffdee2c8f698fd8c9acf47a7d73e32b3",
+  "seed": 137,
+  "data_seed": 137,
+  "updates": 120,
+  "model": {
+    "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+  },
+  "dataset": {
+    "id": "openbmb/UltraFeedback",
+    "config": null,
+    "split": "train",
+    "revision": "40b436560ca83a8dba36114c22ab3c66e43f6d5e",
+    "file": "ultrachat.jsonl",
+    "groups": 2048,
+    "sha256": "41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5"
+  },
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "hardware": "8 x NVIDIA H200 (143771 MiB each), single NVLink node",
+  "driver": "580.196.07",
+  "order": [
+    "stock",
+    "candidate",
+    "stock_repeat"
+  ],
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1",
+    "ngc_pytorch": "26.03"
+  },
+  "max_grad_norm": 1.0,
+  "billed_minutes": 15,
+  "cost_usd": 10.000005,
+  "records_sha256": "060154fc0ca7d6cc5209d3029e3773e701cf291f687ae3dc5ce4454e0dc4a6a7",
+  "measured_sources": {
+    "infra.py": "3f56db43d02e6070c7e1ed6702aaa35353690e9d8802d825e166afeee2e90435",
+    "observe.py": "10f841a943fc262f372006e0c73bfbed82a64cd0454ad4a9cc1a7c9efe2cd411",
+    "transport.py": "78460fb1642ec175c67b7636e052893ca4c80c4a30269cc377d3b01c2d101298",
+    "worker.py": "3d5660cf881dccc43c79081d2df03608556c8e2d3d5c3b2e11121ae6c292a753"
+  }
+}
