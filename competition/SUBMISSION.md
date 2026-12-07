@@ -1,21 +1,22 @@
-# One weight bank for GPT-OSS and its frozen Safeguard teacher
+# Keeping two GPT-OSS models on one GPU
 
-Private nominee for `opt-gpt-oss / other`. Intended public branch: `halo-gpt-oss-shared-teacher`. Team lead: @ymrohit. Final review is off.
+White Circle Halo Competition | OpenAI optimization (`opt-gpt-oss`, custom memory benchmark)
 
-The device-patch implementation reduced median peak allocated GPU memory by 45.2% on one H200. The student trains attention adapters over an immutable BF16 base. A separately trained Safeguard teacher reconstructs one layer at a time from compact patches on the GPU and keeps its output head for chunked KL backward. Stock Halo keeps both models resident. Every recorded loss, gradient norm, batch digest, distillation signal, and final adapter hash matched within all three fresh-process pairs. [Method](shared_teacher/h200/README.md) · [Verified H200 results](shared_teacher/h200/results/summary.json)
+Team lead: @ymrohit | Public submission branch: `halo-gpt-oss-shared-teacher`
 
-| Run, stock / candidate | Peak allocated (GiB) | Steady tokens/s/GPU | Full 16-update process (s) |
-| --- | ---: | ---: | ---: |
-| GPU-resident patches, three pairs | 81.77 / 44.82 | 2,821.8 / 2,661.8 | 53.8 / 137.8 |
-| Disk-decompressed patches, one pair | 81.77 / 43.89 | 2,829.3 / 144.4 | 57.4 / 224.1 |
+We wanted `openai/gpt-oss-20b` to learn from a different model, `openai/gpt-oss-safeguard-20b`. Stock Halo loads both in full. Our student trains attention adapters on a frozen base. We share those base weights with the teacher, keep the exact differences on the GPU and reconstruct each Safeguard layer when the teacher needs it. The teacher keeps its own output head. [How it works and what we reused](writeup.md)
 
-The device result reports medians. Paired steady throughput was 5.3% slower than stock, and the median 16-update process took 2.56× as long. Cold preparation took 139.5 s before the training processes. The earlier disk prototype inflated and uploaded patches each forward. We stopped it after the first complete pair. Both variants used the same cohort and final adapter. For 16 fixed batches, the exact compact cache used 43.89 GiB and took 41.32 s to train plus 24.35 s for construction. Our replay obtained its inputs from a 54.96 s stock run. For a new student-generated prefix the live patch returned all 201,088 BF16 teacher logits in 67.4 ms. The cache missed and its cold teacher-swap fallback took 65.12 s. [Full-size cache controls](shared_teacher/h200/cache-control/README.md) · [Device receipts](shared_teacher/h200/results/result-6b14b40b5f905d98005dc4ae.json) · [Disk pilot](shared_teacher/h200/results/result-6b14b1295f905d98005dba91.json)
+On one H200, peak CUDA allocation fell **45.2%, from 81.77 to 44.82 GiB**. We ran three paired comparisons, each with 16 native Halo distillation updates on the same UltraChat inputs. Every recorded batch, loss, gradient norm and distillation signal matched. The trained adapters matched byte for byte. The saving has a cost. Median paired warm throughput fell **5.3%**, and a fresh 16-update process took **137.8 seconds** compared with **53.8 seconds** on stock. [Primary results](shared_teacher/h200/results/summary.json)
 
-Run the manifest command from each checkout in the organizer Hopper image. The workload uses 16 native distillation updates, seed 42, rank-four q/k/v/o LoRA, a fixed cohort of 32 UltraChat conversations, batch one and chunked full-vocabulary KL. The pinned Unsloth BF16 mirrors of OpenAI's assistant and Safeguard releases and cohort hash are documented in the replay. [Reproduction](shared_teacher/h200/README.md) · [Manifest](submission.yaml)
+We also tested the obvious alternative. If the batches are known up front, caching the teacher's hidden vectors was faster and used slightly less memory. After training, we let the student pick one new token. The warm teacher scored that unseen prefix in 67.4 ms. This test covered one new prefix on an H200 under a software memory cap. [Cache and live-prefix comparisons](shared_teacher/h200/cache-control/README.md)
 
-## Platforms used
+## Reproduce
 
-Hugging Face Jobs billed 28 H200 minutes ($2.333324) across the three-pair experiment and disk pilot, plus 15 minutes ($1.249995) across the two supplemental attempts. Total cost was $3.583319. Hugging Face Hub supplied the models and UltraChat. The trainer builds on Halo and Transformers. ZipLLM/BitX and DeltaZip are prior work on model deltas. [Supporting evidence and prior work](shared_teacher/model-pair/README.md)
+In the organizer's Hopper 1.3.0 image on one H200, run this command from each checkout. Point it at the same copy of the entry's replay kit and give it scratch space for both model downloads. The manifest includes the self-contained version and checksum. Hugging Face Jobs hosted the comparisons. [Manifest](submission.yaml) · [Replay and pinned models](shared_teacher/h200/README.md)
+
+```bash
+python /path/to/entry/competition/shared_teacher/h200/replay.pyz
+```
 
 ## Acknowledgment
 

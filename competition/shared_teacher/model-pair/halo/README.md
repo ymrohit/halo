@@ -14,7 +14,7 @@ The tiny fixture uses two transformer blocks, sliding and full attention with no
 | Final adapter bytes | 13,296 | 13,296 |
 | PyTorch allocator peak in the observed training process | 21,288,448 bytes | 20,940,288 bytes |
 | Teacher parameters sharing student storage after each forward | Separate model | 37 of 37 |
-| Largest set of reconstructed target weights simultaneously held by a decoder-group hook | — | 286,680 bytes |
+| Largest set of reconstructed target weights simultaneously held by a decoder-group hook | Not applicable | 286,680 bytes |
 
 The difference in measured allocator peaks was 348,160 bytes. The per-group weight count omits temporary decoding, indexing and kernel buffers. Both local timings included diagnostic hooks; the shared GPU also had other work. These runs establish numerical and integration behavior. They do not establish a throughput gain or eligible-hardware performance.
 
@@ -36,7 +36,7 @@ Five full tensors totaling 2,961,792 bytes came from the released GPT-OSS 20B an
 
 The tested paths require single-rank GPT-OSS, an immutable BF16 LoRA base, eager attention and fixed sinks. The public checkpoints also contain native packed MXFP4 expert tensors: the BF16 importer explicitly rejects that mixed layout. The full-model runtime path for quantized experts and a complete 20B Halo training result are separate work. Runtime reconstruction and validation can still allocate or copy a *whole tensor* in CPU memory. A changed projection may allocate the whole output head on device for one call, in addition to the logits; per-block sharing does not eliminate that peak. The original full-logit patch refuses chunked loss. The separately verified chunked extension pins one independent dense teacher output head across the training run.
 
-The full-checkpoint evidence needed next is an eligible, same-command training measurement with distinct teacher targets, complete quantized-weight handling and three repetitions on the official image. Cached bytes, recurrent materialization cost, wall time and peak allocated memory should be measured separately. The stock and patched tiny ordinary trainer did require CUDA; two earlier CPU attempts stopped at Halo’s NCCL initialization and CUDA model loader.
+We subsequently ran three full-size BF16 comparisons in Halo's official H200 image with distinct teacher targets. [H200 receipts](../../h200/README.md) Cached bytes, recurrent materialization cost, wall time and peak allocated memory should be measured separately. The stock and patched tiny ordinary trainer did require CUDA; two earlier CPU attempts stopped at Halo’s NCCL initialization and CUDA model loader.
 
 ## Native chunked KL and the cost of the teacher head
 

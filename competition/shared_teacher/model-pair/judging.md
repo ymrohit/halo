@@ -1,6 +1,6 @@
 # GPT-OSS shared teacher: what would count in judging?
 
-**Reserve the idea. Keep the measured OpenAI nomination.** The local full-weight test establishes numerical correctness and a 24 GB use case. It compares reversible swaps to repeated host reloads. H200 has room to keep both checkpoints resident and fixed-prompt distillation can precompute a frozen teacher. Neither stronger alternative has a measured end-to-end comparison. [Full 4090 receipt](full-device.json) · [Native miniature Halo receipt](halo/native-result.json)
+**Original design review, written before the H200 experiments.** The completed [stock comparison](../h200/results/summary.json) and [fixed-cache and changed-prefix tests](../h200/cache-control/README.md) report what happened after this review. The local full-weight test establishes numerical correctness and a 24 GB use case. It compares reversible swaps to repeated host reloads. H200 has room to keep both checkpoints resident and fixed-prompt distillation can precompute a frozen teacher. Neither stronger alternative has a measured end-to-end comparison. [Full 4090 receipt](full-device.json) · [Native miniature Halo receipt](halo/native-result.json)
 
 ## Which weights fit?
 
