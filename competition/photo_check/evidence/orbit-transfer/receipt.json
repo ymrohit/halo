@@ -1,0 +1,25 @@
+{
+  "job": "6b15f3515f905d98006358a0",
+  "stage": "COMPLETED",
+  "durations": {
+    "scheduling_secs": 6,
+    "running_secs": 89,
+    "total_secs": 96
+  },
+  "hardware": {
+    "frames": 308,
+    "gpu": "NVIDIA H200",
+    "torch": "2.11.0+cu130",
+    "seconds": 82.69036649900227,
+    "max_allocated_gib": 48.364949226379395
+  },
+  "checked": "2026-12-06T23:46:14.439800+00:00",
+  "billing": {
+    "jobId": "6b15f3515f905d98006358a0",
+    "hardwareFlavor": "h200",
+    "totalMinutes": 2,
+    "totalCostMicroUsd": 166666,
+    "startedAt": "2026-12-06T23:44:24.000Z",
+    "completedAt": "2026-12-06T23:45:50.000Z"
+  }
+}

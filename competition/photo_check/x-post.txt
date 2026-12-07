@@ -1,0 +1,1 @@
+A blurry photo can still answer a question. We trained Gemma to decide when to ask for another shot. On 4,267 VizWiz photos, both models got 848 alerts. Correct warnings rose from 253 to 518. Interruptions on answerable questions fell from 362 to 203. {{WRITEUP_URL}}
