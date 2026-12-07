@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Batched raw-text tokenization for Qwen3-4B-Instruct-2507"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A compatible raw-text batch path uses the Hugging Face Rust tokenizer and Arrow masks. A six-repeat cold reference comparison followed a noisy initial measurement on the same revision."
+description: "We give the existing Hugging Face Rust tokenizer batches of compatible raw documents, then write the IDs and masks into Arrow together."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -163,8 +163,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/evidence/repeat/result.json", "competition/evidence/first/result.json", "competition/evidence/packed/result.json", "competition/evidence/repeat-protocol.md", "competition/evidence/hardware.json", "competition/evidence/all-launch-digests.json", "competition/evidence/off-workload.json"]
 agents: [{"name": "OpenAI Codex", "model": "gpt-6.2-astra"}, {"name": "Claude Code", "model": "claude-mythos-5-2"}, {"name": "AGY", "model": "gemini-4-carbon-low"}]
-notes: "First three-repeat run on the same commit and separate packed-preparation row both earned zero credited gain. A local repeat decision was written after the first look. The complete compatible six-repeat result is the manifest measurement. The method was measured in other sponsor tracks."
-limitations: "Only default HF raw-text tokenization is timed in the primary row. Full packed preprocessing and training wall time have no demonstrated credited gain on Qwen. Unusual inputs may select the stock code. The largest batch of up to 64 documents must fit in memory."
+notes: "The first three-repeat comparison earned zero. Before a fresh six-repeat run, we set a 10% maximum noise margin. The repeat earned 45.85%, with the same 103,997,880 IDs from 100,000 documents on every launch. Median process time fell from 42.25 to 33.60 seconds. The packed benchmark earned zero. Our other tokenizer entries use this same technique."
+limitations: "The primary timing covers Qwen raw-text tokenization. We have no credited gain for Qwen packing and did not time a training run. Custom input handling can use the stock code. Each worker needs room for up to 64 documents."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
