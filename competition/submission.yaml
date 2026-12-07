@@ -115,7 +115,7 @@ optimization:
   dataset: "HuggingFaceH4/ultrachat_200k"
   subset: "train_sft; first 32 examples of 768 to 1,000 tokens in the pinned first parquet shard"
   dataset_reason: "Teacher distillation uses supervised chat completions. The measured prompts fix the student and teacher token positions for a paired full-distribution loss comparison."
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
+  post: "https://x.com/YMRohit/status/2129967002097680641"          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
 # ------------------------------------------------------------------------------------------------------------
