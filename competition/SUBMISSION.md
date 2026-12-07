@@ -1,42 +1,22 @@
-# Batched raw-text tokenization for Mistral Small 4
+# Getting Mistral to its first training step sooner
 
-## Track
+`opt-mistral` · Tokenization · `mistralai/Mistral-Small-4-119B-2603`
+Team lead: @ymrohit · Public fork branch: `halo-mistral-tokenization`
 
-- Track and category: `opt-mistral`, tokenization
-- Model: `mistralai/Mistral-Small-4-119B-2603`
-- Reference row: `mistral-small-4-tokenization-cpu16`
-- Best-use tracks: none
-- Team lead: @ymrohit
-- Intended branch of the public fork: `halo-mistral-tokenization`
+Before a training run takes a step, Halo has to turn the input documents into tokens. We found it was calling the tokenizer once per document, building masks as Python lists and reading the results again to remove empty rows. We batched the calls and built the token and mask columns together. The same batching idea runs in our Qwen, Gemma and Meta entries. For Mistral we added a limit on the number of characters in a batch so long documents use less memory.
 
-## What changed and why
+On the official `mistral-small-4-tokenization-cpu16` workload, throughput rose from **4.77 million to 7.45 million tokens/s** on an RTX PRO 6000 host with 16 pinned CPUs. On a second host with an H200 the gain was **52.88%**. Both comparisons used three timed launches per side. The tokens matched stock on every launch. [RTX PRO 6000 result](writeup/evidence/tokenization.json) · [H200 result](writeup/evidence/h200-tokenization.json)
 
-Halo used to encode raw documents individually, construct attention masks as Python lists and reread the output to find rejected rows. Eligible raw-text datasets now use batched Rust encoding and build the Arrow token and mask arrays in one pass. Large batches are split at document boundaries to limit memory. Dataset formats, existing output columns and customized tokenizers keep their original behavior through the stock path.
+Did that buy us any training time? On a smaller pretrained Ministral 3B model, we timed 100,000 raw documents through one optimizer update. The median fell from **59.32 to 52.96 seconds** across three pairs. All six launches agreed on prepared data, loss and the updated adapter matrix we sampled. We measured the first step only. [Training measurements](writeup/evidence/training-start.json) · [Full writeup and sources](writeup/index.html)
 
-## Result
+## Reproduce the tokenizer result
 
-On one RTX 6000 PRO machine with 16 pinned CPUs, stock Halo processed **4,769,011.1 text-tokens/s** and the candidate processed **7,451,840.3 text-tokens/s**. The whole sample was the row’s only point. The kit measured three cold launches per side after one discarded warm-up per side. Preparation is deterministic. All input, batch-digest, cold-launch and whole-launch checks passed. In the separate packing benchmark, throughput increased from 4,322.3 to 6,598.0 input rows/s. [Tokenizer evidence](writeup/evidence/tokenization.json) · [Packing evidence](writeup/evidence/packed-preparation.json)
-
-The same official tokenizer comparison on a second host (H200, 16 pinned CPUs) gained 52.88%, with all output checks passing. [H200 replication](writeup/evidence/h200-tokenization.json)
-
-A separate H200 test timed raw documents through one optimizer update on pretrained Ministral 3B. Median elapsed time fell from 59.32 s to 52.96 s across three alternating pairs. All six runs matched on prepared data, step-one loss and the observed adapter matrix after its update. [Measurements](writeup/evidence/training-start.json) · [Training replay](mistral/training_start/README.md)
-
-## How to reproduce
-
-Run this on an RTX PRO 6000 in the official Blackwell 1.3.0 image from each clean checkout with its own empty scratch root and Hub cache. Allow **2 minutes per invocation**. Four measured invocations, including downloads, took 74.34 s and 71.55 s on stock, and 60.36 s and 60.99 s on the candidate. [Cold replay](writeup/evidence/judge-replay.json)
+From each clean checkout in the official Blackwell 1.3.0 image, use a fresh scratch root and Hub cache. Allow two minutes for the cold command. [Cold replay](writeup/evidence/judge-replay.json)
 
 ```sh
 python scripts/benchmarks/reference/compare.py measure mistral-small-4-tokenization-cpu16
 ```
 
-## What it builds on
-
-White Circle Halo, Mistral Small 4, FineWeb-Edu, Hugging Face Tokenizers and Datasets, NumPy, and Apache Arrow. Source links and the full reproduction procedure are in the [writeup](writeup/index.html).
-
-## Limits
-
-The measured gain is for raw-text preparation. Specialized dataset or tokenizer behavior can select the stock implementation, and the longest document must fit in memory.
-
 ## Acknowledgment
 
-- Rules read and accepted by: @ymrohit, 2026-12-03
+Rules read and accepted by @ymrohit on 2026-12-03.
