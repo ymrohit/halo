@@ -1,0 +1,1907 @@
+{
+  "6b15f71d5f905d98006365a2": {
+    "status": {
+      "stage": "ERROR",
+      "message": "Job failed with exit code: 1. Reason: Error"
+    },
+    "durations": {
+      "scheduling_secs": 5,
+      "running_secs": 256,
+      "total_secs": 261
+    },
+    "billing": {
+      "total_minutes": 5,
+      "cost_usd": 0.416665,
+      "completed_at": "2026-12-07T00:04:48.000Z"
+    },
+    "archive_sha256": "d628385999976e710d1b5af9844bd33ca5afe7e9cbeec54cb3676c27f2e7b019",
+    "raw_result_sha256": "85260c5e0592b710fcac138be3ff318c0e075741ab3205fd3d25747dd619fc05",
+    "worker_log_gzip_sha256": "bc4ea0134abe67cfdac4bfc69603322ca97027606d4d6db5c42b3bc6350b0acd",
+    "events": {
+      "SOURCE": [
+        {
+          "stock": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+          "candidate": "a89a046ee672237d671aa777848955e44112d551",
+          "archive_sha256": "d628385999976e710d1b5af9844bd33ca5afe7e9cbeec54cb3676c27f2e7b019"
+        }
+      ],
+      "HARDWARE": [
+        {
+          "gpu": "NVIDIA H200, GPU-65d335e3-c46d-95dc-5403-923d69ebdd49, 143771 MiB, 595.112.13",
+          "free_disk_bytes": 29308862599168
+        }
+      ],
+      "PROTOCOL": [
+        {
+          "staging_and_patch_build_seconds": 135.7373516140069,
+          "patch_pack_seconds": 76.04947977101256,
+          "common_staging_seconds": 59.687871842994355,
+          "data": {
+            "source": [
+              "HuggingFaceH4/ultrachat_200k",
+              "8049631c405ae6576f93f445c6b8166f76f5505a"
+            ],
+            "ordinals_and_lengths": [
+              [
+                11,
+                865
+              ],
+              [
+                12,
+                912
+              ],
+              [
+                13,
+                995
+              ],
+              [
+                15,
+                892
+              ],
+              [
+                19,
+                890
+              ],
+              [
+                26,
+                961
+              ],
+              [
+                40,
+                986
+              ],
+              [
+                41,
+                911
+              ],
+              [
+                44,
+                944
+              ],
+              [
+                48,
+                925
+              ],
+              [
+                52,
+                984
+              ],
+              [
+                55,
+                926
+              ],
+              [
+                59,
+                961
+              ],
+              [
+                60,
+                966
+              ],
+              [
+                67,
+                891
+              ],
+              [
+                68,
+                856
+              ],
+              [
+                69,
+                852
+              ],
+              [
+                70,
+                978
+              ],
+              [
+                77,
+                804
+              ],
+              [
+                95,
+                873
+              ],
+              [
+                96,
+                994
+              ],
+              [
+                102,
+                895
+              ],
+              [
+                103,
+                858
+              ],
+              [
+                107,
+                952
+              ],
+              [
+                109,
+                974
+              ],
+              [
+                114,
+                931
+              ],
+              [
+                115,
+                861
+              ],
+              [
+                116,
+                901
+              ],
+              [
+                117,
+                885
+              ],
+              [
+                125,
+                829
+              ],
+              [
+                126,
+                890
+              ],
+              [
+                127,
+                869
+              ]
+            ],
+            "sha256": "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629",
+            "student": [
+              "unsloth/gpt-oss-20b-BF16",
+              "cc89b3e7fd423253264883a80a4fa5abc619649f"
+            ],
+            "teacher": [
+              "unsloth/gpt-oss-safeguard-20b-BF16",
+              "14a933ebf082b8921d1852a1763e66f9f2ea4aa1"
+            ]
+          },
+          "config": {
+            "assistant_message_template": "<|start|>assistant<|channel|>final<|message|>",
+            "attn_implementation": "eager",
+            "bf16": true,
+            "chat_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
+            "conversation_field": "messages",
+            "data_seed": 42,
+            "dataloader_num_workers": 0,
+            "dataset": [
+              "/tmp/halo-paired-experiment/scratch/inputs/ultrachat-32.jsonl"
+            ],
+            "distill_alpha": 0.75,
+            "distill_loss": "kl_divergence",
+            "distill_temperature": 1.0,
+            "enable_efficiency_metrics": false,
+            "eval_strategy": "no",
+            "force_chat_template": true,
+            "gradient_accumulation_steps": 1,
+            "gradient_checkpointing": true,
+            "learning_rate": 0.0005,
+            "logging_first_step": true,
+            "logging_steps": 1,
+            "lora_alpha": 8,
+            "lora_dropout": 0.0,
+            "lora_r": 4,
+            "lora_target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj"
+            ],
+            "lr_scheduler_type": "constant",
+            "max_length": 1024,
+            "max_steps": 16,
+            "model_name_or_path": "/tmp/halo-paired-experiment/scratch/inputs/models/gpt-oss-20b-BF16",
+            "moe_balancing": "none",
+            "output_dir": "/tmp/halo-paired-experiment/scratch/training",
+            "per_device_eval_batch_size": 1,
+            "per_device_train_batch_size": 1,
+            "report_to": "none",
+            "reset_sinks": false,
+            "save_strategy": "no",
+            "seed": 42,
+            "teacher_model": "/tmp/halo-paired-experiment/scratch/inputs/models/gpt-oss-safeguard-20b-BF16",
+            "test_size": 0.1,
+            "train_on_completions_only": true,
+            "train_sampling_strategy": "sequential",
+            "train_sinks": false,
+            "use_chunked_distillation_loss": true,
+            "use_grouped_gemm": false,
+            "use_liger_kernel": false,
+            "use_peft": true
+          },
+          "order": [
+            "stock",
+            "build",
+            "cached",
+            "patch",
+            "dense-build",
+            "dense"
+          ],
+          "allocator_cap_bytes": 51539607552
+        }
+      ],
+      "ARM": [
+        {
+          "mode": "stock",
+          "launcher_to_exit_s": 55.94952651599306,
+          "wall_less_canary_s": 55.80882097299036,
+          "result": {
+            "num_steps": 16,
+            "measured_from_step": 6,
+            "step_times_s": [
+              1.8070541649940424,
+              0.3724982169951545,
+              0.36284321499988437,
+              0.3256553039973369,
+              0.33600450299854856,
+              0.35574795099091716,
+              0.3293305929983035,
+              0.34908579000330064,
+              0.33814959300798364,
+              0.3509478689957177,
+              0.3398721499979729,
+              0.33358900900930166,
+              0.31524210900533944,
+              0.31029246299294755,
+              0.3294347320043016,
+              0.3311376339988783
+            ],
+            "losses": [
+              0.29367050528526306,
+              0.24636755883693695,
+              0.2844530940055847,
+              0.19483965635299683,
+              0.321155309677124,
+              0.3679456114768982,
+              0.11697997152805328,
+              0.20812422037124634,
+              0.32624316215515137,
+              0.27665531635284424,
+              0.33420079946517944,
+              0.18508979678153992,
+              0.2769889235496521,
+              0.8001255393028259,
+              0.17599040269851685,
+              0.35389161109924316
+            ],
+            "grad_norms": [
+              0.203125,
+              0.1533203125,
+              0.435546875,
+              0.216796875,
+              0.34375,
+              0.232421875,
+              0.302734375,
+              0.166015625,
+              0.30078125,
+              0.1650390625,
+              1.328125,
+              0.369140625,
+              0.193359375,
+              18.25,
+              0.23828125,
+              0.3203125
+            ],
+            "tokens_per_step_list": [
+              861,
+              804,
+              961,
+              858,
+              885,
+              984,
+              974,
+              952,
+              994,
+              925,
+              986,
+              852,
+              892,
+              865,
+              856,
+              978
+            ],
+            "samples_per_step_list": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "steady_wall_s": 3.682829893004964,
+            "steady_tokens": 10258,
+            "steady_samples": 11,
+            "cluster_tokens_per_second": 2785.358080068721,
+            "tokens_per_second_per_gpu": 2785.358080068721,
+            "cluster_samples_per_second": 2.9868335816685447,
+            "samples_per_second_per_gpu": 2.9868335816685447,
+            "peak_mem_allocated_gib": 81.7668719291687,
+            "peak_mem_reserved_gib": 82.33203125,
+            "time_to_first_step_s": 45.52979850769043,
+            "time_to_window_s": 46.92993092536926,
+            "world_size": 1,
+            "data_parallel_size": 1,
+            "batch_digests": {
+              "0": [
+                "4657acfa349ced0d",
+                "ec2e7266f9f2eb70",
+                "b7eacb97f19f1d28",
+                "c3a203a910c6e54a",
+                "28bdcbdc93811a32",
+                "281aad1017005df1",
+                "d4d2dd81a1fef55e",
+                "6acc7b1d8bee7af5",
+                "e0280626d85c53cf",
+                "59818befed30b53c",
+                "585d4256d41c5b8f",
+                "61177668b30cb818",
+                "90ba68c7b36288f5",
+                "8d01307f55594715",
+                "e2fc5f02f8d9b5b0",
+                "1065a8b30820a3f9"
+              ]
+            },
+            "layout_digests": {
+              "0": [
+                "afd12e5bd7092990",
+                "f827563a2b306ead",
+                "b8d95dffcd877c4b",
+                "9a774c66e8e20a6b",
+                "0470b73806c7917c",
+                "f2fe5fe6887c0e06",
+                "2909e388932a20e6",
+                "a258ac5eb78fc9e7",
+                "1c9702abb606c2da",
+                "d0f969ce5761fc6f",
+                "e6addddd0ef0e2df",
+                "f74d85008774a881",
+                "ee106362accf3f56",
+                "b36bdc920eae74fa",
+                "ec2cc5e0f77e8dc4",
+                "4c9486642c2fc29b"
+              ]
+            },
+            "stepped_parameters": {
+              "0": [
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "parameter_steps": {
+              "0": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "signals": {
+              "distillation_loss": [
+                0.00716759217903018,
+                0.013026082888245583,
+                0.045205745846033096,
+                0.010527783073484898,
+                0.009214697405695915,
+                0.010259800590574741,
+                0.012068236246705055,
+                0.017344532534480095,
+                0.03819375857710838,
+                0.01641136407852173,
+                0.21634739637374878,
+                0.01184885110706091,
+                0.010483231395483017,
+                0.5444081425666809,
+                0.012841224670410156,
+                0.021591300144791603
+              ],
+              "sft_loss": [
+                1.1531792879104614,
+                0.9463919997215271,
+                1.002195119857788,
+                0.7477752566337585,
+                1.2569772005081177,
+                1.4410030841827393,
+                0.4317151606082916,
+                0.7804632782936096,
+                1.1903914213180542,
+                1.057387113571167,
+                0.6877609491348267,
+                0.7048126459121704,
+                1.0765060186386108,
+                1.5672776699066162,
+                0.6654379367828369,
+                1.3507925271987915
+              ]
+            },
+            "halo_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+            "versions": {
+              "torch": "2.11.0+cu130",
+              "cuda": "13.0",
+              "transformers": "5.24.1",
+              "ngc_pytorch": "26.03"
+            },
+            "gpu_name": "NVIDIA H200",
+            "script": "scripts/training/distillation/teacher_distill.py",
+            "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+            "final_trainable": {
+              "tensor_count": 192,
+              "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+            },
+            "lifetime_peak_allocated_bytes": 87796510208,
+            "lifetime_peak_reserved_bytes": 88403345408
+          },
+          "canary": {
+            "action": 30,
+            "prefix_length": 30,
+            "input_key": "592ec9a17372795fda6477d654b3d2f0bf6d10990d300a8df004ddbddf4d2b9b",
+            "teacher_sha256": "8a6fe2c591a90f23055222b140ab640ad38b5619872ad2c7a6279ae7f0ce64f0",
+            "vocab": 201088,
+            "teacher_dtype": "torch.bfloat16",
+            "teacher_query_seconds": 0.050328341996646486,
+            "allocator_cap_bytes": null,
+            "elapsed_s": 0.14070554300269578
+          }
+        }
+      ],
+      "BUILD": [
+        {
+          "type": "build",
+          "wall_after_import_s": 8.875783067007433,
+          "peak_allocated_bytes": 42300189696,
+          "peak_reserved_bytes": 43165679616,
+          "allocator_cap_bytes": 51539607552,
+          "batches": 16,
+          "cache_bytes": 84287232,
+          "upstream_head_bytes": 1158266880,
+          "launch_wall_seconds": 23.145140713008004
+        }
+      ]
+    }
+  },
+  "6b15f8ffdccc34da945be51f": {
+    "status": {
+      "stage": "COMPLETED"
+    },
+    "durations": {
+      "scheduling_secs": 4,
+      "running_secs": 526,
+      "total_secs": 531
+    },
+    "billing": {
+      "total_minutes": 10,
+      "cost_usd": 0.83333,
+      "completed_at": "2026-12-07T00:17:20.000Z"
+    },
+    "archive_sha256": "ced2fcf1f855ca640a0c89470a711f5ee3d4fb980c7484955dc2da7baac76ef9",
+    "raw_result_sha256": "e0447c1635e88949ae2a437ff4af559ccf13bb0b9c98bf224c8e9c9577d3b277",
+    "worker_log_gzip_sha256": "4e529902a606b0106f2bf38313cc57b4d2a8645a29a63a346e61a0a05e312e4f",
+    "events": {
+      "SOURCE": [
+        {
+          "stock": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+          "candidate": "56eb46509195e1a53a5a26690362433adde37b0c",
+          "archive_sha256": "ced2fcf1f855ca640a0c89470a711f5ee3d4fb980c7484955dc2da7baac76ef9"
+        }
+      ],
+      "HARDWARE": [
+        {
+          "gpu": "NVIDIA H200, GPU-bf9551c2-1407-a7a9-42f1-54d5570bb79c, 143771 MiB, 595.112.13",
+          "free_disk_bytes": 29662853775360
+        }
+      ],
+      "PROTOCOL": [
+        {
+          "staging_and_patch_build_seconds": 135.9362367419999,
+          "patch_pack_seconds": 76.09767675600233,
+          "common_staging_seconds": 59.83855998599756,
+          "data": {
+            "source": [
+              "HuggingFaceH4/ultrachat_200k",
+              "8049631c405ae6576f93f445c6b8166f76f5505a"
+            ],
+            "ordinals_and_lengths": [
+              [
+                11,
+                865
+              ],
+              [
+                12,
+                912
+              ],
+              [
+                13,
+                995
+              ],
+              [
+                15,
+                892
+              ],
+              [
+                19,
+                890
+              ],
+              [
+                26,
+                961
+              ],
+              [
+                40,
+                986
+              ],
+              [
+                41,
+                911
+              ],
+              [
+                44,
+                944
+              ],
+              [
+                48,
+                925
+              ],
+              [
+                52,
+                984
+              ],
+              [
+                55,
+                926
+              ],
+              [
+                59,
+                961
+              ],
+              [
+                60,
+                966
+              ],
+              [
+                67,
+                891
+              ],
+              [
+                68,
+                856
+              ],
+              [
+                69,
+                852
+              ],
+              [
+                70,
+                978
+              ],
+              [
+                77,
+                804
+              ],
+              [
+                95,
+                873
+              ],
+              [
+                96,
+                994
+              ],
+              [
+                102,
+                895
+              ],
+              [
+                103,
+                858
+              ],
+              [
+                107,
+                952
+              ],
+              [
+                109,
+                974
+              ],
+              [
+                114,
+                931
+              ],
+              [
+                115,
+                861
+              ],
+              [
+                116,
+                901
+              ],
+              [
+                117,
+                885
+              ],
+              [
+                125,
+                829
+              ],
+              [
+                126,
+                890
+              ],
+              [
+                127,
+                869
+              ]
+            ],
+            "sha256": "b67b3a7a34a8c6aecd4db23146ca477433a0bd76b3e9357be5b5555461281629",
+            "student": [
+              "unsloth/gpt-oss-20b-BF16",
+              "cc89b3e7fd423253264883a80a4fa5abc619649f"
+            ],
+            "teacher": [
+              "unsloth/gpt-oss-safeguard-20b-BF16",
+              "14a933ebf082b8921d1852a1763e66f9f2ea4aa1"
+            ]
+          },
+          "config": {
+            "assistant_message_template": "<|start|>assistant<|channel|>final<|message|>",
+            "attn_implementation": "eager",
+            "bf16": true,
+            "chat_template": "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
+            "conversation_field": "messages",
+            "data_seed": 42,
+            "dataloader_num_workers": 0,
+            "dataset": [
+              "/tmp/halo-paired-experiment/scratch/inputs/ultrachat-32.jsonl"
+            ],
+            "distill_alpha": 0.75,
+            "distill_loss": "kl_divergence",
+            "distill_temperature": 1.0,
+            "enable_efficiency_metrics": false,
+            "eval_strategy": "no",
+            "force_chat_template": true,
+            "gradient_accumulation_steps": 1,
+            "gradient_checkpointing": true,
+            "learning_rate": 0.0005,
+            "logging_first_step": true,
+            "logging_steps": 1,
+            "lora_alpha": 8,
+            "lora_dropout": 0.0,
+            "lora_r": 4,
+            "lora_target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj"
+            ],
+            "lr_scheduler_type": "constant",
+            "max_length": 1024,
+            "max_steps": 16,
+            "model_name_or_path": "/tmp/halo-paired-experiment/scratch/inputs/models/gpt-oss-20b-BF16",
+            "moe_balancing": "none",
+            "output_dir": "/tmp/halo-paired-experiment/scratch/training",
+            "per_device_eval_batch_size": 1,
+            "per_device_train_batch_size": 1,
+            "report_to": "none",
+            "reset_sinks": false,
+            "save_strategy": "no",
+            "seed": 42,
+            "teacher_model": "/tmp/halo-paired-experiment/scratch/inputs/models/gpt-oss-safeguard-20b-BF16",
+            "test_size": 0.1,
+            "train_on_completions_only": true,
+            "train_sampling_strategy": "sequential",
+            "train_sinks": false,
+            "use_chunked_distillation_loss": true,
+            "use_grouped_gemm": false,
+            "use_liger_kernel": false,
+            "use_peft": true
+          },
+          "order": [
+            "stock",
+            "build",
+            "cached",
+            "patch",
+            "dense-build",
+            "dense"
+          ],
+          "allocator_cap_bytes": 51539607552
+        }
+      ],
+      "ARM": [
+        {
+          "mode": "stock",
+          "launcher_to_exit_s": 55.097569885001576,
+          "wall_less_canary_s": 54.96184058200015,
+          "result": {
+            "num_steps": 16,
+            "measured_from_step": 6,
+            "step_times_s": [
+              1.7577891669970995,
+              0.3656227499996021,
+              0.3636763649992645,
+              0.3217709290001949,
+              0.3361116209998727,
+              0.3512034000013955,
+              0.3294705039988912,
+              0.35039088199846447,
+              0.3342268400010653,
+              0.3458213310004794,
+              0.3364717020012904,
+              0.32499505399755435,
+              0.31055012100114254,
+              0.3052934830011509,
+              0.32437499000297976,
+              0.32912232899980154
+            ],
+            "losses": [
+              0.29367050528526306,
+              0.24636755883693695,
+              0.2844530940055847,
+              0.19483965635299683,
+              0.321155309677124,
+              0.3679456114768982,
+              0.11697997152805328,
+              0.20812422037124634,
+              0.32624316215515137,
+              0.27665531635284424,
+              0.33420079946517944,
+              0.18508979678153992,
+              0.2769889235496521,
+              0.8001255393028259,
+              0.17599040269851685,
+              0.35389161109924316
+            ],
+            "grad_norms": [
+              0.203125,
+              0.1533203125,
+              0.435546875,
+              0.216796875,
+              0.34375,
+              0.232421875,
+              0.302734375,
+              0.166015625,
+              0.30078125,
+              0.1650390625,
+              1.328125,
+              0.369140625,
+              0.193359375,
+              18.25,
+              0.23828125,
+              0.3203125
+            ],
+            "tokens_per_step_list": [
+              861,
+              804,
+              961,
+              858,
+              885,
+              984,
+              974,
+              952,
+              994,
+              925,
+              986,
+              852,
+              892,
+              865,
+              856,
+              978
+            ],
+            "samples_per_step_list": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "steady_wall_s": 3.6419206360042153,
+            "steady_tokens": 10258,
+            "steady_samples": 11,
+            "cluster_tokens_per_second": 2816.645672777403,
+            "tokens_per_second_per_gpu": 2816.645672777403,
+            "cluster_samples_per_second": 3.02038432448347,
+            "samples_per_second_per_gpu": 3.02038432448347,
+            "peak_mem_allocated_gib": 81.7668719291687,
+            "peak_mem_reserved_gib": 82.33203125,
+            "time_to_first_step_s": 44.90463376045227,
+            "time_to_window_s": 46.29481911659241,
+            "world_size": 1,
+            "data_parallel_size": 1,
+            "batch_digests": {
+              "0": [
+                "4657acfa349ced0d",
+                "ec2e7266f9f2eb70",
+                "b7eacb97f19f1d28",
+                "c3a203a910c6e54a",
+                "28bdcbdc93811a32",
+                "281aad1017005df1",
+                "d4d2dd81a1fef55e",
+                "6acc7b1d8bee7af5",
+                "e0280626d85c53cf",
+                "59818befed30b53c",
+                "585d4256d41c5b8f",
+                "61177668b30cb818",
+                "90ba68c7b36288f5",
+                "8d01307f55594715",
+                "e2fc5f02f8d9b5b0",
+                "1065a8b30820a3f9"
+              ]
+            },
+            "layout_digests": {
+              "0": [
+                "afd12e5bd7092990",
+                "f827563a2b306ead",
+                "b8d95dffcd877c4b",
+                "9a774c66e8e20a6b",
+                "0470b73806c7917c",
+                "f2fe5fe6887c0e06",
+                "2909e388932a20e6",
+                "a258ac5eb78fc9e7",
+                "1c9702abb606c2da",
+                "d0f969ce5761fc6f",
+                "e6addddd0ef0e2df",
+                "f74d85008774a881",
+                "ee106362accf3f56",
+                "b36bdc920eae74fa",
+                "ec2cc5e0f77e8dc4",
+                "4c9486642c2fc29b"
+              ]
+            },
+            "stepped_parameters": {
+              "0": [
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "parameter_steps": {
+              "0": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "signals": {
+              "distillation_loss": [
+                0.00716759217903018,
+                0.013026082888245583,
+                0.045205745846033096,
+                0.010527783073484898,
+                0.009214697405695915,
+                0.010259800590574741,
+                0.012068236246705055,
+                0.017344532534480095,
+                0.03819375857710838,
+                0.01641136407852173,
+                0.21634739637374878,
+                0.01184885110706091,
+                0.010483231395483017,
+                0.5444081425666809,
+                0.012841224670410156,
+                0.021591300144791603
+              ],
+              "sft_loss": [
+                1.1531792879104614,
+                0.9463919997215271,
+                1.002195119857788,
+                0.7477752566337585,
+                1.2569772005081177,
+                1.4410030841827393,
+                0.4317151606082916,
+                0.7804632782936096,
+                1.1903914213180542,
+                1.057387113571167,
+                0.6877609491348267,
+                0.7048126459121704,
+                1.0765060186386108,
+                1.5672776699066162,
+                0.6654379367828369,
+                1.3507925271987915
+              ]
+            },
+            "halo_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+            "versions": {
+              "torch": "2.11.0+cu130",
+              "cuda": "13.0",
+              "transformers": "5.24.1",
+              "ngc_pytorch": "26.03"
+            },
+            "gpu_name": "NVIDIA H200",
+            "script": "scripts/training/distillation/teacher_distill.py",
+            "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+            "final_trainable": {
+              "tensor_count": 192,
+              "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+            },
+            "lifetime_peak_allocated_bytes": 87796510208,
+            "lifetime_peak_reserved_bytes": 88403345408
+          },
+          "canary": {
+            "action": 30,
+            "prefix_length": 30,
+            "input_key": "592ec9a17372795fda6477d654b3d2f0bf6d10990d300a8df004ddbddf4d2b9b",
+            "teacher_sha256": "8a6fe2c591a90f23055222b140ab640ad38b5619872ad2c7a6279ae7f0ce64f0",
+            "vocab": 201088,
+            "teacher_dtype": "torch.bfloat16",
+            "teacher_query_seconds": 0.04854806400180678,
+            "allocator_cap_bytes": null,
+            "elapsed_s": 0.13572930300142616
+          }
+        },
+        {
+          "mode": "cached",
+          "launcher_to_exit_s": 106.5363259299993,
+          "wall_less_canary_s": 41.320472270999744,
+          "result": {
+            "num_steps": 16,
+            "measured_from_step": 6,
+            "step_times_s": [
+              1.4853994250006508,
+              0.31502468300095643,
+              0.3019745480014535,
+              0.2776023999977042,
+              0.28503618799732067,
+              0.2916127329990559,
+              0.2733258240004943,
+              0.29513196799962316,
+              0.27372175799973775,
+              0.2911863590015855,
+              0.28434478199778823,
+              0.2818749860016396,
+              0.2685015460010618,
+              0.2648023900001135,
+              0.27917068600072525,
+              0.26963923899893416
+            ],
+            "losses": [
+              0.29367050528526306,
+              0.24636755883693695,
+              0.2844530940055847,
+              0.19483965635299683,
+              0.321155309677124,
+              0.3679456114768982,
+              0.11697997152805328,
+              0.20812422037124634,
+              0.32624316215515137,
+              0.27665531635284424,
+              0.33420079946517944,
+              0.18508979678153992,
+              0.2769889235496521,
+              0.8001255393028259,
+              0.17599040269851685,
+              0.35389161109924316
+            ],
+            "grad_norms": [
+              0.203125,
+              0.1533203125,
+              0.435546875,
+              0.216796875,
+              0.34375,
+              0.232421875,
+              0.302734375,
+              0.166015625,
+              0.30078125,
+              0.1650390625,
+              1.328125,
+              0.369140625,
+              0.193359375,
+              18.25,
+              0.23828125,
+              0.3203125
+            ],
+            "tokens_per_step_list": [
+              861,
+              804,
+              961,
+              858,
+              885,
+              984,
+              974,
+              952,
+              994,
+              925,
+              986,
+              852,
+              892,
+              865,
+              856,
+              978
+            ],
+            "samples_per_step_list": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "steady_wall_s": 3.073312271000759,
+            "steady_tokens": 10258,
+            "steady_samples": 11,
+            "cluster_tokens_per_second": 3337.7669092700753,
+            "tokens_per_second_per_gpu": 3337.7669092700753,
+            "cluster_samples_per_second": 3.5792002341558615,
+            "samples_per_second_per_gpu": 3.5792002341558615,
+            "peak_mem_allocated_gib": 43.88674259185791,
+            "peak_mem_reserved_gib": 44.30078125,
+            "time_to_first_step_s": 32.34134221076965,
+            "time_to_window_s": 33.5237922668457,
+            "world_size": 1,
+            "data_parallel_size": 1,
+            "batch_digests": {
+              "0": [
+                "4657acfa349ced0d",
+                "ec2e7266f9f2eb70",
+                "b7eacb97f19f1d28",
+                "c3a203a910c6e54a",
+                "28bdcbdc93811a32",
+                "281aad1017005df1",
+                "d4d2dd81a1fef55e",
+                "6acc7b1d8bee7af5",
+                "e0280626d85c53cf",
+                "59818befed30b53c",
+                "585d4256d41c5b8f",
+                "61177668b30cb818",
+                "90ba68c7b36288f5",
+                "8d01307f55594715",
+                "e2fc5f02f8d9b5b0",
+                "1065a8b30820a3f9"
+              ]
+            },
+            "layout_digests": {
+              "0": [
+                "afd12e5bd7092990",
+                "f827563a2b306ead",
+                "b8d95dffcd877c4b",
+                "9a774c66e8e20a6b",
+                "0470b73806c7917c",
+                "f2fe5fe6887c0e06",
+                "2909e388932a20e6",
+                "a258ac5eb78fc9e7",
+                "1c9702abb606c2da",
+                "d0f969ce5761fc6f",
+                "e6addddd0ef0e2df",
+                "f74d85008774a881",
+                "ee106362accf3f56",
+                "b36bdc920eae74fa",
+                "ec2cc5e0f77e8dc4",
+                "4c9486642c2fc29b"
+              ]
+            },
+            "stepped_parameters": {
+              "0": [
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "parameter_steps": {
+              "0": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "signals": {
+              "distillation_loss": [
+                0.00716759217903018,
+                0.013026082888245583,
+                0.045205745846033096,
+                0.010527783073484898,
+                0.009214697405695915,
+                0.010259800590574741,
+                0.012068236246705055,
+                0.017344532534480095,
+                0.03819375857710838,
+                0.01641136407852173,
+                0.21634739637374878,
+                0.01184885110706091,
+                0.010483231395483017,
+                0.5444081425666809,
+                0.012841224670410156,
+                0.021591300144791603
+              ],
+              "sft_loss": [
+                1.1531792879104614,
+                0.9463919997215271,
+                1.002195119857788,
+                0.7477752566337585,
+                1.2569772005081177,
+                1.4410030841827393,
+                0.4317151606082916,
+                0.7804632782936096,
+                1.1903914213180542,
+                1.057387113571167,
+                0.6877609491348267,
+                0.7048126459121704,
+                1.0765060186386108,
+                1.5672776699066162,
+                0.6654379367828369,
+                1.3507925271987915
+              ]
+            },
+            "halo_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+            "versions": {
+              "torch": "2.11.0+cu130",
+              "cuda": "13.0",
+              "transformers": "5.24.1",
+              "ngc_pytorch": "26.03"
+            },
+            "gpu_name": "NVIDIA H200",
+            "script": "scripts/training/distillation/teacher_distill.py",
+            "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+            "final_trainable": {
+              "tensor_count": 192,
+              "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+            },
+            "lifetime_peak_allocated_bytes": 47123031040,
+            "lifetime_peak_reserved_bytes": 47567601664
+          },
+          "canary": {
+            "action": 30,
+            "prefix_length": 30,
+            "input_key": "592ec9a17372795fda6477d654b3d2f0bf6d10990d300a8df004ddbddf4d2b9b",
+            "cache_miss": true,
+            "training_hits": 16,
+            "swap_fallback": {
+              "teacher_sha256": "8a6fe2c591a90f23055222b140ab640ad38b5619872ad2c7a6279ae7f0ce64f0",
+              "elapsed_s": 65.12494991799758,
+              "allocator_peak_reserved_bytes": 47567601664
+            },
+            "allocator_cap_bytes": 51539607552,
+            "elapsed_s": 65.21585365899955
+          }
+        },
+        {
+          "mode": "patch",
+          "launcher_to_exit_s": 134.0841341139967,
+          "wall_less_canary_s": 133.92836623699623,
+          "result": {
+            "num_steps": 16,
+            "measured_from_step": 6,
+            "step_times_s": [
+              0.8264102600005572,
+              0.3762334019993432,
+              0.3773387060027744,
+              0.3401364140008809,
+              0.35517883200009237,
+              0.3703574259998277,
+              0.35068071099885856,
+              0.3702081520023057,
+              0.3601912899976014,
+              0.3697854090023611,
+              0.357962846999726,
+              0.3368713299969386,
+              0.3322052959993016,
+              0.3279859159993066,
+              0.34319349500219687,
+              0.35058500900049694
+            ],
+            "losses": [
+              0.29367050528526306,
+              0.24636755883693695,
+              0.2844530940055847,
+              0.19483965635299683,
+              0.321155309677124,
+              0.3679456114768982,
+              0.11697997152805328,
+              0.20812422037124634,
+              0.32624316215515137,
+              0.27665531635284424,
+              0.33420079946517944,
+              0.18508979678153992,
+              0.2769889235496521,
+              0.8001255393028259,
+              0.17599040269851685,
+              0.35389161109924316
+            ],
+            "grad_norms": [
+              0.203125,
+              0.1533203125,
+              0.435546875,
+              0.216796875,
+              0.34375,
+              0.232421875,
+              0.302734375,
+              0.166015625,
+              0.30078125,
+              0.1650390625,
+              1.328125,
+              0.369140625,
+              0.193359375,
+              18.25,
+              0.23828125,
+              0.3203125
+            ],
+            "tokens_per_step_list": [
+              861,
+              804,
+              961,
+              858,
+              885,
+              984,
+              974,
+              952,
+              994,
+              925,
+              986,
+              852,
+              892,
+              865,
+              856,
+              978
+            ],
+            "samples_per_step_list": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "steady_wall_s": 3.870026880998921,
+            "steady_tokens": 10258,
+            "steady_samples": 11,
+            "cluster_tokens_per_second": 2650.627583587283,
+            "tokens_per_second_per_gpu": 2650.627583587283,
+            "cluster_samples_per_second": 2.842357517982074,
+            "samples_per_second_per_gpu": 2.842357517982074,
+            "peak_mem_allocated_gib": 44.81807088851929,
+            "peak_mem_reserved_gib": 45.40625,
+            "time_to_first_step_s": 124.0898585319519,
+            "time_to_window_s": 125.5416669845581,
+            "world_size": 1,
+            "data_parallel_size": 1,
+            "batch_digests": {
+              "0": [
+                "4657acfa349ced0d",
+                "ec2e7266f9f2eb70",
+                "b7eacb97f19f1d28",
+                "c3a203a910c6e54a",
+                "28bdcbdc93811a32",
+                "281aad1017005df1",
+                "d4d2dd81a1fef55e",
+                "6acc7b1d8bee7af5",
+                "e0280626d85c53cf",
+                "59818befed30b53c",
+                "585d4256d41c5b8f",
+                "61177668b30cb818",
+                "90ba68c7b36288f5",
+                "8d01307f55594715",
+                "e2fc5f02f8d9b5b0",
+                "1065a8b30820a3f9"
+              ]
+            },
+            "layout_digests": {
+              "0": [
+                "afd12e5bd7092990",
+                "f827563a2b306ead",
+                "b8d95dffcd877c4b",
+                "9a774c66e8e20a6b",
+                "0470b73806c7917c",
+                "f2fe5fe6887c0e06",
+                "2909e388932a20e6",
+                "a258ac5eb78fc9e7",
+                "1c9702abb606c2da",
+                "d0f969ce5761fc6f",
+                "e6addddd0ef0e2df",
+                "f74d85008774a881",
+                "ee106362accf3f56",
+                "b36bdc920eae74fa",
+                "ec2cc5e0f77e8dc4",
+                "4c9486642c2fc29b"
+              ]
+            },
+            "stepped_parameters": {
+              "0": [
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "parameter_steps": {
+              "0": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "signals": {
+              "distillation_loss": [
+                0.00716759217903018,
+                0.013026082888245583,
+                0.045205745846033096,
+                0.010527783073484898,
+                0.009214697405695915,
+                0.010259800590574741,
+                0.012068236246705055,
+                0.017344532534480095,
+                0.03819375857710838,
+                0.01641136407852173,
+                0.21634739637374878,
+                0.01184885110706091,
+                0.010483231395483017,
+                0.5444081425666809,
+                0.012841224670410156,
+                0.021591300144791603
+              ],
+              "sft_loss": [
+                1.1531792879104614,
+                0.9463919997215271,
+                1.002195119857788,
+                0.7477752566337585,
+                1.2569772005081177,
+                1.4410030841827393,
+                0.4317151606082916,
+                0.7804632782936096,
+                1.1903914213180542,
+                1.057387113571167,
+                0.6877609491348267,
+                0.7048126459121704,
+                1.0765060186386108,
+                1.5672776699066162,
+                0.6654379367828369,
+                1.3507925271987915
+              ]
+            },
+            "halo_commit": "56eb46509195e1a53a5a26690362433adde37b0c",
+            "versions": {
+              "torch": "2.11.0+cu130",
+              "cuda": "13.0",
+              "transformers": "5.24.1",
+              "ngc_pytorch": "26.03"
+            },
+            "gpu_name": "NVIDIA H200",
+            "script": "scripts/training/distillation/teacher_distill.py",
+            "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+            "final_trainable": {
+              "tensor_count": 192,
+              "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+            },
+            "lifetime_peak_allocated_bytes": 48123037184,
+            "lifetime_peak_reserved_bytes": 48754589696
+          },
+          "canary": {
+            "action": 30,
+            "prefix_length": 30,
+            "input_key": "592ec9a17372795fda6477d654b3d2f0bf6d10990d300a8df004ddbddf4d2b9b",
+            "teacher_sha256": "8a6fe2c591a90f23055222b140ab640ad38b5619872ad2c7a6279ae7f0ce64f0",
+            "vocab": 201088,
+            "teacher_dtype": "torch.bfloat16",
+            "teacher_query_seconds": 0.06744116800109623,
+            "allocator_cap_bytes": 51539607552,
+            "elapsed_s": 0.15576787700047134
+          }
+        },
+        {
+          "mode": "dense",
+          "launcher_to_exit_s": 44.433111035003094,
+          "wall_less_canary_s": 44.34274182599984,
+          "result": {
+            "num_steps": 16,
+            "measured_from_step": 6,
+            "step_times_s": [
+              1.6894718580006156,
+              0.5093182339987834,
+              0.5090088130018557,
+              0.41470765700069023,
+              0.48065482799938763,
+              0.4998763610019523,
+              0.344308928000828,
+              0.4790280310007802,
+              0.35443603200110374,
+              0.500265804999799,
+              0.477971691001585,
+              0.35987681700135,
+              0.4669096370016632,
+              0.4773347949994786,
+              0.3920663589997275,
+              0.3458163590003096
+            ],
+            "losses": [
+              0.29367050528526306,
+              0.24636755883693695,
+              0.2844530940055847,
+              0.19483965635299683,
+              0.321155309677124,
+              0.3679456114768982,
+              0.11697997152805328,
+              0.20812422037124634,
+              0.32624316215515137,
+              0.27665531635284424,
+              0.33420079946517944,
+              0.18508979678153992,
+              0.2769889235496521,
+              0.8001255393028259,
+              0.17599040269851685,
+              0.35389161109924316
+            ],
+            "grad_norms": [
+              0.203125,
+              0.1533203125,
+              0.435546875,
+              0.216796875,
+              0.34375,
+              0.232421875,
+              0.302734375,
+              0.166015625,
+              0.30078125,
+              0.1650390625,
+              1.328125,
+              0.369140625,
+              0.193359375,
+              18.25,
+              0.23828125,
+              0.3203125
+            ],
+            "tokens_per_step_list": [
+              861,
+              804,
+              961,
+              858,
+              885,
+              984,
+              974,
+              952,
+              994,
+              925,
+              986,
+              852,
+              892,
+              865,
+              856,
+              978
+            ],
+            "samples_per_step_list": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "steady_wall_s": 4.697890815008577,
+            "steady_tokens": 10258,
+            "steady_samples": 11,
+            "cluster_tokens_per_second": 2183.533079829841,
+            "tokens_per_second_per_gpu": 2183.533079829841,
+            "cluster_samples_per_second": 2.3414762992911142,
+            "samples_per_second_per_gpu": 2.3414762992911142,
+            "peak_mem_allocated_gib": 43.935659885406494,
+            "peak_mem_reserved_gib": 44.58203125,
+            "time_to_first_step_s": 32.90025186538696,
+            "time_to_window_s": 34.8169584274292,
+            "world_size": 1,
+            "data_parallel_size": 1,
+            "batch_digests": {
+              "0": [
+                "4657acfa349ced0d",
+                "ec2e7266f9f2eb70",
+                "b7eacb97f19f1d28",
+                "c3a203a910c6e54a",
+                "28bdcbdc93811a32",
+                "281aad1017005df1",
+                "d4d2dd81a1fef55e",
+                "6acc7b1d8bee7af5",
+                "e0280626d85c53cf",
+                "59818befed30b53c",
+                "585d4256d41c5b8f",
+                "61177668b30cb818",
+                "90ba68c7b36288f5",
+                "8d01307f55594715",
+                "e2fc5f02f8d9b5b0",
+                "1065a8b30820a3f9"
+              ]
+            },
+            "layout_digests": {
+              "0": [
+                "afd12e5bd7092990",
+                "f827563a2b306ead",
+                "b8d95dffcd877c4b",
+                "9a774c66e8e20a6b",
+                "0470b73806c7917c",
+                "f2fe5fe6887c0e06",
+                "2909e388932a20e6",
+                "a258ac5eb78fc9e7",
+                "1c9702abb606c2da",
+                "d0f969ce5761fc6f",
+                "e6addddd0ef0e2df",
+                "f74d85008774a881",
+                "ee106362accf3f56",
+                "b36bdc920eae74fa",
+                "ec2cc5e0f77e8dc4",
+                "4c9486642c2fc29b"
+              ]
+            },
+            "stepped_parameters": {
+              "0": [
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192,
+                192
+              ]
+            },
+            "parameter_steps": {
+              "0": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "signals": {
+              "distillation_loss": [
+                0.00716759217903018,
+                0.013026082888245583,
+                0.045205745846033096,
+                0.010527783073484898,
+                0.009214697405695915,
+                0.010259800590574741,
+                0.012068236246705055,
+                0.017344532534480095,
+                0.03819375857710838,
+                0.01641136407852173,
+                0.21634739637374878,
+                0.01184885110706091,
+                0.010483231395483017,
+                0.5444081425666809,
+                0.012841224670410156,
+                0.021591300144791603
+              ],
+              "sft_loss": [
+                1.1531792879104614,
+                0.9463919997215271,
+                1.002195119857788,
+                0.7477752566337585,
+                1.2569772005081177,
+                1.4410030841827393,
+                0.4317151606082916,
+                0.7804632782936096,
+                1.1903914213180542,
+                1.057387113571167,
+                0.6877609491348267,
+                0.7048126459121704,
+                1.0765060186386108,
+                1.5672776699066162,
+                0.6654379367828369,
+                1.3507925271987915
+              ]
+            },
+            "halo_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+            "versions": {
+              "torch": "2.11.0+cu130",
+              "cuda": "13.0",
+              "transformers": "5.24.1",
+              "ngc_pytorch": "26.03"
+            },
+            "gpu_name": "NVIDIA H200",
+            "script": "scripts/training/distillation/teacher_distill.py",
+            "config_sha256": "e108b1af034cd5d7dbce94aea447dc5f175272ae37e897e075d395387ecd8c95",
+            "final_trainable": {
+              "tensor_count": 192,
+              "sha256": "3a970d86aa44558a29824a02c7dcb63f42b31975f8fd3147d0c5ec9b2f5df777"
+            },
+            "lifetime_peak_allocated_bytes": 47175555584,
+            "lifetime_peak_reserved_bytes": 47869591552
+          },
+          "canary": {
+            "action": 30,
+            "prefix_length": 30,
+            "input_key": "592ec9a17372795fda6477d654b3d2f0bf6d10990d300a8df004ddbddf4d2b9b",
+            "cache_miss": true,
+            "training_hits": 16,
+            "allocator_cap_bytes": 51539607552,
+            "elapsed_s": 0.0903692090032564
+          }
+        }
+      ],
+      "BUILD": [
+        {
+          "type": "build",
+          "wall_after_import_s": 9.941264600998693,
+          "peak_allocated_bytes": 42300189696,
+          "peak_reserved_bytes": 43165679616,
+          "allocator_cap_bytes": 51539607552,
+          "batches": 16,
+          "cache_bytes": 84287232,
+          "upstream_head_bytes": 1158266880,
+          "launch_wall_seconds": 24.346296920000896
+        },
+        {
+          "type": "dense-build",
+          "vocab": 201088,
+          "supervised_rows": 9634,
+          "dtype": "torch.bfloat16",
+          "cache_bytes": 3874682768,
+          "peak_allocated_bytes": 1471276032,
+          "peak_reserved_bytes": 1684013056,
+          "launch_wall_seconds": 20.6906927730015
+        }
+      ],
+      "COMPARISON": [
+        {
+          "mode": "cached",
+          "checks": {
+            "num_steps": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "losses": true,
+            "grad_norms": true,
+            "signals": true,
+            "final_trainable": true,
+            "config_sha256": true,
+            "gpu_name": true,
+            "versions": true,
+            "complete": true,
+            "allocator_cap": true,
+            "generated_same_prefix": true,
+            "fixed_hits": true,
+            "novel_miss": true,
+            "swap_matches_stock": true
+          }
+        },
+        {
+          "mode": "patch",
+          "checks": {
+            "num_steps": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "losses": true,
+            "grad_norms": true,
+            "signals": true,
+            "final_trainable": true,
+            "config_sha256": true,
+            "gpu_name": true,
+            "versions": true,
+            "complete": true,
+            "allocator_cap": true,
+            "generated_same_prefix": true,
+            "full_teacher_logits_match": true
+          }
+        },
+        {
+          "mode": "dense",
+          "checks": {
+            "num_steps": true,
+            "batch_digests": true,
+            "layout_digests": true,
+            "tokens_per_step_list": true,
+            "samples_per_step_list": true,
+            "stepped_parameters": true,
+            "parameter_steps": true,
+            "losses": true,
+            "grad_norms": true,
+            "signals": true,
+            "final_trainable": true,
+            "config_sha256": true,
+            "gpu_name": true,
+            "versions": true,
+            "complete": true,
+            "allocator_cap": true,
+            "generated_same_prefix": true,
+            "fixed_hits": true,
+            "novel_miss": true
+          }
+        }
+      ],
+      "DONE": [
+        {
+          "arms": [
+            "stock",
+            "cached",
+            "patch",
+            "dense"
+          ]
+        }
+      ]
+    }
+  }
+}

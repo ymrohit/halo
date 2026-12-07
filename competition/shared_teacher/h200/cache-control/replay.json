@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "ced2fcf1f855ca640a0c89470a711f5ee3d4fb980c7484955dc2da7baac76ef9",
+  "base_commit": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+  "worker_budget_seconds": 1165,
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "gpu": "One NVIDIA H200",
+  "command": "python replay.py --work-disk /scratch",
+  "job_id": "6b15f8ffdccc34da945be51f",
+  "source_files": 11
+}
