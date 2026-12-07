@@ -2,7 +2,7 @@
 
 Team lead: @ymrohit
 
-Our first Gemma run showed a 41.12% raw gain. Timings jumped around enough to put the noise margin at 79.88%, and the official score was zero. We kept that result and wrote down one follow-up before launching it. Same code and documents, fresh host, six interleaved cold launches of each version. [First comparison](evidence/first/result.json) · [Follow-up protocol](evidence/protocol.md)
+Our first Gemma comparison with the submitted patch showed a 41.12% raw gain. Timings jumped around enough to put the noise margin at 79.88%, and the official score was zero. We kept that result and wrote down one follow-up before launching it. Same code and documents, fresh host, six interleaved cold launches of each version. [First comparison](evidence/first/result.json) · [Follow-up protocol](evidence/protocol.md)
 
 This time, stock Halo produced 3.58 million tokens/s and our version produced 4.91 million. The kit credited a **37.20% throughput gain** at a 3.24% noise margin. Counting the entire process, the median went from 46.05 to 37.90 seconds. We checked the output against the first job too. All 22 launches, including the warm-ups, took the same 100,000 FineWeb-Edu documents and produced exactly the same 103,527,061 token IDs. [Fresh comparison](evidence/repeat/result.json) · [First-job outputs](evidence/first/launches.json) · [Fresh-job outputs](evidence/repeat/launches.json)
 
