@@ -1,45 +1,32 @@
-# Submission
+# Batched Gemma 4 raw-text tokenization for Halo
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Track** `opt-gemma` · **Model** `google/gemma-4-26B-A4B-it` · **Category** `tokenization` · **Reference row** `gemma4-26b-a4b-tokenization-cpu16` · **Branch** `halo-gemma-tokenization` · **Team lead** @ymrohit · **Best-use tracks** none
 
-## Track
+On compatible raw text, Halo encodes 64 documents at a time using the native Rust tokenizer and builds typed Arrow token columns. Both measurements use the official 16-CPU Gemma reference row on the full pinned FineWeb-Edu sample. The implementation skips the Python tokenizer wrapper only when it recognizes its standard hooks. Custom tokenizers, formatted datasets and completion-only examples use Halo’s existing implementation.
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## Measurements
 
-## What changed and why
+| Official run | Interleaved cold repeats per side | Stock text-tokens/s | Candidate text-tokens/s | Noise margin | Credited gain |
+|---|---:|---:|---:|---:|---:|
+| First | 3 | 2,155,882.8 | 3,042,365.8 | 79.88% | 0.00% |
+| Fresh follow-up | 6 | 3,579,402.8 | 4,910,846.8 | 3.24% | **37.20%** |
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+On the follow-up, median whole-process time fell from 46.0 s to 37.9 s. The follow-up used a new worker after the initial result was known. Its protocol and six repeats were fixed before launch. All 22 processes, including four discarded warm-ups, tokenized 100,000 documents into the same 103,527,061 token IDs. [First comparison](evidence/first/result.json) · [Follow-up comparison](evidence/repeat/result.json) · [Decision protocol](evidence/protocol.md)
 
-## Result
+## Reproduction and platforms used
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Hugging Face Jobs hosted two independent RTX PRO 6000 Blackwell workers. Each comparison pinned the data preparation processes to 16 CPUs. Run this judge command on each clean checkout using the official Blackwell 1.3.0 image and a fresh scratch directory. Budget 2 minutes per invocation. [Hardware and versions](evidence/hardware.json)
 
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
+```sh
+python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-tokenization-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+To reproduce the published head-to-head comparison from this branch, run `python scripts/benchmarks/reference/compare.py run gemma4-26b-a4b-tokenization-cpu16 --repeats 6 --base 2e91de0e3aab1387d608845ecc3ec119c7924775`. From `competition/evidence`, `python verify_output.py first/result.json first/launches.json repeat/result.json repeat/launches.json` checks the source revisions, dataset, output token digest and all official checks across both jobs.
 
-## What it builds on
+## Scope and dependencies
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Applies to compatible raw-text Hugging Face tokenizers. The CPU tokenization row measures no GPU training or inference, packing throughput, or output quality. A batch of up to 64 documents must fit in memory per map worker. The patch uses Halo, Hugging Face Tokenizers and Datasets, Apache Arrow and NumPy. [Pinned Gemma tokenizer](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) · [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9)
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by @ymrohit on 2026-12-03.
