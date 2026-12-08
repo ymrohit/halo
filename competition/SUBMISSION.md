@@ -18,7 +18,7 @@ Most of the gain came from blur. On ORBIT, a separate collection, the adapter le
 
 ## Reproduce the primary comparison
 
-In the official Halo Hopper image, run these commands from the checkout root on one H200. The second command loads my adapter by its exact revision.
+In the official Halo Hopper image, run these commands from the checkout root on one H200. The second command and the manifest evaluator both pin my adapter to the revision I scored, so later edits to its Hub repository cannot change the comparison.
 
 ```bash
 python competition/photo_check/retake_eval.py --model google/gemma-4-26B-A4B-it

@@ -109,7 +109,15 @@ finetune:
   dataset: "https://huggingface.co/datasets/YMRohit/halo-vizwiz-posttraining"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/photo_check/joint_data.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python \"$(hf download YMRohit/halo-vizwiz-posttraining --repo-type dataset --revision 68179afae956ea0328227c264383ec8da39b202e --include 'scorer/*' --local-dir \"$HOME/.cache/halo-competition/scorer-68179af\" -q)/scorer/retake_eval.py\" --model \"$MODEL\" --seed \"${SEED:-113}\""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: |-
+    (
+      set -- --model "$MODEL" --seed "${SEED:-113}"
+      if [ "$MODEL" = "YMRohit/halo-retake-seed113-private" ] && [ ! -d "$MODEL" ]; then
+        set -- "$@" --revision de76d306da03d96634c8b92c35f9f1e8a613a3c4
+      fi
+      scorer_dir=$(hf download YMRohit/halo-vizwiz-posttraining --repo-type dataset --revision 68179afae956ea0328227c264383ec8da39b202e --include 'scorer/*' --local-dir "$HOME/.cache/halo-competition/scorer-68179af" -q) &&
+        python "$scorer_dir/scorer/retake_eval.py" "$@"
+    )
   eval_data: "https://huggingface.co/datasets/YMRohit/halo-vizwiz-posttraining/resolve/c2a466d0ed90695bd78dfef37853787c759e1a2f/audit/reserve-eligible.jsonl.gz"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: "https://x.com/YMRohit/status/2129960444203040853"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
